@@ -10,6 +10,7 @@ using Sunny.UI;
 using System.Threading;
 using System.ComponentModel;
 using System.Drawing;
+using System.Reflection;
 
 namespace WallpaperToolBox
 {
@@ -49,7 +50,7 @@ namespace WallpaperToolBox
     internal class SettingManager
     {
         #region 常量
-        public const string Version = "0.1.5";
+        public static string Version { get;  private set; }
 
         public const string TitleText = "Wallpaper工具箱 - v";
         public const string UnpackDirectorySuffix = "_unpack";
@@ -113,11 +114,18 @@ namespace WallpaperToolBox
         private static string m_UserPCName;
 
         #region 接口
+        public SettingManager()
+        {
+        }
+
         public static void Init()
         {
             currentDirectoryPath = AppDomain.CurrentDomain.BaseDirectory;
             m_SettingFilePath = currentDirectoryPath + "Setting.json";
             m_UserPCName = SystemInformation.ComputerName;
+
+            // 获取版本号
+            Version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
 
             if (!File.Exists(m_SettingFilePath))
             {
