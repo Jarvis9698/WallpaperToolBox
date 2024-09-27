@@ -750,6 +750,7 @@
             this.storeFlowLayoutPanel1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
             this.storeFlowLayoutPanel1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.storeFlowLayoutPanel1.ScrollBarHandleWidth = 15;
+            this.storeFlowLayoutPanel1.ScrollBarStyleInherited = false;
             this.storeFlowLayoutPanel1.ScrollBarWidth = 20;
             this.storeFlowLayoutPanel1.ShowText = false;
             this.storeFlowLayoutPanel1.Size = new System.Drawing.Size(870, 605);
@@ -787,6 +788,7 @@
             // storePreviewTypeLabel1
             // 
             this.storePreviewTypeLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.storePreviewTypeLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.storePreviewTypeLabel1.Location = new System.Drawing.Point(15, 305);
             this.storePreviewTypeLabel1.Name = "storePreviewTypeLabel1";
             this.storePreviewTypeLabel1.Size = new System.Drawing.Size(150, 47);
@@ -799,6 +801,7 @@
             // storePreviewContentratingLabel1
             // 
             this.storePreviewContentratingLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.storePreviewContentratingLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.storePreviewContentratingLabel1.Location = new System.Drawing.Point(15, 260);
             this.storePreviewContentratingLabel1.Name = "storePreviewContentratingLabel1";
             this.storePreviewContentratingLabel1.Size = new System.Drawing.Size(150, 45);
@@ -811,6 +814,7 @@
             // storePreviewNameLabel1
             // 
             this.storePreviewNameLabel1.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.storePreviewNameLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.storePreviewNameLabel1.Location = new System.Drawing.Point(15, 188);
             this.storePreviewNameLabel1.Name = "storePreviewNameLabel1";
             this.storePreviewNameLabel1.Size = new System.Drawing.Size(150, 70);
@@ -855,6 +859,7 @@
             // storePreviewTipLabel1
             // 
             this.storePreviewTipLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.storePreviewTipLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.storePreviewTipLabel1.Location = new System.Drawing.Point(3, 85);
             this.storePreviewTipLabel1.Name = "storePreviewTipLabel1";
             this.storePreviewTipLabel1.Size = new System.Drawing.Size(174, 120);
@@ -867,6 +872,7 @@
             // storePreviewCountLabel1
             // 
             this.storePreviewCountLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.storePreviewCountLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.storePreviewCountLabel1.Location = new System.Drawing.Point(15, 32);
             this.storePreviewCountLabel1.Name = "storePreviewCountLabel1";
             this.storePreviewCountLabel1.Size = new System.Drawing.Size(150, 40);
@@ -937,7 +943,7 @@
             this.localBackupPageProgressBar1.Name = "localBackupPageProgressBar1";
             this.localBackupPageProgressBar1.Radius = 0;
             this.localBackupPageProgressBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(823, 40);
+            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(937, 40);
             this.localBackupPageProgressBar1.Style = Sunny.UI.UIStyle.Custom;
             this.localBackupPageProgressBar1.TabIndex = 21;
             this.localBackupPageProgressBar1.Text = "uiProcessBar2";
@@ -962,6 +968,7 @@
             this.localBackupFlowLayoutPanel1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
             this.localBackupFlowLayoutPanel1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.localBackupFlowLayoutPanel1.ScrollBarHandleWidth = 15;
+            this.localBackupFlowLayoutPanel1.ScrollBarStyleInherited = false;
             this.localBackupFlowLayoutPanel1.ScrollBarWidth = 20;
             this.localBackupFlowLayoutPanel1.ShowText = false;
             this.localBackupFlowLayoutPanel1.Size = new System.Drawing.Size(870, 565);
@@ -1156,6 +1163,7 @@
             // localBackupPreviewTypeLabel1
             // 
             this.localBackupPreviewTypeLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.localBackupPreviewTypeLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.localBackupPreviewTypeLabel1.Location = new System.Drawing.Point(15, 305);
             this.localBackupPreviewTypeLabel1.Name = "localBackupPreviewTypeLabel1";
             this.localBackupPreviewTypeLabel1.Size = new System.Drawing.Size(150, 47);
@@ -1168,6 +1176,7 @@
             // localBackupPreviewContentratingLabel1
             // 
             this.localBackupPreviewContentratingLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.localBackupPreviewContentratingLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.localBackupPreviewContentratingLabel1.Location = new System.Drawing.Point(15, 260);
             this.localBackupPreviewContentratingLabel1.Name = "localBackupPreviewContentratingLabel1";
             this.localBackupPreviewContentratingLabel1.Size = new System.Drawing.Size(150, 45);
@@ -1180,6 +1189,7 @@
             // localBackupPreviewNameLabel1
             // 
             this.localBackupPreviewNameLabel1.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.localBackupPreviewNameLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.localBackupPreviewNameLabel1.Location = new System.Drawing.Point(15, 188);
             this.localBackupPreviewNameLabel1.Name = "localBackupPreviewNameLabel1";
             this.localBackupPreviewNameLabel1.Size = new System.Drawing.Size(150, 70);
@@ -1224,6 +1234,7 @@
             // localBackupPreviewTipLabel1
             // 
             this.localBackupPreviewTipLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.localBackupPreviewTipLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.localBackupPreviewTipLabel1.Location = new System.Drawing.Point(3, 81);
             this.localBackupPreviewTipLabel1.Name = "localBackupPreviewTipLabel1";
             this.localBackupPreviewTipLabel1.Size = new System.Drawing.Size(174, 110);
@@ -1236,6 +1247,7 @@
             // localBackupPreviewCountLabel1
             // 
             this.localBackupPreviewCountLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.localBackupPreviewCountLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.localBackupPreviewCountLabel1.Location = new System.Drawing.Point(15, 30);
             this.localBackupPreviewCountLabel1.Name = "localBackupPreviewCountLabel1";
             this.localBackupPreviewCountLabel1.Size = new System.Drawing.Size(150, 40);
@@ -1252,7 +1264,7 @@
             this.tabPage2.Controls.Add(this.uiFlowLayoutPanel1);
             this.tabPage2.Location = new System.Drawing.Point(0, 40);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Size = new System.Drawing.Size(200, 60);
+            this.tabPage2.Size = new System.Drawing.Size(1067, 620);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "差异变更管理";
             // 
@@ -1269,14 +1281,14 @@
             this.uiPanel4.Controls.Add(this.uiSwitch3);
             this.uiPanel4.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.uiPanel4.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiPanel4.Location = new System.Drawing.Point(-1, 15);
+            this.uiPanel4.Location = new System.Drawing.Point(-1, 575);
             this.uiPanel4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiPanel4.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiPanel4.Name = "uiPanel4";
             this.uiPanel4.Radius = 0;
             this.uiPanel4.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.uiPanel4.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.uiPanel4.Size = new System.Drawing.Size(201, 45);
+            this.uiPanel4.Size = new System.Drawing.Size(1068, 45);
             this.uiPanel4.Style = Sunny.UI.UIStyle.Custom;
             this.uiPanel4.StyleCustomMode = true;
             this.uiPanel4.TabIndex = 7;
@@ -1404,9 +1416,10 @@
             this.uiFlowLayoutPanel1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
             this.uiFlowLayoutPanel1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.uiFlowLayoutPanel1.ScrollBarHandleWidth = 15;
+            this.uiFlowLayoutPanel1.ScrollBarStyleInherited = false;
             this.uiFlowLayoutPanel1.ScrollBarWidth = 20;
             this.uiFlowLayoutPanel1.ShowText = false;
-            this.uiFlowLayoutPanel1.Size = new System.Drawing.Size(201, 13);
+            this.uiFlowLayoutPanel1.Size = new System.Drawing.Size(1068, 573);
             this.uiFlowLayoutPanel1.Style = Sunny.UI.UIStyle.Custom;
             this.uiFlowLayoutPanel1.StyleCustomMode = true;
             this.uiFlowLayoutPanel1.TabIndex = 6;
@@ -1430,7 +1443,7 @@
             this.uiGroupBox1.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
             this.uiGroupBox1.Radius = 10;
             this.uiGroupBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.uiGroupBox1.Size = new System.Drawing.Size(155, 308);
+            this.uiGroupBox1.Size = new System.Drawing.Size(1022, 308);
             this.uiGroupBox1.Style = Sunny.UI.UIStyle.Custom;
             this.uiGroupBox1.StyleCustomMode = true;
             this.uiGroupBox1.TabIndex = 4;
@@ -1466,7 +1479,7 @@
             this.uiDataGridViewFooter1.Name = "uiDataGridViewFooter1";
             this.uiDataGridViewFooter1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.uiDataGridViewFooter1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.uiDataGridViewFooter1.Size = new System.Drawing.Size(1, 29);
+            this.uiDataGridViewFooter1.Size = new System.Drawing.Size(868, 29);
             this.uiDataGridViewFooter1.Style = Sunny.UI.UIStyle.Custom;
             this.uiDataGridViewFooter1.StyleCustomMode = true;
             this.uiDataGridViewFooter1.TabIndex = 4;
@@ -1502,7 +1515,7 @@
             this.storeView1_Empty});
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.ScrollBar;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("微软雅黑", 10F);
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.White;
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
@@ -1538,6 +1551,7 @@
             this.storeView1.ScrollBarHandleWidth = 15;
             this.storeView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.storeView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.storeView1.ScrollBarStyleInherited = false;
             this.storeView1.ScrollBarWidth = 20;
             this.storeView1.SelectedIndex = -1;
             this.storeView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -1621,7 +1635,7 @@
             this.dataGridViewTextBoxColumn3});
             dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.ScrollBar;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("微软雅黑", 10F);
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             dataGridViewCellStyle10.ForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.White;
             dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
@@ -1657,10 +1671,11 @@
             this.uiDataGridView1.ScrollBarHandleWidth = 15;
             this.uiDataGridView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.uiDataGridView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.uiDataGridView1.ScrollBarStyleInherited = false;
             this.uiDataGridView1.ScrollBarWidth = 20;
             this.uiDataGridView1.SelectedIndex = -1;
             this.uiDataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.uiDataGridView1.Size = new System.Drawing.Size(0, 259);
+            this.uiDataGridView1.Size = new System.Drawing.Size(867, 259);
             this.uiDataGridView1.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.uiDataGridView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.uiDataGridView1.Style = Sunny.UI.UIStyle.Custom;
@@ -1910,6 +1925,7 @@
             this.backupFlowLayoutPanel1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
             this.backupFlowLayoutPanel1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.backupFlowLayoutPanel1.ScrollBarHandleWidth = 15;
+            this.backupFlowLayoutPanel1.ScrollBarStyleInherited = false;
             this.backupFlowLayoutPanel1.ScrollBarWidth = 20;
             this.backupFlowLayoutPanel1.ShowText = false;
             this.backupFlowLayoutPanel1.Size = new System.Drawing.Size(870, 605);
@@ -1945,6 +1961,7 @@
             // backupPreviewTipLabel1
             // 
             this.backupPreviewTipLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.backupPreviewTipLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.backupPreviewTipLabel1.Location = new System.Drawing.Point(3, 85);
             this.backupPreviewTipLabel1.Name = "backupPreviewTipLabel1";
             this.backupPreviewTipLabel1.Size = new System.Drawing.Size(174, 120);
@@ -1957,6 +1974,7 @@
             // backupPreviewCountLabel1
             // 
             this.backupPreviewCountLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.backupPreviewCountLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.backupPreviewCountLabel1.Location = new System.Drawing.Point(15, 32);
             this.backupPreviewCountLabel1.Name = "backupPreviewCountLabel1";
             this.backupPreviewCountLabel1.Size = new System.Drawing.Size(150, 40);
@@ -1995,6 +2013,7 @@
             // backupPreviewTypeLabel1
             // 
             this.backupPreviewTypeLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.backupPreviewTypeLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.backupPreviewTypeLabel1.Location = new System.Drawing.Point(15, 305);
             this.backupPreviewTypeLabel1.Name = "backupPreviewTypeLabel1";
             this.backupPreviewTypeLabel1.Size = new System.Drawing.Size(150, 47);
@@ -2007,6 +2026,7 @@
             // backupPreviewContentratingLabel1
             // 
             this.backupPreviewContentratingLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.backupPreviewContentratingLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.backupPreviewContentratingLabel1.Location = new System.Drawing.Point(15, 260);
             this.backupPreviewContentratingLabel1.Name = "backupPreviewContentratingLabel1";
             this.backupPreviewContentratingLabel1.Size = new System.Drawing.Size(150, 45);
@@ -2019,6 +2039,7 @@
             // backupPreviewNameLabel1
             // 
             this.backupPreviewNameLabel1.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.backupPreviewNameLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.backupPreviewNameLabel1.Location = new System.Drawing.Point(15, 188);
             this.backupPreviewNameLabel1.Name = "backupPreviewNameLabel1";
             this.backupPreviewNameLabel1.Size = new System.Drawing.Size(150, 70);
@@ -2144,7 +2165,7 @@
             this.Column1});
             dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.ScrollBar;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("微软雅黑", 10F);
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             dataGridViewCellStyle16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.White;
             dataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.White;
@@ -2180,6 +2201,7 @@
             this.unpackView1.ScrollBarHandleWidth = 15;
             this.unpackView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.unpackView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.unpackView1.ScrollBarStyleInherited = false;
             this.unpackView1.ScrollBarWidth = 20;
             this.unpackView1.SelectedIndex = -1;
             this.unpackView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -2428,7 +2450,6 @@
             this.Padding = new System.Windows.Forms.Padding(2, 36, 2, 2);
             this.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
             this.ShowDragStretch = true;
-            this.ShowRadius = false;
             this.ShowRect = false;
             this.Style = Sunny.UI.UIStyle.Custom;
             this.Text = "Wallpaper工具箱";

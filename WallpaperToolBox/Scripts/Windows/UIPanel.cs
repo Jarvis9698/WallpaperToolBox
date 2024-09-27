@@ -786,10 +786,14 @@ namespace WallpaperToolBox
             btn.FillPressColor = Color.FromArgb(250, 250, 250);
             btn.FillSelectedColor = Color.FromArgb(250, 250, 250);
 
+            // 勾选图标设置
             btn.ShowTips = true;
-            btn.TipsColor = Color.FromArgb(115, 179, 255);
-            btn.TipsForeColor = Color.FromArgb(250, 250, 250);
+            //btn.TipsColor = Color.FromArgb(115, 179, 255);
+            btn.TipsColor = btn.ForeColor;
+            //btn.TipsForeColor = Color.FromArgb(250, 250, 250);
+            btn.TipsForeColor = Color.Black;
 
+            // 按钮事件注册
             btn.Click += UIHeaderBtnClick;
             btn.UseDoubleClick = true;
             btn.DoubleClick += UIHeaderBtnDoubleClick;
@@ -894,7 +898,7 @@ namespace WallpaperToolBox
             {
                 if (m_SelectedIndexList.Contains(i))
                 {
-                    m_ButtonList[i].TipsText = "✓";
+                    m_ButtonList[i].TipsText = "✔";
                 }
                 else
                 {
