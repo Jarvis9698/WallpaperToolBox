@@ -631,7 +631,7 @@ namespace WallpaperToolBox
         // 启动解包后台
         private void UnpackProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            List<Wallpaper> selectWallpapers = new List<Wallpaper>();
+            List<Wallpaper> selectedWallpapers = new List<Wallpaper>();
             m_SelectedIndexList.Sort();
             Wallpaper wallpaper;
             for (int i = 0; i < m_SelectedIndexList.Count; i++)
@@ -639,30 +639,38 @@ namespace WallpaperToolBox
                 wallpaper = m_WallpaperList[m_SelectedIndexList[i]];
                 if (wallpaper.type.ToLower() == "scene")
                 {
-                    selectWallpapers.Add(wallpaper);
+                    selectedWallpapers.Add(wallpaper);
                 }
+            }
+
+            // 没有可解包的壁纸，关闭进度条
+            if (selectedWallpapers.Count <= 0)
+            {
+                m_UnpackProgressWorker.ReportProgress(100);
+                return;
             }
 
             string unpackPath;
             string cmd;
             int progress;
-            for (int i = 0; i < selectWallpapers.Count; i++)
+            for (int i = 0; i < selectedWallpapers.Count; i++)
             {
                 unpackPath = SettingManager.setting.unpackPath +
-                    selectWallpapers[i].id + SettingManager.UnpackDirectorySuffix + "\\";
+                    selectedWallpapers[i].id + SettingManager.UnpackDirectorySuffix + "\\";
                 cmd = "RePKG\\RePKG.exe extract " +
-                    selectWallpapers[i].directoryPath + "scene.pkg" +
+                    selectedWallpapers[i].directoryPath + "scene.pkg" +
                     " -o " +
                     unpackPath;
                 Tools.RunCMD(cmd);
 
+                // 复制project.json和预览图文件
                 if (Directory.Exists(unpackPath))
                 {
-                    File.Copy(selectWallpapers[i].directoryPath + "project.json", unpackPath + "project.json", true);
-                    File.Copy(selectWallpapers[i].directoryPath + selectWallpapers[i].preview, unpackPath + selectWallpapers[i].preview, true);
+                    File.Copy(selectedWallpapers[i].directoryPath + "project.json", unpackPath + "project.json", true);
+                    File.Copy(selectedWallpapers[i].directoryPath + selectedWallpapers[i].preview, unpackPath + selectedWallpapers[i].preview, true);
                 }
 
-                progress = 100 * (i + 1) / selectWallpapers.Count;
+                progress = 100 * (i + 1) / selectedWallpapers.Count;
                 m_UnpackProgressWorker.ReportProgress(progress);
 
                 Thread.Sleep(50);

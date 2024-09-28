@@ -290,6 +290,9 @@ namespace WallpaperToolBox
         }
         #endregion 本地备份管理页面_壁纸预览页面
 
+        #region 本地备份管理页面_差异变更管理页面
+        #endregion 本地备份管理页面_差异变更管理页面
+
         #endregion 本地备份管理页面
 
         #region 官方备份管理页面

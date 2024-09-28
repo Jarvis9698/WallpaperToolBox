@@ -173,7 +173,7 @@ namespace WallpaperToolBox
     }
 
     /// <summary>
-    /// 壁纸预览列表
+    /// 壁纸预览列表 临时放在这里
     /// </summary>
     public class WallpaperDataGridView : WallpaperFlowPanelBase
     {
