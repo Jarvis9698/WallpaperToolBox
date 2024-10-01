@@ -20,6 +20,7 @@ namespace WallpaperToolBox
     {
         public MainWindow()
         {
+            this.Size = new Size(1200, 700);
             InitializeComponent();
             InitWindow();
         }
@@ -233,11 +234,16 @@ namespace WallpaperToolBox
         /// 本地备份壁纸预览滑动框
         /// </summary>
         WallpaperFlowLayoutPanel m_LocalBackupPanel = new WallpaperFlowLayoutPanel();
+        /// <summary>
+        /// 壁纸变更管理页面
+        /// </summary>
+        WallpaperDataGridView m_GridViewPanel = new WallpaperDataGridView();
 
         void InitLocalBackupPage()
         {
             tabPage_LocalBackup.BackColor = Color.FromArgb(50, 49, 48);
             InitLocalBackupPage_0();
+            InitLocalBackupPage_1();
         }
 
         void UpdateLocalBackupPage()
@@ -245,6 +251,7 @@ namespace WallpaperToolBox
             UpdateLocalBackupSelectPage(m_selectPageIndex);
         }
 
+        // 子标签页切换时调用
         private void uiTabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
             int selectedIndex = ((UITabControl)sender).SelectedIndex;
@@ -252,6 +259,7 @@ namespace WallpaperToolBox
             UpdateLocalBackupSelectPage(selectedIndex);
         }
 
+        // 刷新子标签页
         void UpdateLocalBackupSelectPage(int index)
         {
             switch (index)
@@ -260,6 +268,7 @@ namespace WallpaperToolBox
                     m_LocalBackupPanel.UpdatePanel();
                     break;
                 case 1:
+                    m_GridViewPanel.UpdatePanel();
                     break;
             }
         }
@@ -291,6 +300,21 @@ namespace WallpaperToolBox
         #endregion 本地备份管理页面_壁纸预览页面
 
         #region 本地备份管理页面_差异变更管理页面
+        // 待更新
+        void InitLocalBackupPage_1()
+        {
+            m_GridViewPanel.Init(
+                this,
+                changedPanelProcessBar,
+                (WallpaperLoader)WallpaperManager.wallpaperChanger,
+                changedPanelSwitch1,
+                changedPanelSwitch2,
+                changedPanelSwitch3);
+            m_GridViewPanel.InitAllDataGridViews(
+                newGridView, newGridViewFooter,
+                changedGridView, changedGridViewFooter,
+                delGridView, delGridViewFooter);
+        }
         #endregion 本地备份管理页面_差异变更管理页面
 
         #endregion 本地备份管理页面
@@ -331,6 +355,7 @@ namespace WallpaperToolBox
         #endregion 官方备份管理页面
 
         #region 壁纸解包页面
+        // 注意：待差异变更管理页面完成之前，此页面不得更新
         /// <summary>
         /// 解包页面更新状态
         /// </summary>

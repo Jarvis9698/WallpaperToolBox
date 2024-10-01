@@ -166,7 +166,7 @@ namespace WallpaperToolBox
 
             panelUpdateState = VieweUpdateState.IsUpdating;
 
-            m_SelectedIndexList.Clear();
+            ClearAllSelectedList();
             AfterUpdateSelectRange();
 
             // 只是更新页面则会直接返回，重新加载才会深入执行
@@ -190,7 +190,7 @@ namespace WallpaperToolBox
                 isSelectAll = false;
             }
 
-            UpdateSelectRange(0, m_WallpaperList.Count - 1, isSelectAll);
+            UpdateSelectedIndexListRange(0, m_WallpaperList.Count - 1, isSelectAll);
         }
 
         /// <summary>
@@ -265,6 +265,14 @@ namespace WallpaperToolBox
         #endregion 后台
 
         /// <summary>
+        /// 清空所有勾选下标列表(需要重写)
+        /// </summary>
+        protected virtual void ClearAllSelectedList()
+        {
+            m_SelectedIndexList.Clear();
+        }
+
+        /// <summary>
         /// 更新状态变化后
         /// </summary>
         private void AfterUpdateStateChanged()
@@ -299,19 +307,27 @@ namespace WallpaperToolBox
         }
 
         /// <summary>
+        /// 更新m_SelectedIndexList范围内的已选下标
+        /// </summary>
+        protected void UpdateSelectedIndexListRange(int startIndex, int endIndex, bool isSelected)
+        {
+            UpdateSelectedRange(m_SelectedIndexList, startIndex, endIndex, isSelected);
+        }
+
+        /// <summary>
         /// 更新范围内的已选下标
         /// </summary>
-        protected void UpdateSelectRange(int startIndex, int endIndex, bool isSelect)
+        protected void UpdateSelectedRange(List<int> selectedList, int startIndex, int endIndex, bool isSelected)
         {
             for (int i = startIndex; i <= endIndex; i++)
             {
-                if (isSelect && !m_SelectedIndexList.Contains(i))
+                if (isSelected && !selectedList.Contains(i))
                 {
-                    m_SelectedIndexList.Add(i);
+                    selectedList.Add(i);
                 }
-                else if (!isSelect)
+                else if (!isSelected)
                 {
-                    m_SelectedIndexList.Remove(i);
+                    selectedList.Remove(i);
                 }
             }
 
@@ -561,7 +577,7 @@ namespace WallpaperToolBox
         {
             int progress = e.ProgressPercentage;
 
-            // 壁纸读取进度条
+            // 同步壁纸读取器的进度
             if (m_WallpaperLoader.isLoading)
             {
                 m_ProgressBar.Value = progress;
@@ -687,7 +703,7 @@ namespace WallpaperToolBox
             {
                 m_ProgressBar.Hide();
                 panelUpdateState = VieweUpdateState.Updated;
-                UpdateSelectRange(0, m_WallpaperList.Count - 1, false);
+                UpdateSelectedIndexListRange(0, m_WallpaperList.Count - 1, false);
                 unpackPanel.WaitForReload();
             }
         }
@@ -728,7 +744,7 @@ namespace WallpaperToolBox
             {
                 m_ProgressBar.Hide();
                 panelUpdateState = VieweUpdateState.Updated;
-                UpdateSelectRange(0, m_WallpaperList.Count - 1, false);
+                UpdateSelectedIndexListRange(0, m_WallpaperList.Count - 1, false);
                 backupPanel.WaitForReload();
             }
         }
@@ -812,6 +828,11 @@ namespace WallpaperToolBox
         // 单击按钮
         private void UIHeaderBtnClick(object sender, EventArgs e)
         {
+            if (panelUpdateState == VieweUpdateState.IsUpdating)
+            {
+                return;
+            }
+
             UIHeaderButton btn = (UIHeaderButton)sender;
             int index = int.Parse(btn.Name);
             MouseEventArgs mouse_e = (MouseEventArgs)e;
@@ -823,11 +844,11 @@ namespace WallpaperToolBox
                 {
                     if (index > lastSelectIndex)
                     {
-                        UpdateSelectRange(lastSelectIndex, index, true);
+                        UpdateSelectedIndexListRange(lastSelectIndex, index, true);
                     }
                     else
                     {
-                        UpdateSelectRange(index, lastSelectIndex, true);
+                        UpdateSelectedIndexListRange(index, lastSelectIndex, true);
                     }
                 }
                 // ctrl+右键范围取消
@@ -835,22 +856,22 @@ namespace WallpaperToolBox
                 {
                     if (index > lastSelectIndex)
                     {
-                        UpdateSelectRange(lastSelectIndex, index, false);
+                        UpdateSelectedIndexListRange(lastSelectIndex, index, false);
                     }
                     else
                     {
-                        UpdateSelectRange(index, lastSelectIndex, false);
+                        UpdateSelectedIndexListRange(index, lastSelectIndex, false);
                     }
                 }
                 else
                 {
                     if (m_SelectedIndexList.Contains(index))
                     {
-                        UpdateSelectRange(index, index, false);
+                        UpdateSelectedIndexListRange(index, index, false);
                     }
                     else
                     {
-                        UpdateSelectRange(index, index, true);
+                        UpdateSelectedIndexListRange(index, index, true);
                     }
                 }
             }
@@ -862,6 +883,11 @@ namespace WallpaperToolBox
         // 双击按钮
         private void UIHeaderBtnDoubleClick(object sender, EventArgs e)
         {
+            if (panelUpdateState == VieweUpdateState.IsUpdating)
+            {
+                return;
+            }
+
             UIHeaderButton btn = (UIHeaderButton)sender;
             int index = int.Parse(btn.Name);
 
@@ -870,11 +896,11 @@ namespace WallpaperToolBox
             {
                 if (m_SelectedIndexList.Contains(index))
                 {
-                    UpdateSelectRange(index, index, false);
+                    UpdateSelectedIndexListRange(index, index, false);
                 }
                 else
                 {
-                    UpdateSelectRange(index, index, true);
+                    UpdateSelectedIndexListRange(index, index, true);
                 }
                 return;
             }

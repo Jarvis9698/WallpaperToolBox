@@ -144,17 +144,27 @@ namespace WallpaperToolBox
             }
 
             isLoading = true;
+            loadingProgress = 0;
             wallpaperList.Clear();
+            BeforeLoading();
 
             m_WallpaperLoadTask = new Task(LoadTask);
             m_WallpaperLoadTask.Start();
+        }
+
+        /// <summary>
+        /// 启动加载线程之前执行
+        /// </summary>
+        protected virtual void BeforeLoading()
+        {
+
         }
 
         protected virtual void LoadTask()
         {
             DirectoryInfo[] dirInfo = new DirectoryInfo(loadPath).GetDirectories();
             int maxProgress = dirInfo.Length;
-            for (int i = 0; i < dirInfo.Length; i++)
+            for (int i = 0; i < maxProgress; i++)
             {
                 Wallpaper wallpaper = Tools.LoadWallpaperValue(dirInfo[i]);
                 if (wallpaper != null)
@@ -162,9 +172,10 @@ namespace WallpaperToolBox
                     wallpaperList.Add(wallpaper);
                 }
 
-                loadingProgress = 100 * i / maxProgress;
+                loadingProgress = 100 * (i + 1) / maxProgress;
             }
 
+            loadingProgress = 100;
             isLoading = false;
             isLoaded = true;
             System.GC.Collect();
@@ -172,7 +183,7 @@ namespace WallpaperToolBox
         }
 
         /// <summary>
-        /// 移除壁纸
+        /// 移除壁纸（不删除文件）
         /// </summary>
         public virtual void Remove(List<Wallpaper> removeList)
         {
@@ -214,11 +225,31 @@ namespace WallpaperToolBox
 
     public class WallpaperChanger : WallpaperLoader
     {
+        /// <summary>
+        /// 新增壁纸总列表
+        /// </summary>
+        public List<Wallpaper> newWallpaperList = new List<Wallpaper>();
+        /// <summary>
+        /// 变更壁纸总列表
+        /// </summary>
+        public List<Wallpaper> changedWallpaperList = new List<Wallpaper>();
+        /// <summary>
+        /// 已删除壁纸总列表
+        /// </summary>
+        public List<Wallpaper> delWallpaperList = new List<Wallpaper>();
+
+        /// <summary>
+        /// 0-订阅壁纸加载器，1-本地备份壁纸加载器，2-官方备份壁纸加载器
+        /// </summary>
         WallpaperLoader[] m_Loaders;
 
-        public override void Init(string path)
+        /// <summary>
+        /// 初始化
+        /// <para>参数path无用，默认null，不需要输入</para>
+        /// </summary>
+        public override void Init(string path = null)
         {
-            base.Init(path);
+            base.Init(WallpaperManager.localBackupLoader.loadPath);
 
             m_Loaders = new WallpaperLoader[]
             {
@@ -232,6 +263,14 @@ namespace WallpaperToolBox
             }
         }
 
+        protected override void BeforeLoading()
+        {
+            newWallpaperList.Clear();
+            changedWallpaperList.Clear();
+            delWallpaperList.Clear();
+        }
+
+        // 该线程负责读取订阅、本低备份和官方备份壁纸，并比对
         protected override void LoadTask()
         {
             // 确保壁纸都已加载
@@ -243,6 +282,7 @@ namespace WallpaperToolBox
                 }
             }
 
+            // 90%进度用于读取壁纸
             bool isLoadersLoaded = false;
             int loadersProgress;
             while (!isLoadersLoaded)
@@ -260,9 +300,37 @@ namespace WallpaperToolBox
                     loadersProgress += m_Loaders[i].loadingProgress;
                 }
 
-                loadingProgress = loadersProgress / m_Loaders.Length;
+                loadingProgress = (int)(0.9f * loadersProgress / m_Loaders.Length);
             }
 
+            // 剩下10%进度用于比对变更
+            var oldWallpapersDic = GetWallpaperDic();
+            var localWallpaperList = WallpaperManager.localBackupLoader.wallpaperList;
+            for (int i = 0; i < localWallpaperList.Count; i++)
+            {
+                if (oldWallpapersDic.ContainsKey(localWallpaperList[i].id))
+                {
+                    if (oldWallpapersDic[localWallpaperList[i].id].lastWriteTime 
+                        > localWallpaperList[i].lastWriteTime)
+                    {
+                        // 更改的壁纸
+                        changedWallpaperList.Add(localWallpaperList[i]);
+                    }
+
+                    oldWallpapersDic.Remove(localWallpaperList[i].id);
+                }
+                else
+                {
+                    // 移除的壁纸
+                    delWallpaperList.Add(localWallpaperList[i]);
+                }
+
+                loadingProgress = 90 + 9 * (i + 1) / localWallpaperList.Count;
+            }
+            // 新增的壁纸
+            newWallpaperList = oldWallpapersDic.Values.ToList();
+
+            loadingProgress = 100;
             isLoading = false;
             isLoaded = true;
             System.GC.Collect();
@@ -293,21 +361,11 @@ namespace WallpaperToolBox
         }
 
         /// <summary>
-        /// 获取新增壁纸列表
+        /// 根据筛选条件获取新增壁纸列表
         /// </summary>
-        public List<Wallpaper> GetAddViewList(bool isEveryone, bool isQuestionable, bool isMature)
+        public List<Wallpaper> GetNewViewList(bool isEveryone, bool isQuestionable, bool isMature)
         {
-            var localList = WallpaperManager.localBackupLoader.wallpaperList;
-            var wallpaperDic = GetWallpaperDic();
-
-            for (int i = 0; i < localList.Count; i++)
-            {
-                if (wallpaperDic.ContainsKey(localList[i].id))
-                {
-                    wallpaperDic.Remove(localList[i].id);
-                }
-            }
-            wallpaperList = wallpaperDic.Values.ToList();
+            wallpaperList = newWallpaperList;
             return GetViewList(isEveryone, isQuestionable, isMature);
         }
 
@@ -316,22 +374,7 @@ namespace WallpaperToolBox
         /// </summary>
         public List<Wallpaper> GetChangedViewList(bool isEveryone, bool isQuestionable, bool isMature)
         {
-            var localList = WallpaperManager.localBackupLoader.wallpaperList;
-            var wallpaperDic = GetWallpaperDic();
-            wallpaperList = new List<Wallpaper>();
-
-            for (int i = 0; i < localList.Count; i++)
-            {
-                if (!wallpaperDic.ContainsKey(localList[i].id))
-                {
-                    continue;
-                }
-
-                if (wallpaperDic[localList[i].id].lastWriteTime > localList[i].lastWriteTime)
-                {
-                    wallpaperList.Add(localList[i]);
-                }
-            }
+            wallpaperList = changedWallpaperList;
             return GetViewList(isEveryone, isQuestionable, isMature);
         }
 
@@ -340,17 +383,7 @@ namespace WallpaperToolBox
         /// </summary>
         public List<Wallpaper> GetDelViewList(bool isEveryone, bool isQuestionable, bool isMature)
         {
-            var localList = WallpaperManager.localBackupLoader.wallpaperList;
-            var wallpaperDic = GetWallpaperDic();
-            wallpaperList = new List<Wallpaper>();
-
-            for (int i = 0; i < localList.Count; i++)
-            {
-                if (!wallpaperDic.ContainsKey(localList[i].id))
-                {
-                    wallpaperList.Add(localList[i]);
-                }
-            }
+            wallpaperList = delWallpaperList;
             return GetViewList(isEveryone, isQuestionable, isMature);
         }
     }
@@ -389,7 +422,7 @@ namespace WallpaperToolBox
             backupLoader.Init(SettingManager.setting.backupPath);
             unpackLoader.Init(SettingManager.setting.unpackPath);
 
-            wallpaperChanger.Init(SettingManager.setting.localBackupPath);
+            wallpaperChanger.Init();
         }
     }
 }

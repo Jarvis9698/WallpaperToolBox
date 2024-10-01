@@ -89,6 +89,10 @@ namespace WallpaperToolBox
         public const string SettingUnpackWaitLoadTip = "请等待解包后的壁纸文件读取完成";
         #endregion 常量_提示_设置页面
 
+        #region 常量_提示_本地备份管理页面_差异变更管理页面
+        public const string DataGridViewEmptyTip = "未发现有变更的壁纸\n可以按下重新读取并刷新列表\n或检查下过滤选项\n和设置的路径";
+        #endregion 常量_提示_本地备份管理页面_差异变更管理页面
+
         #region 常量_提示_解包页面
         public const string StoreViewEmptyTip = "一张壁纸都没找到\n可以按下刷新试试\n或检查下过滤选项\n和设置的路径";
         public const string StoreViewSelectEmptyTip = "请勾选需要解包的壁纸";
@@ -174,22 +178,24 @@ namespace WallpaperToolBox
 
     /// <summary>
     /// 壁纸预览列表 临时放在这里
+    /// <para>同时控制新增、修改、删除的变更管理列表
+    /// </para>
     /// </summary>
     public class WallpaperDataGridView : WallpaperFlowPanelBase
     {
-        UIDataGridView m_AddGridView;
-        UIDataGridViewFooter m_AddGridViewFooter;
-        List<Wallpaper> m_AddList = new List<Wallpaper>();
-        List<int> m_AddSelectedIndexList = new List<int>();
+        UIDataGridView m_NewGridView;
+        UIDataGridViewFooter m_NewGridViewFooter;
+        List<Wallpaper> m_NewWallpaperList = new List<Wallpaper>();
+        List<int> m_NewSelectedIndexList = new List<int>();
 
         UIDataGridView m_ChangedGridView;
         UIDataGridViewFooter m_ChangedGridViewFooter;
-        List<Wallpaper> m_ChangedList = new List<Wallpaper>();
+        List<Wallpaper> m_ChangedWallpaperList = new List<Wallpaper>();
         List<int> m_ChangedSelectedIndexList = new List<int>();
 
         UIDataGridView m_DelGridView;
         UIDataGridViewFooter m_DelGridViewFooter;
-        List<Wallpaper> m_DelList = new List<Wallpaper>();
+        List<Wallpaper> m_DelWallpaperList = new List<Wallpaper>();
         List <int> m_DelSelectedIndexList = new List<int>();
 
         #region 接口
@@ -208,12 +214,12 @@ namespace WallpaperToolBox
         /// <summary>
         /// 初始化托管的滑动列表
         /// </summary>
-        public void InitClass(UIDataGridView addGridView, UIDataGridViewFooter addFooter,
+        public void InitAllDataGridViews(UIDataGridView newGridView, UIDataGridViewFooter newFooter,
             UIDataGridView changedGridView, UIDataGridViewFooter changedFooter,
             UIDataGridView delGridView, UIDataGridViewFooter delFooter)
         {
-            m_AddGridView = addGridView;
-            m_AddGridViewFooter = addFooter;
+            m_NewGridView = newGridView;
+            m_NewGridViewFooter = newFooter;
 
             m_ChangedGridView = changedGridView;
             m_ChangedGridViewFooter = changedFooter;
@@ -221,42 +227,110 @@ namespace WallpaperToolBox
             m_DelGridView = delGridView;
             m_DelGridViewFooter = delFooter;
 
-            InitDataGridView();
+            InitDataGridView(m_NewGridView, m_NewGridViewFooter);
+            InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
+            InitDataGridView(m_DelGridView, m_DelGridViewFooter);
+
+            m_ProgressBar.Hide();
+            panelUpdateState = VieweUpdateState.Updated;
+
             isInited = true;
+        }
+
+        /// <summary>
+        /// 设置全选按钮(变更页面专用)
+        /// </summary>
+        public void SetSelectAllBtns(UIButton newBtn, UIButton changedBtn, UIButton delBtn)
+        {
+            newBtn.Click += (sender, e) =>
+            {
+                if (panelUpdateState != VieweUpdateState.Updated)
+                {
+
+                }
+            };
+
+            changedBtn.Click += (sender, e) =>
+            {
+                if (panelUpdateState != VieweUpdateState.Updated)
+                {
+
+                }
+            };
+
+            delBtn.Click += (sender, e) =>
+            {
+                if (panelUpdateState != VieweUpdateState.Updated)
+                {
+
+                }
+            };
         }
         #endregion 接口
 
-        private void InitDataGridView()
+        /// <summary>
+        /// 初始化列表UI
+        /// </summary>
+        private void InitDataGridView(UIDataGridView uiView, UIDataGridViewFooter footer)
         {
-            m_AddGridView.Rows.Clear();
-            m_AddGridView.Rows[0].Height = SettingManager.PreviewRowsHeight;
-            m_AddGridView.Rows[0].Cells[1].Value = "114514";
-            m_AddGridView.Rows[0].Cells[2].Value = SettingManager.StoreViewEmptyTip;
+            // 这里只初始化了新增列表，还未完善
+            uiView.Rows.Clear();
+            uiView.Rows[0].Height = SettingManager.PreviewRowsHeight;
+            // ID
+            uiView.Rows[0].Cells[1].Value = "114514";
+            // 名称
+            uiView.Rows[0].Cells[2].Value = SettingManager.DataGridViewEmptyTip;
+            // 类型
+            uiView.Rows[0].Cells[3].Value = "/";
+            // 年龄分级
+            uiView.Rows[0].Cells[4].Value = "/";
+            // 预览图
             Image image = Image.FromFile(SettingManager.currentDirectoryPath + "Images\\image_1.jpg");
             Bitmap bitmap = new Bitmap(image, SettingManager.PreviewImageSize, SettingManager.PreviewImageSize);
-            m_AddGridView.Rows[0].Cells[5].Value = bitmap;
+            uiView.Rows[0].Cells[5].Value = bitmap;
 
-            m_AddGridViewFooter.Clear();
-            m_ProgressBar.Hide();
-            panelUpdateState = VieweUpdateState.Updated;
+            footer.Clear();
+        }
+
+        protected override void ClearAllSelectedList()
+        {
+            base.ClearAllSelectedList();
+            m_NewSelectedIndexList.Clear();
+            m_ChangedSelectedIndexList.Clear();
+            m_DelSelectedIndexList.Clear();
         }
 
         #region 后台
+        /// <summary>
+        /// 加载列表的后台
+        /// </summary>
         protected override void LoadProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            // 前面95%进度用于读取壁纸数据
+            // 前面95%进度用于读取壁纸数据以及对比
             while (m_WallpaperLoader.isLoading)
             {
                 m_LoadProgressWorker.ReportProgress((int)(m_WallpaperLoader.loadingProgress * 0.95f));
                 Thread.Sleep(10);
             }
 
-            m_AddList = ((WallpaperChanger)m_WallpaperLoader).GetAddViewList(
+            m_NewWallpaperList = ((WallpaperChanger)m_WallpaperLoader).GetNewViewList(
+                m_EverySwitch.Active,
+                m_QuestionableSwitch.Active,
+                m_MatureSwitch.Active);
+            m_ChangedWallpaperList = ((WallpaperChanger)m_WallpaperLoader).GetChangedViewList(
+                m_EverySwitch.Active,
+                m_QuestionableSwitch.Active,
+                m_MatureSwitch.Active);
+            m_DelWallpaperList = ((WallpaperChanger)m_WallpaperLoader).GetDelViewList(
                 m_EverySwitch.Active,
                 m_QuestionableSwitch.Active,
                 m_MatureSwitch.Active);
 
-            // 后面5%进度用于刷新列表
+            //InitDataGridView(m_NewGridView, m_NewGridViewFooter);
+            //InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
+            //InitDataGridView(m_DelGridView, m_DelGridViewFooter);
+
+            // 后面5%进度用于刷新列表，此时progress不再表示进度，而是滚动列表每次刷新按钮的数量
             int progress = 0;
             while (panelUpdateState != VieweUpdateState.Updated)
             {
@@ -267,16 +341,196 @@ namespace WallpaperToolBox
             }
         }
 
-        // 加载后台同步进度
+        /// <summary>
+        /// 加载后台同步进度
+        /// </summary>
         protected override void LoadProgressWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
             int progress = e.ProgressPercentage;
+            // 同步壁纸变更比较器的进度
+            if (m_WallpaperLoader.isLoading)
+            {
+                m_ProgressBar.Value = progress;
+            }
+            // 刷新UI的进度
+            else
+            {
+                List<Wallpaper> wallpaperList;
+                UIDataGridView wallpaperGridView;
+                UIDataGridViewFooter wallpaperFooter;
+                int viewUpdatedProgress = 0;
+                int maxNum = 100;
+                // 刷新三个列表
+                for (int i = 0; i < 3; i++)
+                {
+                    if (i == 0)
+                    {
+                        wallpaperList = m_NewWallpaperList;
+                        wallpaperGridView = m_NewGridView;
+                        wallpaperFooter = m_NewGridViewFooter;
+                    }
+                    else if (i == 1)
+                    {
+                        wallpaperList = m_ChangedWallpaperList;
+                        wallpaperGridView = m_ChangedGridView;
+                        wallpaperFooter = m_ChangedGridViewFooter;
+                    }
+                    else
+                    {
+                        wallpaperList = m_DelWallpaperList;
+                        wallpaperGridView = m_DelGridView;
+                        wallpaperFooter = m_DelGridViewFooter;
+                    }
 
+                    if (wallpaperList == null || wallpaperList.Count == 0)
+                    {
+                        viewUpdatedProgress++;
+                    }
+                    else
+                    {
+                        // 更新列表
+                        maxNum = RefreshUIGridViewCell(wallpaperGridView, wallpaperList, progress, maxNum);
+                        if (maxNum > 0)
+                        {
+                            progress -= wallpaperList.Count;
+                            viewUpdatedProgress++;
+                            if (maxNum < 100)
+                            {
+                                progress = 0;
+                            }
+                        }
 
+                        // 待删除
+                        //if (progress >= wallpaperList.Count)
+                        //{
+                        //    progress -= wallpaperList.Count;
+                        //    viewUpdatedProgress++;
+                        //    continue;
+                        //}
+                        //else
+                        //{
+                        //    RefreshUIGridViewCell(wallpaperGridView, wallpaperList, progress, maxNum);
+                        //    if (progress >= wallpaperList.Count)
+                        //    {
+                        //        progress -= wallpaperList.Count;
+                        //        viewUpdatedProgress++;
+                        //    }
+                        //}
+                    }
+                }
+                m_ProgressBar.Value = 95 + 5 * viewUpdatedProgress / 3;
+            }
+
+            // 加载完成
+            if (m_WallpaperLoader.isLoaded && m_ProgressBar.Value >= 100)
+            {
+
+                m_ProgressBar.Hide();
+                m_ProgressBar.Value = 0;
+                panelUpdateState = VieweUpdateState.Updated;
+            }
+
+        }
+
+        /// <summary>
+        /// 刷新列表信息
+        /// </summary>
+        private int RefreshUIGridViewCell(UIDataGridView gridView, List<Wallpaper> wallpaperList, int index, int maxNum)
+        {
+            int rowCount = gridView.RowCount;
+            int wallpaperCount = wallpaperList.Count;
+            int n = 0;
+            int i = 0;
+            // 增加行数
+            if (rowCount < wallpaperCount)
+            {
+                for (i = rowCount; i < wallpaperCount && i - rowCount < maxNum; i++)
+                {
+                    gridView.Rows.Add(1);
+                }
+                if ((i - rowCount) >= n)
+                {
+                    n = i - rowCount;
+                }
+            }
+            // 减少行数
+            else if (rowCount > wallpaperCount)
+            {
+                for (i = 0; i < maxNum && wallpaperList.Count < gridView.RowCount; i++)
+                {
+                    gridView.Rows.RemoveAt(gridView.Rows.Count - 1);
+                }
+                if (i >= n)
+                {
+                    n = i;
+                }
+            }
+
+            // 逐行设置信息
+            for (i = index; i < wallpaperList.Count && i < gridView.RowCount; i++)
+            {
+                gridView.Rows[i].Height = SettingManager.PreviewRowsHeight;
+                gridView.Rows[i].Cells[1].Value = wallpaperList[i].id;
+                gridView.Rows[i].Cells[2].Value = wallpaperList[i].title;
+                gridView.Rows[i].Cells[3].Value = wallpaperList[i].type;
+                gridView.Rows[i].Cells[4].Value = wallpaperList[i].contentrating;
+                gridView.Rows[i].Cells[5].Value = wallpaperList[i].previewImage;
+            }
+            if ((i - index) >= n)
+            {
+                n = i - index;
+            }
+
+            return maxNum - n;
         }
         #endregion 后台
 
         #region UI事件
+        // 注意：因为同时控制三个列表，UI事件要做好区分
+
+        // 左键单击列表
+        private void DataGridViewCellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+            if (panelUpdateState == VieweUpdateState.IsUpdating)
+            {
+                return;
+            }
+
+            List<int> selectedList;
+            List<Wallpaper> viewList;
+            UIDataGridView gridView = ((UIDataGridView)sender);
+            // 区分变更类型
+            if (gridView.Name == "")
+            {
+                selectedList = m_NewSelectedIndexList;
+                viewList = m_NewWallpaperList;
+            }
+            else if (gridView.Name == "")
+            {
+                selectedList = m_ChangedSelectedIndexList;
+                viewList = m_ChangedWallpaperList;
+            }
+            else
+            {
+                selectedList = m_DelSelectedIndexList;
+                viewList = m_DelWallpaperList;
+            }
+
+            if (e.ColumnIndex == 0 && viewList.Count > 0)
+            {
+                bool isSelected = !(bool)gridView.Rows[e.RowIndex].Cells[0].EditedFormattedValue;
+                DataGridViewCheckBoxCell chekBox = (DataGridViewCheckBoxCell)gridView.Rows[e.RowIndex].Cells[0];
+                chekBox.Value = isSelected;
+                chekBox.EditingCellFormattedValue = isSelected;
+
+                // 更新下标
+
+            }
+        }
         #endregion UI事件
     }
 }
