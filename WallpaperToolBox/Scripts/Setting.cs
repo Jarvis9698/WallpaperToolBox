@@ -326,10 +326,6 @@ namespace WallpaperToolBox
                 m_QuestionableSwitch.Active,
                 m_MatureSwitch.Active);
 
-            //InitDataGridView(m_NewGridView, m_NewGridViewFooter);
-            //InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
-            //InitDataGridView(m_DelGridView, m_DelGridViewFooter);
-
             // 后面5%进度用于刷新列表，此时progress不再表示进度，而是滚动列表每次刷新按钮的数量
             int progress = 0;
             while (panelUpdateState != VieweUpdateState.Updated)
@@ -399,23 +395,6 @@ namespace WallpaperToolBox
                                 progress = 0;
                             }
                         }
-
-                        // 待删除
-                        //if (progress >= wallpaperList.Count)
-                        //{
-                        //    progress -= wallpaperList.Count;
-                        //    viewUpdatedProgress++;
-                        //    continue;
-                        //}
-                        //else
-                        //{
-                        //    RefreshUIGridViewCell(wallpaperGridView, wallpaperList, progress, maxNum);
-                        //    if (progress >= wallpaperList.Count)
-                        //    {
-                        //        progress -= wallpaperList.Count;
-                        //        viewUpdatedProgress++;
-                        //    }
-                        //}
                     }
                 }
                 m_ProgressBar.Value = 95 + 5 * viewUpdatedProgress / 3;

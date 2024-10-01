@@ -314,6 +314,7 @@ namespace WallpaperToolBox
                 newGridView, newGridViewFooter,
                 changedGridView, changedGridViewFooter,
                 delGridView, delGridViewFooter);
+            m_GridViewPanel.SetReloadBtn(uiButton5);
         }
         #endregion 本地备份管理页面_差异变更管理页面
 
