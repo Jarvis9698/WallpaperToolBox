@@ -182,15 +182,15 @@ namespace WallpaperToolBox
         /// <summary>
         /// 全选 / 全不选
         /// </summary>
-        public virtual void SelectAll()
+        public virtual void SelectAll(List<int> selectedList, List<Wallpaper> wallpaperList)
         {
             bool isSelectAll = true;
-            if (m_SelectedIndexList.Count == m_WallpaperList.Count)
+            if (selectedList.Count == wallpaperList.Count)
             {
                 isSelectAll = false;
             }
 
-            UpdateSelectedIndexListRange(0, m_WallpaperList.Count - 1, isSelectAll);
+            UpdateSelectedRange(selectedList, 0, wallpaperList.Count - 1, isSelectAll);
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace WallpaperToolBox
                 {
                     return;
                 }
-                SelectAll();
+                SelectAll(m_SelectedIndexList, m_WallpaperList);
             };
         }
 

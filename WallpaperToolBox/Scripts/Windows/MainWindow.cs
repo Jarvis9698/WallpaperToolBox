@@ -300,7 +300,6 @@ namespace WallpaperToolBox
         #endregion 本地备份管理页面_壁纸预览页面
 
         #region 本地备份管理页面_差异变更管理页面
-        // 待更新
         void InitLocalBackupPage_1()
         {
             m_GridViewPanel.Init(
@@ -315,6 +314,10 @@ namespace WallpaperToolBox
                 changedGridView, changedGridViewFooter,
                 delGridView, delGridViewFooter);
             m_GridViewPanel.SetReloadBtn(uiButton5);
+            m_GridViewPanel.SetSelectAllBtns(
+                newViewSelectAllBtn,
+                changedViewSelectAllBtn,
+                delViewSelectAllBtn);
         }
         #endregion 本地备份管理页面_差异变更管理页面
 

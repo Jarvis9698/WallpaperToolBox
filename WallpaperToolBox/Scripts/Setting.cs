@@ -218,14 +218,24 @@ namespace WallpaperToolBox
             UIDataGridView changedGridView, UIDataGridViewFooter changedFooter,
             UIDataGridView delGridView, UIDataGridViewFooter delFooter)
         {
+            DataGridViewCellEventHandler onClick = new DataGridViewCellEventHandler(DataGridViewCellClick);
+            DataGridViewCellEventHandler onDoubleClick = new DataGridViewCellEventHandler(DataGridViewCellDoubleClick);
+
             m_NewGridView = newGridView;
             m_NewGridViewFooter = newFooter;
+            m_NewGridView.CellClick += onClick;
+            m_NewGridView.CellDoubleClick += onDoubleClick;
+
 
             m_ChangedGridView = changedGridView;
             m_ChangedGridViewFooter = changedFooter;
+            m_ChangedGridView.CellClick += onClick;
+            m_ChangedGridView.CellDoubleClick += onDoubleClick;
 
             m_DelGridView = delGridView;
             m_DelGridViewFooter = delFooter;
+            m_DelGridView.CellClick += onClick;
+            m_DelGridView.CellDoubleClick += onDoubleClick;
 
             InitDataGridView(m_NewGridView, m_NewGridViewFooter);
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
@@ -246,25 +256,42 @@ namespace WallpaperToolBox
             {
                 if (panelUpdateState != VieweUpdateState.Updated)
                 {
-
+                    return;
                 }
+
+                SelectAll(m_NewSelectedIndexList, m_NewWallpaperList);
+                UpdateCheckBoxCell(m_NewGridView, m_NewSelectedIndexList);
             };
 
             changedBtn.Click += (sender, e) =>
             {
                 if (panelUpdateState != VieweUpdateState.Updated)
                 {
-
+                    return;
                 }
+
+                SelectAll(m_ChangedSelectedIndexList, m_ChangedWallpaperList);
+                UpdateCheckBoxCell(m_ChangedGridView, m_ChangedSelectedIndexList);
             };
 
             delBtn.Click += (sender, e) =>
             {
                 if (panelUpdateState != VieweUpdateState.Updated)
                 {
-
+                    return;
                 }
+
+                SelectAll(m_DelSelectedIndexList, m_DelWallpaperList);
+                UpdateCheckBoxCell(m_DelGridView, m_DelSelectedIndexList);
             };
+        }
+
+        public override void UpdatePanel()
+        {
+            base.UpdatePanel();
+            InitDataGridView(m_NewGridView, m_NewGridViewFooter);
+            InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
+            InitDataGridView(m_DelGridView, m_DelGridViewFooter);
         }
         #endregion 接口
 
@@ -298,6 +325,20 @@ namespace WallpaperToolBox
             m_NewSelectedIndexList.Clear();
             m_ChangedSelectedIndexList.Clear();
             m_DelSelectedIndexList.Clear();
+        }
+
+        /// <summary>
+        /// 更具已选下标列表更新列表UI的勾选状态
+        /// </summary>
+        private void UpdateCheckBoxCell(UIDataGridView uiView, List<int> selecetedList)
+        {
+            DataGridViewCheckBoxCell checkBox;
+            for (int i = 0; i < uiView.Rows.Count; i++)
+            {
+                checkBox = (DataGridViewCheckBoxCell)uiView.Rows[i].Cells[0];
+                checkBox.Value = selecetedList.Contains(i);
+                checkBox.EditingCellFormattedValue = checkBox.Value;
+            }
         }
 
         #region 后台
@@ -378,22 +419,15 @@ namespace WallpaperToolBox
                         wallpaperFooter = m_DelGridViewFooter;
                     }
 
-                    if (wallpaperList == null || wallpaperList.Count == 0)
+                    // 更新列表
+                    maxNum = RefreshUIGridViewCell(wallpaperGridView, wallpaperList, progress, maxNum);
+                    if (maxNum > 0)
                     {
+                        progress -= wallpaperList.Count;
                         viewUpdatedProgress++;
-                    }
-                    else
-                    {
-                        // 更新列表
-                        maxNum = RefreshUIGridViewCell(wallpaperGridView, wallpaperList, progress, maxNum);
-                        if (maxNum > 0)
+                        if (maxNum < 100)
                         {
-                            progress -= wallpaperList.Count;
-                            viewUpdatedProgress++;
-                            if (maxNum < 100)
-                            {
-                                progress = 0;
-                            }
+                            progress = 0;
                         }
                     }
                 }
@@ -432,18 +466,6 @@ namespace WallpaperToolBox
                     n = i - rowCount;
                 }
             }
-            // 减少行数
-            else if (rowCount > wallpaperCount)
-            {
-                for (i = 0; i < maxNum && wallpaperList.Count < gridView.RowCount; i++)
-                {
-                    gridView.Rows.RemoveAt(gridView.Rows.Count - 1);
-                }
-                if (i >= n)
-                {
-                    n = i;
-                }
-            }
 
             // 逐行设置信息
             for (i = index; i < wallpaperList.Count && i < gridView.RowCount; i++)
@@ -467,39 +489,41 @@ namespace WallpaperToolBox
         #region UI事件
         // 注意：因为同时控制三个列表，UI事件要做好区分
 
-        // 左键单击列表
+        /// <summary>
+        /// 左键单击列表
+        /// </summary>
         private void DataGridViewCellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
             {
                 return;
             }
-            if (panelUpdateState == VieweUpdateState.IsUpdating)
+            if (panelUpdateState <= VieweUpdateState.IsUpdating)
             {
                 return;
             }
 
             List<int> selectedList;
-            List<Wallpaper> viewList;
+            List<Wallpaper> wallpaperList;
             UIDataGridView gridView = ((UIDataGridView)sender);
             // 区分变更类型
-            if (gridView.Name == "")
+            if (gridView.Name == "newGridView")
             {
                 selectedList = m_NewSelectedIndexList;
-                viewList = m_NewWallpaperList;
+                wallpaperList = m_NewWallpaperList;
             }
-            else if (gridView.Name == "")
+            else if (gridView.Name == "changedGridView")
             {
                 selectedList = m_ChangedSelectedIndexList;
-                viewList = m_ChangedWallpaperList;
+                wallpaperList = m_ChangedWallpaperList;
             }
             else
             {
                 selectedList = m_DelSelectedIndexList;
-                viewList = m_DelWallpaperList;
+                wallpaperList = m_DelWallpaperList;
             }
 
-            if (e.ColumnIndex == 0 && viewList.Count > 0)
+            if (e.ColumnIndex == 0 && wallpaperList.Count > 0)
             {
                 bool isSelected = !(bool)gridView.Rows[e.RowIndex].Cells[0].EditedFormattedValue;
                 DataGridViewCheckBoxCell chekBox = (DataGridViewCheckBoxCell)gridView.Rows[e.RowIndex].Cells[0];
@@ -507,7 +531,45 @@ namespace WallpaperToolBox
                 chekBox.EditingCellFormattedValue = isSelected;
 
                 // 更新下标
+                UpdateSelectedRange(selectedList, e.RowIndex, e.RowIndex, isSelected);
+            }
+        }
 
+        /// <summary>
+        /// 左键双击列表
+        /// </summary>
+        private void DataGridViewCellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex == 0)
+            {
+                return;
+            }
+            if (panelUpdateState <= VieweUpdateState.IsUpdating)
+            {
+                return;
+            }
+
+            List<Wallpaper> wallpaperList;
+            UIDataGridView gridView = ((UIDataGridView)sender);
+            // 区分变更类型
+            if (gridView.Name == "newGridView")
+            {
+                wallpaperList = m_NewWallpaperList;
+            }
+            else if (gridView.Name == "changedGridView")
+            {
+                wallpaperList = m_ChangedWallpaperList;
+            }
+            else
+            {
+                wallpaperList = m_DelWallpaperList;
+            }
+
+            if (wallpaperList.Count > 0)
+            {
+                string path = wallpaperList[e.RowIndex].directoryPath;
+                // 打开目录
+                System.Diagnostics.Process.Start(path);
             }
         }
         #endregion UI事件
