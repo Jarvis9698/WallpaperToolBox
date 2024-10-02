@@ -119,9 +119,9 @@
             this.localBackupPreviewCountLabel1 = new Sunny.UI.UILabel();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.uiPanel4 = new Sunny.UI.UIPanel();
-            this.uiButton2 = new Sunny.UI.UIButton();
-            this.uiButton3 = new Sunny.UI.UIButton();
-            this.uiButton5 = new Sunny.UI.UIButton();
+            this.syncBtn1 = new Sunny.UI.UIButton();
+            this.rollbackBtn1 = new Sunny.UI.UIButton();
+            this.reloadBtn1 = new Sunny.UI.UIButton();
             this.changedPanelSwitch3 = new Sunny.UI.UISwitch();
             this.changedPanelSwitch2 = new Sunny.UI.UISwitch();
             this.changedPanelSwitch1 = new Sunny.UI.UISwitch();
@@ -1313,9 +1313,9 @@
             this.uiPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.uiPanel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.uiPanel4.Controls.Add(this.uiButton2);
-            this.uiPanel4.Controls.Add(this.uiButton3);
-            this.uiPanel4.Controls.Add(this.uiButton5);
+            this.uiPanel4.Controls.Add(this.syncBtn1);
+            this.uiPanel4.Controls.Add(this.rollbackBtn1);
+            this.uiPanel4.Controls.Add(this.reloadBtn1);
             this.uiPanel4.Controls.Add(this.changedPanelSwitch3);
             this.uiPanel4.Controls.Add(this.changedPanelSwitch2);
             this.uiPanel4.Controls.Add(this.changedPanelSwitch1);
@@ -1335,56 +1335,56 @@
             this.uiPanel4.Text = null;
             this.uiPanel4.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // uiButton2
+            // syncBtn1
             // 
-            this.uiButton2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.uiButton2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiButton2.Location = new System.Drawing.Point(631, 6);
-            this.uiButton2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiButton2.Name = "uiButton2";
-            this.uiButton2.Size = new System.Drawing.Size(96, 35);
-            this.uiButton2.Style = Sunny.UI.UIStyle.Custom;
-            this.uiButton2.StyleCustomMode = true;
-            this.uiButton2.TabIndex = 15;
-            this.uiButton2.Text = "同步";
-            this.uiButton2.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.syncBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.syncBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.syncBtn1.Location = new System.Drawing.Point(631, 6);
+            this.syncBtn1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.syncBtn1.Name = "syncBtn1";
+            this.syncBtn1.Size = new System.Drawing.Size(96, 35);
+            this.syncBtn1.Style = Sunny.UI.UIStyle.Custom;
+            this.syncBtn1.StyleCustomMode = true;
+            this.syncBtn1.TabIndex = 15;
+            this.syncBtn1.Text = "同步";
+            this.syncBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             // 
-            // uiButton3
+            // rollbackBtn1
             // 
-            this.uiButton3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.uiButton3.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
-            this.uiButton3.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
-            this.uiButton3.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
-            this.uiButton3.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.uiButton3.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.uiButton3.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiButton3.Location = new System.Drawing.Point(733, 6);
-            this.uiButton3.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiButton3.Name = "uiButton3";
-            this.uiButton3.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
-            this.uiButton3.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
-            this.uiButton3.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.uiButton3.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.uiButton3.Size = new System.Drawing.Size(96, 35);
-            this.uiButton3.Style = Sunny.UI.UIStyle.Custom;
-            this.uiButton3.StyleCustomMode = true;
-            this.uiButton3.TabIndex = 16;
-            this.uiButton3.Text = "撤销更改";
-            this.uiButton3.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.rollbackBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.rollbackBtn1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
+            this.rollbackBtn1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
+            this.rollbackBtn1.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
+            this.rollbackBtn1.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.rollbackBtn1.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.rollbackBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.rollbackBtn1.Location = new System.Drawing.Point(733, 6);
+            this.rollbackBtn1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.rollbackBtn1.Name = "rollbackBtn1";
+            this.rollbackBtn1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
+            this.rollbackBtn1.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
+            this.rollbackBtn1.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.rollbackBtn1.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.rollbackBtn1.Size = new System.Drawing.Size(96, 35);
+            this.rollbackBtn1.Style = Sunny.UI.UIStyle.Custom;
+            this.rollbackBtn1.StyleCustomMode = true;
+            this.rollbackBtn1.TabIndex = 16;
+            this.rollbackBtn1.Text = "撤销更改";
+            this.rollbackBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             // 
-            // uiButton5
+            // reloadBtn1
             // 
-            this.uiButton5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.uiButton5.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiButton5.Location = new System.Drawing.Point(433, 6);
-            this.uiButton5.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiButton5.Name = "uiButton5";
-            this.uiButton5.Size = new System.Drawing.Size(192, 35);
-            this.uiButton5.Style = Sunny.UI.UIStyle.Custom;
-            this.uiButton5.StyleCustomMode = true;
-            this.uiButton5.TabIndex = 14;
-            this.uiButton5.Text = "重新读取并刷新列表";
-            this.uiButton5.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.reloadBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.reloadBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.reloadBtn1.Location = new System.Drawing.Point(433, 6);
+            this.reloadBtn1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.reloadBtn1.Name = "reloadBtn1";
+            this.reloadBtn1.Size = new System.Drawing.Size(192, 35);
+            this.reloadBtn1.Style = Sunny.UI.UIStyle.Custom;
+            this.reloadBtn1.StyleCustomMode = true;
+            this.reloadBtn1.TabIndex = 14;
+            this.reloadBtn1.Text = "重新读取并刷新列表";
+            this.reloadBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             // 
             // changedPanelSwitch3
             // 
@@ -3053,9 +3053,9 @@
         private Sunny.UI.UIFlowLayoutPanel uiFlowLayoutPanel1;
         private Sunny.UI.UIDataGridView newGridView;
         private Sunny.UI.UIPanel uiPanel4;
-        private Sunny.UI.UIButton uiButton2;
-        private Sunny.UI.UIButton uiButton3;
-        private Sunny.UI.UIButton uiButton5;
+        private Sunny.UI.UIButton syncBtn1;
+        private Sunny.UI.UIButton rollbackBtn1;
+        private Sunny.UI.UIButton reloadBtn1;
         private Sunny.UI.UISwitch changedPanelSwitch3;
         private Sunny.UI.UISwitch changedPanelSwitch2;
         private Sunny.UI.UISwitch changedPanelSwitch1;

@@ -286,9 +286,32 @@ namespace WallpaperToolBox
             };
         }
 
+        /// <summary>
+        /// 设置UI按钮
+        /// </summary>
+        public void SetUIBtn(UIButton syncBtn, UIButton rollbackBtn)
+        {
+            // 同步按钮
+            syncBtn.Click += (sender, e) =>
+            {
+
+            };
+            // 回滚按钮
+            rollbackBtn.Click += (sender, e) =>
+            {
+
+            };
+        }
+
         public override void UpdatePanel()
         {
-            base.UpdatePanel();
+            base.UpdatePanel(); 
+
+            if (panelUpdateState >= VieweUpdateState.IsUpdating)
+            {
+                return;
+            }
+
             InitDataGridView(m_NewGridView, m_NewGridViewFooter);
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
             InitDataGridView(m_DelGridView, m_DelGridViewFooter);

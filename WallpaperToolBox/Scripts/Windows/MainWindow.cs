@@ -313,11 +313,12 @@ namespace WallpaperToolBox
                 newGridView, newGridViewFooter,
                 changedGridView, changedGridViewFooter,
                 delGridView, delGridViewFooter);
-            m_GridViewPanel.SetReloadBtn(uiButton5);
+            m_GridViewPanel.SetReloadBtn(reloadBtn1);
             m_GridViewPanel.SetSelectAllBtns(
                 newViewSelectAllBtn,
                 changedViewSelectAllBtn,
                 delViewSelectAllBtn);
+            m_GridViewPanel.SetUIBtn(syncBtn1, rollbackBtn1);
         }
         #endregion 本地备份管理页面_差异变更管理页面
 
