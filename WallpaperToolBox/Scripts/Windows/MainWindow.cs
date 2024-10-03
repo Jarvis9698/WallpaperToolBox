@@ -205,10 +205,11 @@ namespace WallpaperToolBox
                 storeMatureSwitch1);
             m_StorePanel.InitPanel(storeFlowLayoutPanel1);
             m_StorePanel.InitPreviewGroupBox(
-                storePreviewPicture1,
-                storePreviewNameLabel1,
-                storePreviewContentratingLabel1,
-                storePreviewTypeLabel1,
+                new InformationGroupBox(
+                    storePreviewPicture1,
+                    storePreviewNameLabel1,
+                    storePreviewContentratingLabel1,
+                    storePreviewTypeLabel1),
                 storePreviewCountLabel1);
             m_StorePanel.SetSelectAllBtn(storeSelectAllBtn1);
             m_StorePanel.SetReloadBtn(storeReloadBtn1);
@@ -284,10 +285,11 @@ namespace WallpaperToolBox
                 localBackupMatureSwitch1);
             m_LocalBackupPanel.InitPanel(localBackupFlowLayoutPanel1);
             m_LocalBackupPanel.InitPreviewGroupBox(
-                localBackupPreviewPicture1,
-                localBackupPreviewNameLabel1,
-                localBackupPreviewContentratingLabel1,
-                localBackupPreviewTypeLabel1,
+                new InformationGroupBox(
+                    localBackupPreviewPicture1,
+                    localBackupPreviewNameLabel1,
+                    localBackupPreviewContentratingLabel1,
+                    localBackupPreviewTypeLabel1),
                 localBackupPreviewCountLabel1);
             m_LocalBackupPanel.SetSelectAllBtn(localBackupSelectAllBtn1);
             m_LocalBackupPanel.SetReloadBtn(localBackupReloadBtn1);
@@ -340,10 +342,11 @@ namespace WallpaperToolBox
                 backupMatureSwitch1);
             m_BackupPanel.InitPanel(backupFlowLayoutPanel1);
             m_BackupPanel.InitPreviewGroupBox(
-                backupPreviewPicture1,
-                backupPreviewNameLabel1,
-                backupPreviewContentratingLabel1,
-                backupPreviewTypeLabel1,
+                new InformationGroupBox(
+                    backupPreviewPicture1,
+                    backupPreviewNameLabel1,
+                    backupPreviewContentratingLabel1,
+                    backupPreviewTypeLabel1),
                 backupPreviewCountLabel1);
             m_BackupPanel.SetSelectAllBtn(backupSelectAllBtn1);
             m_BackupPanel.SetReloadBtn(backupReloadBtn1);

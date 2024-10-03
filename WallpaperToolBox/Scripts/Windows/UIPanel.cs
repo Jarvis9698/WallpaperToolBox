@@ -36,6 +36,98 @@ namespace WallpaperToolBox
     }
 
     /// <summary>
+    /// 壁纸页面详情UI管理类
+    /// </summary>
+    public class InformationGroupBox
+    {
+        /// <summary>
+        /// 预览图
+        /// </summary>
+        PictureBox m_pictureBox;
+        /// <summary>
+        /// 壁纸名称
+        /// </summary>
+        UILabel m_NameLabel;
+        /// <summary>
+        /// 年龄分级
+        /// </summary>
+        UILabel m_ContentratingLabel;
+        /// <summary>
+        /// 壁纸类型
+        /// </summary>
+        UILabel m_TypeLabel;
+
+        public InformationGroupBox(
+            PictureBox pictureBox, 
+            UILabel nameLabel, 
+            UILabel contentratingLabel,
+            UILabel typeLabel)
+        {
+            m_pictureBox = pictureBox;
+            m_NameLabel = nameLabel;
+            m_ContentratingLabel = contentratingLabel;
+            m_TypeLabel = typeLabel;
+        }
+
+        /// <summary>
+        /// 初始化(或重置壁纸信息)
+        /// </summary>
+        public void Init()
+        {
+            m_pictureBox.Image = Tools.LoadImage(SettingManager.currentDirectoryPath + "Images\\image_1.jpg", SettingManager.PreviewInformationPictureSize);
+            m_NameLabel.Text = "未选择壁纸";
+            m_ContentratingLabel.Text = SettingManager.PreviewContentratingEmptyTip;
+            m_TypeLabel.Text = SettingManager.PreviewTypeEmptyTip;
+        }
+
+        /// <summary>
+        /// 更新壁纸信息
+        /// </summary>
+        public void Update(Wallpaper wallpaper)
+        {
+            string tempString = null;
+
+            // 更新图片
+            tempString = wallpaper.directoryPath + wallpaper.preview;
+            m_pictureBox.Image = Tools.LoadImage(tempString, SettingManager.PreviewInformationPictureSize);
+            
+            // 壁纸名
+            m_NameLabel.Text = wallpaper.title;
+
+            // 年龄分级
+            tempString = wallpaper.contentrating;
+            if (tempString == Contentrating.Everyone)
+            {
+                tempString = "大众级";
+            }
+            else if (tempString == Contentrating.Questionable)
+            {
+                tempString = "13+";
+            }
+            else if (tempString == Contentrating.Mature)
+            {
+                tempString = "18+";
+            }
+            else
+            {
+                tempString = SettingManager.PreviewContentratingEmptyTip;
+            }
+            tempString = wallpaper.dirSize + " " + tempString;
+            m_ContentratingLabel.Text = tempString;
+
+            tempString = wallpaper.type;
+            if (string.IsNullOrEmpty(tempString))
+            {
+                m_TypeLabel.Text = SettingManager.PreviewTypeEmptyTip;
+            }
+            else
+            {
+                m_TypeLabel.Text = "壁纸类型：" + tempString;
+            }
+        }
+    }
+
+    /// <summary>
     /// 预览壁纸UI基类
     /// </summary>
     public abstract class WallpaperFlowPanelBase
@@ -372,21 +464,9 @@ namespace WallpaperToolBox
         BackgroundWorker m_ToBackupProgressWorker = new BackgroundWorker();
 
         /// <summary>
-        /// 壁纸预览图
+        /// 壁纸信息管理类
         /// </summary>
-        PictureBox m_PreviewPictureBox;
-        /// <summary>
-        /// 壁纸预览名
-        /// </summary>
-        UILabel m_PreviewNameLabel;
-        /// <summary>
-        /// 壁纸分级
-        /// </summary>
-        UILabel m_PreviewContentratingLabel;
-        /// <summary>
-        /// 壁纸类型
-        /// </summary>
-        UILabel m_previewTypeLabel;
+        InformationGroupBox m_InformationGroupBox;
         /// <summary>
         /// 壁纸预览数量
         /// </summary>
@@ -422,19 +502,13 @@ namespace WallpaperToolBox
         /// 壁纸信息UI初始化
         /// </summary>
         public void InitPreviewGroupBox(
-            PictureBox previewPictureBox,
-            UILabel previewNameLabel,
-            UILabel previewContentratingLabel,
-            UILabel previewTypeLabel,
+            InformationGroupBox informationGroupBox,
             UILabel previewCountLabel)
         {
-            m_PreviewPictureBox = previewPictureBox;
-            m_PreviewNameLabel = previewNameLabel;
-            m_PreviewContentratingLabel = previewContentratingLabel;
-            m_previewTypeLabel = previewTypeLabel;
+            m_InformationGroupBox = informationGroupBox;
             m_PreviewCountLabel = previewCountLabel;
 
-            InitPreviewGroupBox();
+            m_InformationGroupBox.Init();
         }
 
         /// <summary>
@@ -599,7 +673,7 @@ namespace WallpaperToolBox
 
             if (m_WallpaperLoader.isLoaded && m_ProgressBar.Value >= 100)
             {
-                InitPreviewGroupBox();
+                m_InformationGroupBox.Init();
                 m_ProgressBar.Hide();
                 m_ProgressBar.Value = 0;
                 panelUpdateState = VieweUpdateState.Updated;
@@ -918,11 +992,12 @@ namespace WallpaperToolBox
         {
             if (index < 0)
             {
-                InitPreviewGroupBox();
+                m_InformationGroupBox.Init();
+                UpdateCountLabel();
             }
             else
             {
-                UpdatePreviewGroupBox(m_WallpaperList[index]);
+                m_InformationGroupBox.Update(m_WallpaperList[index]);
             }
         }
 
@@ -944,68 +1019,11 @@ namespace WallpaperToolBox
         }
         #endregion 按钮
 
-        #region 壁纸信息预览框
-        /// <summary>
-        /// 初始化壁纸预览框
-        /// </summary>
-        private void InitPreviewGroupBox()
-        {
-            m_PreviewPictureBox.Image = Tools.LoadImage(SettingManager.currentDirectoryPath + "Images\\image_1.jpg", SettingManager.PreviewContentPictureSize);
-            m_PreviewNameLabel.Text = "未选择壁纸";
-            m_PreviewContentratingLabel.Text = SettingManager.PreviewContentratingEmptyTip;
-            m_previewTypeLabel.Text = SettingManager.PreviewTypeEmptyTip;
-
-            UpdateCountLabel();
-        }
-
         // 更新合计&已选文本
         private void UpdateCountLabel()
         {
             m_PreviewCountLabel.Text = "合计: " + m_WallpaperList.Count + "\n已选 " + m_SelectedIndexList.Count + " 个";
         }
-
-        /// <summary>
-        /// 更新壁纸预览框
-        /// </summary>
-        private void UpdatePreviewGroupBox(Wallpaper wallpaper)
-        {
-            string imagePath = wallpaper.directoryPath + wallpaper.preview;
-            m_PreviewPictureBox.Image = Tools.LoadImage(imagePath, SettingManager.PreviewContentPictureSize);
-            m_PreviewNameLabel.Text = wallpaper.title;
-
-            string contentratingText = wallpaper.contentrating;
-            if (contentratingText == Contentrating.Everyone)
-            {
-                contentratingText = "大众级";
-            }
-            else if (contentratingText == Contentrating.Questionable)
-            {
-                contentratingText = "13+";
-            }
-            else if (contentratingText == Contentrating.Mature)
-            {
-                contentratingText = "18+";
-            }
-            else
-            {
-                contentratingText = SettingManager.PreviewContentratingEmptyTip;
-            }
-            contentratingText = wallpaper.dirSize + " " + contentratingText;
-            m_PreviewContentratingLabel.Text = contentratingText;
-
-            string type = wallpaper.type;
-            if (string.IsNullOrEmpty(type))
-            {
-                m_previewTypeLabel.Text = SettingManager.PreviewTypeEmptyTip;
-            }
-            else
-            {
-                m_previewTypeLabel.Text = "壁纸类型：" + type;
-            }
-
-            System.GC.Collect();
-        }
-        #endregion 壁纸信息预览框
     }
 
     /// <summary>

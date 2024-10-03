@@ -58,7 +58,7 @@ namespace WallpaperToolBox
 
         public const int PreviewRowsHeight = 100;
         public const int PreviewImageSize = 96;
-        public const int PreviewContentPictureSize = 150;
+        public const int PreviewInformationPictureSize = 150;
 
         #region 常量_提示
 
@@ -596,5 +596,12 @@ namespace WallpaperToolBox
             }
         }
         #endregion UI事件
+
+        #region 信息统计UI
+        private void InitPreviewGropBox()
+        {
+
+        }
+        #endregion 信息统计UI
     }
 }
