@@ -259,7 +259,6 @@ namespace WallpaperToolBox
             panelUpdateState = VieweUpdateState.IsUpdating;
 
             ClearAllSelectedList();
-            AfterUpdateSelectRange();
 
             // 只是更新页面则会直接返回，重新加载才会深入执行
             m_WallpaperLoader.Load();
@@ -677,6 +676,7 @@ namespace WallpaperToolBox
                 m_ProgressBar.Hide();
                 m_ProgressBar.Value = 0;
                 panelUpdateState = VieweUpdateState.Updated;
+                AfterUpdateSelectRange();
             }
         }
 
