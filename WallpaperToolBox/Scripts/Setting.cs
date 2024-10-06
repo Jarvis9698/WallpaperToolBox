@@ -307,7 +307,8 @@ namespace WallpaperToolBox
         {
             base.UpdatePanel(); 
 
-            if (panelUpdateState >= VieweUpdateState.IsUpdating)
+            // 避免切换页面后清空列表
+            if (panelUpdateState == VieweUpdateState.Updated)
             {
                 return;
             }

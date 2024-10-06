@@ -28,12 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -58,6 +52,12 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
             this.uiTabControlMenu1 = new Sunny.UI.UITabControlMenu();
             this.tabPage_Main = new System.Windows.Forms.TabPage();
@@ -130,12 +130,6 @@
             this.uiGroupBox1 = new Sunny.UI.UIGroupBox();
             this.newViewSelectAllBtn = new Sunny.UI.UIButton();
             this.newGridViewFooter = new Sunny.UI.UIDataGridViewFooter();
-            this.storeView1 = new Sunny.UI.UIDataGridView();
-            this.storeView1_Select = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.storeView1_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.storeView1_Title = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.storeView1_Preview = new System.Windows.Forms.DataGridViewImageColumn();
-            this.storeView1_Empty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.newGridView = new Sunny.UI.UIDataGridView();
             this.dataGridViewCheckBoxColumn1 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -206,8 +200,19 @@
             this.deleteBtn2 = new Sunny.UI.UIButton();
             this.storeSelectAllBtn2 = new Sunny.UI.UIButton();
             this.storeViewFooter1 = new Sunny.UI.UIDataGridViewFooter();
+            this.storeView1 = new Sunny.UI.UIDataGridView();
+            this.storeView1_Select = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.storeView1_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.storeView1_Title = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.storeView1_Preview = new System.Windows.Forms.DataGridViewImageColumn();
+            this.storeView1_Empty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.storeViewProgressWorker = new System.ComponentModel.BackgroundWorker();
             this.unpackViewProgressWorker = new System.ComponentModel.BackgroundWorker();
+            this.newPictureBox = new System.Windows.Forms.PictureBox();
+            this.newNameLabel = new Sunny.UI.UILabel();
+            this.newContentratingLabel = new Sunny.UI.UILabel();
+            this.newTypeLabel = new Sunny.UI.UILabel();
+            this.uiLabel6 = new Sunny.UI.UILabel();
             this.uiTabControlMenu1.SuspendLayout();
             this.tabPage_Setting.SuspendLayout();
             this.backupPathGroupBox.SuspendLayout();
@@ -230,7 +235,6 @@
             this.uiPanel4.SuspendLayout();
             this.uiFlowLayoutPanel1.SuspendLayout();
             this.uiGroupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.storeView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.newGridView)).BeginInit();
             this.uiGroupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.changedGridView)).BeginInit();
@@ -243,6 +247,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.backupPreviewPicture1)).BeginInit();
             this.tabPage_Unpack.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.unpackView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.storeView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.newPictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // uiTabControlMenu1
@@ -1491,6 +1497,11 @@
             // 
             this.uiGroupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox1.Controls.Add(this.uiLabel6);
+            this.uiGroupBox1.Controls.Add(this.newTypeLabel);
+            this.uiGroupBox1.Controls.Add(this.newContentratingLabel);
+            this.uiGroupBox1.Controls.Add(this.newNameLabel);
+            this.uiGroupBox1.Controls.Add(this.newPictureBox);
             this.uiGroupBox1.Controls.Add(this.newViewSelectAllBtn);
             this.uiGroupBox1.Controls.Add(this.newGridViewFooter);
             this.uiGroupBox1.Controls.Add(this.newGridView);
@@ -1504,7 +1515,7 @@
             this.uiGroupBox1.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
             this.uiGroupBox1.Radius = 10;
             this.uiGroupBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.uiGroupBox1.Size = new System.Drawing.Size(1022, 308);
+            this.uiGroupBox1.Size = new System.Drawing.Size(1022, 508);
             this.uiGroupBox1.Style = Sunny.UI.UIStyle.Custom;
             this.uiGroupBox1.StyleCustomMode = true;
             this.uiGroupBox1.TabIndex = 4;
@@ -1513,10 +1524,11 @@
             // 
             // newViewSelectAllBtn
             // 
+            this.newViewSelectAllBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.newViewSelectAllBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.newViewSelectAllBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.newViewSelectAllBtn.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.newViewSelectAllBtn.Location = new System.Drawing.Point(15, 266);
+            this.newViewSelectAllBtn.Location = new System.Drawing.Point(15, 466);
             this.newViewSelectAllBtn.MinimumSize = new System.Drawing.Size(1, 1);
             this.newViewSelectAllBtn.Name = "newViewSelectAllBtn";
             this.newViewSelectAllBtn.Radius = 10;
@@ -1529,13 +1541,12 @@
             // 
             // newGridViewFooter
             // 
-            this.newGridViewFooter.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.newGridViewFooter.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.newGridViewFooter.DataGridView = this.newGridView;
             this.newGridViewFooter.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.newGridViewFooter.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.newGridViewFooter.Location = new System.Drawing.Point(14, 264);
+            this.newGridViewFooter.Location = new System.Drawing.Point(14, 464);
             this.newGridViewFooter.MinimumSize = new System.Drawing.Size(1, 1);
             this.newGridViewFooter.Name = "newGridViewFooter";
             this.newGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
@@ -1545,121 +1556,6 @@
             this.newGridViewFooter.StyleCustomMode = true;
             this.newGridViewFooter.TabIndex = 4;
             this.newGridViewFooter.Text = "uiDataGridViewFooter1";
-            // 
-            // storeView1
-            // 
-            this.storeView1.AllowUserToResizeColumns = false;
-            this.storeView1.AllowUserToResizeRows = false;
-            dataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
-            dataGridViewCellStyle25.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle25.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle25;
-            this.storeView1.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.storeView1.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.Disable;
-            this.storeView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle26.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            dataGridViewCellStyle26.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle26.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.storeView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle26;
-            this.storeView1.ColumnHeadersHeight = 30;
-            this.storeView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.storeView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.storeView1_Select,
-            this.storeView1_ID,
-            this.storeView1_Title,
-            this.storeView1_Preview,
-            this.storeView1_Empty});
-            dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle28.BackColor = System.Drawing.SystemColors.ScrollBar;
-            dataGridViewCellStyle28.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle28.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle28.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle28.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle28.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.storeView1.DefaultCellStyle = dataGridViewCellStyle28;
-            this.storeView1.EnableHeadersVisualStyles = false;
-            this.storeView1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.storeView1.Location = new System.Drawing.Point(5, 54);
-            this.storeView1.Name = "storeView1";
-            this.storeView1.ReadOnly = true;
-            this.storeView1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.storeView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle29.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.storeView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle29;
-            this.storeView1.RowHeadersVisible = false;
-            this.storeView1.RowHeadersWidth = 40;
-            dataGridViewCellStyle30.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            dataGridViewCellStyle30.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle30.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle30.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeView1.RowsDefaultCellStyle = dataGridViewCellStyle30;
-            this.storeView1.RowTemplate.Height = 100;
-            this.storeView1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeView1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.storeView1.ScrollBarHandleHeight = 10;
-            this.storeView1.ScrollBarHandleWidth = 15;
-            this.storeView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.storeView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.storeView1.ScrollBarStyleInherited = false;
-            this.storeView1.ScrollBarWidth = 20;
-            this.storeView1.SelectedIndex = -1;
-            this.storeView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.storeView1.Size = new System.Drawing.Size(473, 560);
-            this.storeView1.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
-            this.storeView1.Style = Sunny.UI.UIStyle.Custom;
-            this.storeView1.TabIndex = 0;
-            this.storeView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.StoreView1_CellClick);
-            this.storeView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.StoreView1_CellDoubleClick);
-            // 
-            // storeView1_Select
-            // 
-            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle27.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle27.NullValue = false;
-            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.Color.Gray;
-            this.storeView1_Select.DefaultCellStyle = dataGridViewCellStyle27;
-            this.storeView1_Select.HeaderText = "选择";
-            this.storeView1_Select.Name = "storeView1_Select";
-            this.storeView1_Select.ReadOnly = true;
-            this.storeView1_Select.Width = 50;
-            // 
-            // storeView1_ID
-            // 
-            this.storeView1_ID.HeaderText = "id";
-            this.storeView1_ID.Name = "storeView1_ID";
-            this.storeView1_ID.ReadOnly = true;
-            // 
-            // storeView1_Title
-            // 
-            this.storeView1_Title.HeaderText = "名称";
-            this.storeView1_Title.Name = "storeView1_Title";
-            this.storeView1_Title.ReadOnly = true;
-            this.storeView1_Title.Width = 200;
-            // 
-            // storeView1_Preview
-            // 
-            this.storeView1_Preview.HeaderText = "预览图";
-            this.storeView1_Preview.Name = "storeView1_Preview";
-            this.storeView1_Preview.ReadOnly = true;
-            // 
-            // storeView1_Empty
-            // 
-            this.storeView1_Empty.HeaderText = "";
-            this.storeView1_Empty.Name = "storeView1_Empty";
-            this.storeView1_Empty.ReadOnly = true;
             // 
             // newGridView
             // 
@@ -1736,7 +1632,7 @@
             this.newGridView.ScrollBarWidth = 20;
             this.newGridView.SelectedIndex = -1;
             this.newGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.newGridView.Size = new System.Drawing.Size(773, 259);
+            this.newGridView.Size = new System.Drawing.Size(773, 459);
             this.newGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.newGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.newGridView.Style = Sunny.UI.UIStyle.Custom;
@@ -1804,7 +1700,7 @@
             this.uiGroupBox2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiGroupBox2.ForeColor = System.Drawing.Color.White;
-            this.uiGroupBox2.Location = new System.Drawing.Point(19, 325);
+            this.uiGroupBox2.Location = new System.Drawing.Point(251, 564);
             this.uiGroupBox2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiGroupBox2.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiGroupBox2.Name = "uiGroupBox2";
@@ -1820,6 +1716,7 @@
             // 
             // changedViewSelectAllBtn
             // 
+            this.changedViewSelectAllBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.changedViewSelectAllBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedViewSelectAllBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.changedViewSelectAllBtn.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1836,8 +1733,7 @@
             // 
             // changedGridViewFooter
             // 
-            this.changedGridViewFooter.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.changedGridViewFooter.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.changedGridViewFooter.DataGridView = this.changedGridView;
             this.changedGridViewFooter.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
@@ -2012,6 +1908,7 @@
             // 
             // delViewSelectAllBtn
             // 
+            this.delViewSelectAllBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.delViewSelectAllBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.delViewSelectAllBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.delViewSelectAllBtn.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -2028,8 +1925,7 @@
             // 
             // delGridViewFooter
             // 
-            this.delGridViewFooter.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.delGridViewFooter.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.delGridViewFooter.DataGridView = this.delGridView;
             this.delGridViewFooter.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
@@ -2872,6 +2768,121 @@
             this.storeViewFooter1.TabIndex = 1;
             this.storeViewFooter1.Text = "uiDataGridViewFooter1";
             // 
+            // storeView1
+            // 
+            this.storeView1.AllowUserToResizeColumns = false;
+            this.storeView1.AllowUserToResizeRows = false;
+            dataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
+            dataGridViewCellStyle25.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle25.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.storeView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle25;
+            this.storeView1.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.storeView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            this.storeView1.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.Disable;
+            this.storeView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle26.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            dataGridViewCellStyle26.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            dataGridViewCellStyle26.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.storeView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle26;
+            this.storeView1.ColumnHeadersHeight = 30;
+            this.storeView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.storeView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.storeView1_Select,
+            this.storeView1_ID,
+            this.storeView1_Title,
+            this.storeView1_Preview,
+            this.storeView1_Empty});
+            dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle28.BackColor = System.Drawing.SystemColors.ScrollBar;
+            dataGridViewCellStyle28.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            dataGridViewCellStyle28.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle28.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle28.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle28.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.storeView1.DefaultCellStyle = dataGridViewCellStyle28;
+            this.storeView1.EnableHeadersVisualStyles = false;
+            this.storeView1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.storeView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.storeView1.Location = new System.Drawing.Point(5, 54);
+            this.storeView1.Name = "storeView1";
+            this.storeView1.ReadOnly = true;
+            this.storeView1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.storeView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle29.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            dataGridViewCellStyle29.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle29.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle29.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle29.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.storeView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle29;
+            this.storeView1.RowHeadersVisible = false;
+            this.storeView1.RowHeadersWidth = 40;
+            dataGridViewCellStyle30.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            dataGridViewCellStyle30.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            dataGridViewCellStyle30.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle30.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.storeView1.RowsDefaultCellStyle = dataGridViewCellStyle30;
+            this.storeView1.RowTemplate.Height = 100;
+            this.storeView1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.storeView1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.storeView1.ScrollBarHandleHeight = 10;
+            this.storeView1.ScrollBarHandleWidth = 15;
+            this.storeView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.storeView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.storeView1.ScrollBarStyleInherited = false;
+            this.storeView1.ScrollBarWidth = 20;
+            this.storeView1.SelectedIndex = -1;
+            this.storeView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.storeView1.Size = new System.Drawing.Size(473, 560);
+            this.storeView1.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.storeView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
+            this.storeView1.Style = Sunny.UI.UIStyle.Custom;
+            this.storeView1.TabIndex = 0;
+            this.storeView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.StoreView1_CellClick);
+            this.storeView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.StoreView1_CellDoubleClick);
+            // 
+            // storeView1_Select
+            // 
+            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle27.BackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle27.NullValue = false;
+            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.Color.Gray;
+            this.storeView1_Select.DefaultCellStyle = dataGridViewCellStyle27;
+            this.storeView1_Select.HeaderText = "选择";
+            this.storeView1_Select.Name = "storeView1_Select";
+            this.storeView1_Select.ReadOnly = true;
+            this.storeView1_Select.Width = 50;
+            // 
+            // storeView1_ID
+            // 
+            this.storeView1_ID.HeaderText = "id";
+            this.storeView1_ID.Name = "storeView1_ID";
+            this.storeView1_ID.ReadOnly = true;
+            // 
+            // storeView1_Title
+            // 
+            this.storeView1_Title.HeaderText = "名称";
+            this.storeView1_Title.Name = "storeView1_Title";
+            this.storeView1_Title.ReadOnly = true;
+            this.storeView1_Title.Width = 200;
+            // 
+            // storeView1_Preview
+            // 
+            this.storeView1_Preview.HeaderText = "预览图";
+            this.storeView1_Preview.Name = "storeView1_Preview";
+            this.storeView1_Preview.ReadOnly = true;
+            // 
+            // storeView1_Empty
+            // 
+            this.storeView1_Empty.HeaderText = "";
+            this.storeView1_Empty.Name = "storeView1_Empty";
+            this.storeView1_Empty.ReadOnly = true;
+            // 
             // storeViewProgressWorker
             // 
             this.storeViewProgressWorker.WorkerReportsProgress = true;
@@ -2885,6 +2896,67 @@
             this.unpackViewProgressWorker.WorkerSupportsCancellation = true;
             this.unpackViewProgressWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.unpackViewProgressWorker_DoWork);
             this.unpackViewProgressWorker.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.unpackViewProgressWorker_ProgressChanged);
+            // 
+            // newPictureBox
+            // 
+            this.newPictureBox.InitialImage = null;
+            this.newPictureBox.Location = new System.Drawing.Point(835, 55);
+            this.newPictureBox.Name = "newPictureBox";
+            this.newPictureBox.Size = new System.Drawing.Size(150, 150);
+            this.newPictureBox.TabIndex = 6;
+            this.newPictureBox.TabStop = false;
+            // 
+            // newNameLabel
+            // 
+            this.newNameLabel.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.newNameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.newNameLabel.Location = new System.Drawing.Point(835, 208);
+            this.newNameLabel.Name = "newNameLabel";
+            this.newNameLabel.Size = new System.Drawing.Size(150, 70);
+            this.newNameLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.newNameLabel.StyleCustomMode = true;
+            this.newNameLabel.TabIndex = 7;
+            this.newNameLabel.Text = "壁纸名壁纸名壁纸名壁纸名";
+            this.newNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // newContentratingLabel
+            // 
+            this.newContentratingLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.newContentratingLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.newContentratingLabel.Location = new System.Drawing.Point(835, 278);
+            this.newContentratingLabel.Name = "newContentratingLabel";
+            this.newContentratingLabel.Size = new System.Drawing.Size(150, 45);
+            this.newContentratingLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.newContentratingLabel.StyleCustomMode = true;
+            this.newContentratingLabel.TabIndex = 8;
+            this.newContentratingLabel.Text = "年龄分级";
+            this.newContentratingLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // newTypeLabel
+            // 
+            this.newTypeLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.newTypeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.newTypeLabel.Location = new System.Drawing.Point(835, 323);
+            this.newTypeLabel.Name = "newTypeLabel";
+            this.newTypeLabel.Size = new System.Drawing.Size(150, 47);
+            this.newTypeLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.newTypeLabel.StyleCustomMode = true;
+            this.newTypeLabel.TabIndex = 9;
+            this.newTypeLabel.Text = "壁纸类型：";
+            this.newTypeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // uiLabel6
+            // 
+            this.uiLabel6.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel6.Location = new System.Drawing.Point(822, 382);
+            this.uiLabel6.Name = "uiLabel6";
+            this.uiLabel6.Size = new System.Drawing.Size(174, 110);
+            this.uiLabel6.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel6.StyleCustomMode = true;
+            this.uiLabel6.TabIndex = 10;
+            this.uiLabel6.Text = "（左键单击选择，双击打开目录，单击列表第一列可勾选/取消勾选）";
+            this.uiLabel6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // MainWindow
             // 
@@ -2924,7 +2996,6 @@
             this.uiPanel4.ResumeLayout(false);
             this.uiFlowLayoutPanel1.ResumeLayout(false);
             this.uiGroupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.storeView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.newGridView)).EndInit();
             this.uiGroupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.changedGridView)).EndInit();
@@ -2937,6 +3008,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.backupPreviewPicture1)).EndInit();
             this.tabPage_Unpack.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.unpackView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.storeView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.newPictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -3092,5 +3165,10 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewImageColumn dataGridViewImageColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private Sunny.UI.UILabel newNameLabel;
+        private System.Windows.Forms.PictureBox newPictureBox;
+        private Sunny.UI.UILabel newContentratingLabel;
+        private Sunny.UI.UILabel newTypeLabel;
+        private Sunny.UI.UILabel uiLabel6;
     }
 }
