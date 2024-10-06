@@ -70,6 +70,7 @@ namespace WallpaperToolBox
         public const string PreviewContentratingEmptyTip = "无年龄分级";
         public const string PreviewTypeEmptyTip = "无壁纸类型";
         public const string PreviewContentTip = "左键查看\n左键双击打开目录\n右键勾选\nshift+右键范围勾选\nctrl+右键范围取消";
+        public const string PreviewContentTip_2 = "左键单击选择\n双击打开目录\n单击列表第一列可勾选/取消勾选";
 
         #region 常量_提示_设置页面
         public const string SettingStoreSelectDirViewTip = "请选择创意工坊壁纸的存放目录";
@@ -185,16 +186,19 @@ namespace WallpaperToolBox
     {
         UIDataGridView m_NewGridView;
         UIDataGridViewFooter m_NewGridViewFooter;
+        InformationGroupBox m_newInformationGroupBox;
         List<Wallpaper> m_NewWallpaperList = new List<Wallpaper>();
         List<int> m_NewSelectedIndexList = new List<int>();
 
         UIDataGridView m_ChangedGridView;
         UIDataGridViewFooter m_ChangedGridViewFooter;
+        InformationGroupBox m_changedInformationGroupBox;
         List<Wallpaper> m_ChangedWallpaperList = new List<Wallpaper>();
         List<int> m_ChangedSelectedIndexList = new List<int>();
 
         UIDataGridView m_DelGridView;
         UIDataGridViewFooter m_DelGridViewFooter;
+        InformationGroupBox m_delInformationGroupBox;
         List<Wallpaper> m_DelWallpaperList = new List<Wallpaper>();
         List <int> m_DelSelectedIndexList = new List<int>();
 
@@ -214,28 +218,39 @@ namespace WallpaperToolBox
         /// <summary>
         /// 初始化托管的滑动列表
         /// </summary>
-        public void InitAllDataGridViews(UIDataGridView newGridView, UIDataGridViewFooter newFooter,
-            UIDataGridView changedGridView, UIDataGridViewFooter changedFooter,
-            UIDataGridView delGridView, UIDataGridViewFooter delFooter)
+        public void InitAllDataGridViews(UIDataGridView newGridView,
+            UIDataGridViewFooter newFooter,
+            InformationGroupBox newInformationGroupBox,
+            UIDataGridView changedGridView,
+            UIDataGridViewFooter changedFooter,
+            InformationGroupBox changedInformationGroupBox,
+            UIDataGridView delGridView,
+            UIDataGridViewFooter delFooter,
+            InformationGroupBox delInformationGroupBox)
         {
             DataGridViewCellEventHandler onClick = new DataGridViewCellEventHandler(DataGridViewCellClick);
             DataGridViewCellEventHandler onDoubleClick = new DataGridViewCellEventHandler(DataGridViewCellDoubleClick);
 
             m_NewGridView = newGridView;
             m_NewGridViewFooter = newFooter;
+            m_newInformationGroupBox = newInformationGroupBox;
             m_NewGridView.CellClick += onClick;
             m_NewGridView.CellDoubleClick += onDoubleClick;
 
 
             m_ChangedGridView = changedGridView;
             m_ChangedGridViewFooter = changedFooter;
+            m_changedInformationGroupBox = changedInformationGroupBox;
             m_ChangedGridView.CellClick += onClick;
             m_ChangedGridView.CellDoubleClick += onDoubleClick;
 
             m_DelGridView = delGridView;
             m_DelGridViewFooter = delFooter;
+            m_delInformationGroupBox = delInformationGroupBox;
             m_DelGridView.CellClick += onClick;
             m_DelGridView.CellDoubleClick += onDoubleClick;
+
+            InitInformationGroupBoxs();
 
             InitDataGridView(m_NewGridView, m_NewGridViewFooter);
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
@@ -245,6 +260,16 @@ namespace WallpaperToolBox
             panelUpdateState = VieweUpdateState.Updated;
 
             isInited = true;
+        }
+
+        /// <summary>
+        /// 初始化所有壁纸信息UI
+        /// </summary>
+        public void InitInformationGroupBoxs()
+        {
+            m_newInformationGroupBox.Init();
+            m_changedInformationGroupBox.Init();
+            m_delInformationGroupBox.Init();
         }
 
         /// <summary>
@@ -331,14 +356,12 @@ namespace WallpaperToolBox
             uiView.Rows[0].Cells[1].Value = "114514";
             // 名称
             uiView.Rows[0].Cells[2].Value = SettingManager.DataGridViewEmptyTip;
-            // 类型
+            // 最后更新日期
             uiView.Rows[0].Cells[3].Value = "/";
-            // 年龄分级
-            uiView.Rows[0].Cells[4].Value = "/";
             // 预览图
             Image image = Image.FromFile(SettingManager.currentDirectoryPath + "Images\\image_1.jpg");
             Bitmap bitmap = new Bitmap(image, SettingManager.PreviewImageSize, SettingManager.PreviewImageSize);
-            uiView.Rows[0].Cells[5].Value = bitmap;
+            uiView.Rows[0].Cells[4].Value = bitmap;
 
             footer.Clear();
         }
@@ -461,7 +484,8 @@ namespace WallpaperToolBox
             // 加载完成
             if (m_WallpaperLoader.isLoaded && m_ProgressBar.Value >= 100)
             {
-
+                InitInformationGroupBoxs();
+                UpdateGridViewFooters();
                 m_ProgressBar.Hide();
                 m_ProgressBar.Value = 0;
                 panelUpdateState = VieweUpdateState.Updated;
@@ -497,9 +521,8 @@ namespace WallpaperToolBox
                 gridView.Rows[i].Height = SettingManager.PreviewRowsHeight;
                 gridView.Rows[i].Cells[1].Value = wallpaperList[i].id;
                 gridView.Rows[i].Cells[2].Value = wallpaperList[i].title;
-                gridView.Rows[i].Cells[3].Value = wallpaperList[i].type;
-                gridView.Rows[i].Cells[4].Value = wallpaperList[i].contentrating;
-                gridView.Rows[i].Cells[5].Value = wallpaperList[i].previewImage;
+                gridView.Rows[i].Cells[3].Value = wallpaperList[i].lastWriteTime;
+                gridView.Rows[i].Cells[4].Value = wallpaperList[i].previewImage;
             }
             if ((i - index) >= n)
             {
@@ -530,21 +553,25 @@ namespace WallpaperToolBox
             List<int> selectedList;
             List<Wallpaper> wallpaperList;
             UIDataGridView gridView = ((UIDataGridView)sender);
+            InformationGroupBox informationGroupBox;
             // 区分变更类型
             if (gridView.Name == "newGridView")
             {
                 selectedList = m_NewSelectedIndexList;
                 wallpaperList = m_NewWallpaperList;
+                informationGroupBox = m_newInformationGroupBox;
             }
             else if (gridView.Name == "changedGridView")
             {
                 selectedList = m_ChangedSelectedIndexList;
                 wallpaperList = m_ChangedWallpaperList;
+                informationGroupBox = m_changedInformationGroupBox;
             }
             else
             {
                 selectedList = m_DelSelectedIndexList;
                 wallpaperList = m_DelWallpaperList;
+                informationGroupBox = m_delInformationGroupBox;
             }
 
             if (e.ColumnIndex == 0 && wallpaperList.Count > 0)
@@ -557,6 +584,8 @@ namespace WallpaperToolBox
                 // 更新下标
                 UpdateSelectedRange(selectedList, e.RowIndex, e.RowIndex, isSelected);
             }
+
+            informationGroupBox.Update(wallpaperList[e.RowIndex]);
         }
 
         /// <summary>
@@ -596,13 +625,23 @@ namespace WallpaperToolBox
                 System.Diagnostics.Process.Start(path);
             }
         }
-        #endregion UI事件
 
-        #region 信息统计UI
-        private void InitPreviewGropBox()
+        protected override void AfterUpdateSelectRange()
         {
-
+            UpdateGridViewFooters();
         }
-        #endregion 信息统计UI
+
+        private void UpdateGridViewFooters()
+        {
+            m_NewGridViewFooter["newGridViewID"] = "合计：" + m_NewWallpaperList.Count;
+            m_NewGridViewFooter["newGridViewName"] = "(已选：" + m_NewSelectedIndexList.Count + ")";
+
+            m_ChangedGridViewFooter["changedGridViewID"] = "合计：" + m_ChangedWallpaperList.Count;
+            m_ChangedGridViewFooter["changedGridViewName"] = "(已选：" + m_ChangedSelectedIndexList.Count + ")";
+
+            m_DelGridViewFooter["DelGridViewID"] = "合计：" + m_DelWallpaperList.Count;
+            m_DelGridViewFooter["DelGridViewName"] = "(已选：" + m_DelSelectedIndexList.Count + ")";
+        }
+        #endregion UI事件
     }
 }

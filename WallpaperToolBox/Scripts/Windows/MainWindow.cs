@@ -313,14 +313,33 @@ namespace WallpaperToolBox
                 changedPanelSwitch3);
             m_GridViewPanel.InitAllDataGridViews(
                 newGridView, newGridViewFooter,
+                new InformationGroupBox(
+                    newPictureBox,
+                    newNameLabel,
+                    newContentratingLabel,
+                    newTypeLabel),
                 changedGridView, changedGridViewFooter,
-                delGridView, delGridViewFooter);
+                new InformationGroupBox(
+                    changedPictureBox,
+                    changedNameLabel,
+                    changedContentratingLabel,
+                    changedTypeLabel),
+                delGridView, delGridViewFooter,
+                new InformationGroupBox(
+                    delPictureBox,
+                    delNameLabel,
+                    delContentratingLabel,
+                    delTypeLabel));
             m_GridViewPanel.SetReloadBtn(reloadBtn1);
             m_GridViewPanel.SetSelectAllBtns(
                 newViewSelectAllBtn,
                 changedViewSelectAllBtn,
                 delViewSelectAllBtn);
             m_GridViewPanel.SetUIBtn(syncBtn1, rollbackBtn1);
+
+            uiLabel6.Text = SettingManager.PreviewContentTip_2;
+            uiLabel4.Text = SettingManager.PreviewContentTip_2;
+            uiLabel3.Text = SettingManager.PreviewContentTip_2;
         }
         #endregion 本地备份管理页面_差异变更管理页面
 
