@@ -67,6 +67,7 @@ namespace WallpaperToolBox
         public const string PreviewUnpackPathEmptyTip = "请设置壁纸解包后的存放目录！";
         public const string PreviewToBackupSelectEmptyTip = "请勾选需要添加到官方备份目录的壁纸";
         public const string PreviewToBackupPathEmptyTip = "请设置官方备份的目录！";
+        public const string PreviewLocalBackupPathEmptyTip = "请设置本地备份目录！";
         public const string PreviewContentratingEmptyTip = "无年龄分级";
         public const string PreviewTypeEmptyTip = "无壁纸类型";
         public const string PreviewContentTip = "左键查看\n左键双击打开目录\n右键勾选\nshift+右键范围勾选\nctrl+右键范围取消";
@@ -92,6 +93,8 @@ namespace WallpaperToolBox
 
         #region 常量_提示_本地备份管理页面_差异变更管理页面
         public const string DataGridViewEmptyTip = "未发现有变更的壁纸\n可以按下重新读取并刷新列表\n或检查下过滤选项\n和设置的路径";
+        public const string SyncSelectEmptyTip = "未勾选需要同步的壁纸";
+        public const string RollbackSelectEmptyTip = "未勾选需要撤销更改的壁纸";
         #endregion 常量_提示_本地备份管理页面_差异变更管理页面
 
         #region 常量_提示_解包页面
@@ -202,6 +205,19 @@ namespace WallpaperToolBox
         List<Wallpaper> m_DelWallpaperList = new List<Wallpaper>();
         List <int> m_DelSelectedIndexList = new List<int>();
 
+        WallpaperFlowLayoutPanel m_StorePanel;
+        WallpaperFlowLayoutPanel m_LocalBackupPanel;
+        WallpaperFlowLayoutPanel m_BackupPanel;
+
+        /// <summary>
+        /// 壁纸同步进度管理后台
+        /// </summary>
+        BackgroundWorker m_SyncProgressWorker = new BackgroundWorker();
+        /// <summary>
+        /// 壁纸撤销更改进度管理后台
+        /// </summary>
+        BackgroundWorker m_RollbackProgressWorker = new BackgroundWorker();
+
         #region 接口
         public override void Init(
             UIForm uIForm,
@@ -226,7 +242,10 @@ namespace WallpaperToolBox
             InformationGroupBox changedInformationGroupBox,
             UIDataGridView delGridView,
             UIDataGridViewFooter delFooter,
-            InformationGroupBox delInformationGroupBox)
+            InformationGroupBox delInformationGroupBox,
+            WallpaperFlowLayoutPanel storePanel,
+            WallpaperFlowLayoutPanel localBackupPanel,
+            WallpaperFlowLayoutPanel backupPanel)
         {
             DataGridViewCellEventHandler onClick = new DataGridViewCellEventHandler(DataGridViewCellClick);
             DataGridViewCellEventHandler onDoubleClick = new DataGridViewCellEventHandler(DataGridViewCellDoubleClick);
@@ -249,6 +268,10 @@ namespace WallpaperToolBox
             m_delInformationGroupBox = delInformationGroupBox;
             m_DelGridView.CellClick += onClick;
             m_DelGridView.CellDoubleClick += onDoubleClick;
+
+            m_StorePanel = storePanel;
+            m_LocalBackupPanel = localBackupPanel;
+            m_BackupPanel = backupPanel;
 
             InitInformationGroupBoxs();
 
@@ -319,18 +342,97 @@ namespace WallpaperToolBox
             // 同步按钮
             syncBtn.Click += (sender, e) =>
             {
+                if (panelUpdateState != VieweUpdateState.Updated)
+                {
+                    return;
+                }
 
+                int selectedNum = m_NewSelectedIndexList.Count
+                    + m_ChangedSelectedIndexList.Count
+                    + m_DelSelectedIndexList.Count;
+
+                if (selectedNum == 0)
+                {
+                    m_UIForm.ShowWarningTip(SettingManager.SyncSelectEmptyTip);
+                    return;
+                }
+
+                if (!Directory.Exists(SettingManager.setting.localBackupPath))
+                {
+                    m_UIForm.ShowWarningDialog(SettingManager.PreviewLocalBackupPathEmptyTip);
+                    return;
+                }
+
+                string tip = "将同步 " + selectedNum + " 个壁纸，具体操作如下：\n" +
+                    "从订阅壁纸目录和官方备份目录复制 " + m_NewSelectedIndexList.Count + " 个壁纸到本地备份目录\n" +
+                    "从订阅壁纸目录和官方备份目录复制并替换 " + m_ChangedSelectedIndexList.Count + " 个壁纸到本地备份目录\n" +
+                    "从本地备份目录删除 " + m_DelSelectedIndexList.Count + " 个壁纸\n" +
+                    "操作执行后不可撤回！被替换和删除的壁纸不可恢复！";
+                if (Tools.ShowAskDialog(tip, m_UIForm))
+                {
+                    panelUpdateState = VieweUpdateState.IsUpdating;
+                    if (!m_SyncProgressWorker.IsBusy)
+                    {
+                        m_SyncProgressWorker.RunWorkerAsync();
+                        m_ProgressBar.Show();
+                    }
+                }
             };
+
+            // 同步后台初始化
+            m_SyncProgressWorker.WorkerReportsProgress = true;
+            m_SyncProgressWorker.DoWork += SyncProgressWorker_DoWork;
+            m_SyncProgressWorker.ProgressChanged += SyncProgressWorker_ProgressChanged;
+
             // 回滚按钮
             rollbackBtn.Click += (sender, e) =>
             {
+                if (panelUpdateState != VieweUpdateState.Updated)
+                {
+                    return;
+                }
 
+                int selectedNum = m_NewSelectedIndexList.Count
+                    + m_ChangedSelectedIndexList.Count
+                    + m_DelSelectedIndexList.Count;
+
+                if (selectedNum == 0)
+                {
+                    m_UIForm.ShowWarningTip(SettingManager.RollbackSelectEmptyTip);
+                    return;
+                }
+
+                if (!Directory.Exists(SettingManager.setting.localBackupPath))
+                {
+                    m_UIForm.ShowWarningDialog(SettingManager.PreviewLocalBackupPathEmptyTip);
+                    return;
+                }
+
+                string tip = "将撤销更改 " + selectedNum + " 个壁纸，具体操作如下：\n" +
+                    "从订阅壁纸目录和官方备份目录删除 " + m_NewSelectedIndexList.Count + " 个壁纸\n" +
+                    "从本地备份目录复制并替换 " + m_ChangedSelectedIndexList.Count + " 个壁纸到订阅壁纸目录和官方备份目录\n" +
+                    "从本地备份目录复制 " + m_DelSelectedIndexList.Count + " 个壁纸到官方备份目录\n" +
+                    "被替换和删除的订阅目录壁纸若未取消订阅，则会被steam恢复！";
+                if (Tools.ShowAskWarningAskDialog(tip, m_UIForm))
+                {
+                    panelUpdateState = VieweUpdateState.IsUpdating;
+                    if (!m_RollbackProgressWorker.IsBusy)
+                    {
+                        m_RollbackProgressWorker.RunWorkerAsync();
+                        m_ProgressBar.Show();
+                    }
+                }
             };
+
+            // 撤销后台初始化
+            m_RollbackProgressWorker.WorkerReportsProgress = true;
+            m_RollbackProgressWorker.DoWork += RollbackProgressWorker_DoWork;
+            m_RollbackProgressWorker.ProgressChanged += RollbackProgressWorker_ProgressChanged;
         }
 
         public override void UpdatePanel()
         {
-            base.UpdatePanel(); 
+            base.UpdatePanel();
 
             // 避免切换页面后清空列表
             if (panelUpdateState == VieweUpdateState.Updated)
@@ -341,6 +443,18 @@ namespace WallpaperToolBox
             InitDataGridView(m_NewGridView, m_NewGridViewFooter);
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
             InitDataGridView(m_DelGridView, m_DelGridViewFooter);
+        }
+
+        /// <summary>
+        /// 所有页面重载
+        /// </summary>
+        public void WaitForReloadAllPanels()
+        {
+            m_StorePanel.WaitForReload();
+            m_LocalBackupPanel.WaitForReload();
+            m_BackupPanel.WaitForReload();
+
+            WaitForReload();
         }
         #endregion 接口
 
@@ -388,12 +502,30 @@ namespace WallpaperToolBox
             }
         }
 
+        /// <summary>
+        /// 根据已选下标获取被勾选的壁纸列表
+        /// </summary>
+        private List<Wallpaper> GetSelectedWallpapers(List<Wallpaper> viewWallpaperList, List<int> selectedIndexList)
+        {
+            List<Wallpaper> result = new List<Wallpaper>();
+
+            selectedIndexList.Sort();
+            for (int i = 0; i < selectedIndexList.Count; i++)
+            {
+                result.Add(viewWallpaperList[selectedIndexList[i]]);
+            }
+
+            return result;
+        }
+
         #region 后台
         /// <summary>
         /// 加载列表的后台
         /// </summary>
         protected override void LoadProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            Thread.Sleep(50);
+
             // 前面95%进度用于读取壁纸数据以及对比
             while (m_WallpaperLoader.isLoading)
             {
@@ -421,7 +553,7 @@ namespace WallpaperToolBox
                 m_LoadProgressWorker.ReportProgress(progress);
 
                 progress += 100;
-                Thread.Sleep(50);
+                Thread.Sleep(100);
             }
         }
 
@@ -531,11 +663,95 @@ namespace WallpaperToolBox
 
             return maxNum - n;
         }
+
+        /// <summary>
+        /// 同步壁纸的后台
+        /// </summary>
+        private void SyncProgressWorker_DoWork(object sender, DoWorkEventArgs e)
+        {
+            var syncNewList = GetSelectedWallpapers(m_NewWallpaperList, m_NewSelectedIndexList);
+            var syncChangedList = GetSelectedWallpapers(m_ChangedWallpaperList, m_ChangedSelectedIndexList);
+            var syncDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
+
+            string cmd;
+            // 复制新壁纸
+            for (int i = 0; i < syncNewList.Count; i++)
+            {
+                cmd = "XCOPY \"" + syncNewList[i].directoryPath + "\" \"" +
+                    SettingManager.setting.localBackupPath + syncNewList[i].id + "\\\" /e/y";
+                Tools.RunCMD(cmd);
+
+                m_SyncProgressWorker.ReportProgress((i + 1) / syncNewList.Count * 100 / 3);
+                Thread.Sleep(100);
+            }
+
+            // 复制并替换变更壁纸
+            for (int i = 0; i < syncChangedList.Count; i++)
+            {
+                cmd = "XCOPY \"" + syncChangedList[i].directoryPath + "\" \"" +
+                    SettingManager.setting.localBackupPath + syncChangedList[i].id + "\\\" /e/y";
+                Tools.RunCMD(cmd);
+
+                m_SyncProgressWorker.ReportProgress(30 + (i + 1) / syncChangedList.Count * 100 / 3);
+                Thread.Sleep(100);
+            }
+
+            // 删除旧壁纸
+            for (int i = 0; i < syncDelList.Count; i++)
+            {
+                cmd = "rmdir /s/q \"" + syncDelList[i].directoryPath + "\"";
+                Tools.RunCMD(cmd);
+
+                m_SyncProgressWorker.ReportProgress(60 + (i + 1) / syncDelList.Count * 100 / 3);
+                Thread.Sleep(100);
+            }
+
+            Thread.Sleep(100);
+            m_SyncProgressWorker.ReportProgress(100);
+        }
+
+        /// <summary>
+        /// 同步后台进度管理
+        /// </summary>
+        private void SyncProgressWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            int progress = e.ProgressPercentage;
+            m_ProgressBar.Value = progress;
+
+            if (progress >= 100)
+            {
+                m_ProgressBar.Hide();
+                WaitForReloadAllPanels();
+                UpdatePanel();
+            }
+        }
+
+        /// <summary>
+        /// 撤销更改壁纸的后台
+        /// </summary>
+        private void RollbackProgressWorker_DoWork(object sender, DoWorkEventArgs e)
+        {
+
+        }
+
+        /// <summary>
+        /// 撤销更改壁纸后台进度管理
+        /// </summary>
+        private void RollbackProgressWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            int progress = e.ProgressPercentage;
+            m_ProgressBar.Value = progress;
+
+            if (progress >= 100)
+            {
+                m_ProgressBar.Hide();
+                WaitForReloadAllPanels();
+                UpdatePanel();
+            }
+        }
         #endregion 后台
 
         #region UI事件
-        // 注意：因为同时控制三个列表，UI事件要做好区分
-
         /// <summary>
         /// 左键单击列表
         /// </summary>

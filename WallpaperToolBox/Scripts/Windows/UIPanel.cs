@@ -251,7 +251,7 @@ namespace WallpaperToolBox
             }
 
             // 若已更新，就直接跳过
-            if (panelUpdateState >= VieweUpdateState.IsUpdating)
+            if (panelUpdateState == VieweUpdateState.Updated)
             {
                 return;
             }

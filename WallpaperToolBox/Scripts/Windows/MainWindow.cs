@@ -329,7 +329,10 @@ namespace WallpaperToolBox
                     delPictureBox,
                     delNameLabel,
                     delContentratingLabel,
-                    delTypeLabel));
+                    delTypeLabel),
+                m_StorePanel,
+                m_LocalBackupPanel,
+                m_BackupPanel);
             m_GridViewPanel.SetReloadBtn(reloadBtn1);
             m_GridViewPanel.SetSelectAllBtns(
                 newViewSelectAllBtn,

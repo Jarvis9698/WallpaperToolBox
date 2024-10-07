@@ -104,13 +104,16 @@ namespace WallpaperToolBox
         /// </summary>
         public static Bitmap LoadImage(string path, int size)
         {
-            Image image = Image.FromFile(path);
+            FileStream fileStream = new FileStream(path, FileMode.Open, FileAccess.Read);
+            Image image = Image.FromStream(fileStream);
             if (Path.GetExtension(path) == ".gif")
             {
                 FrameDimension fd = new FrameDimension(image.FrameDimensionsList[0]);
                 int count = image.GetFrameCount(fd);
                 image.SelectActiveFrame(fd, count / 4);
             }
+            fileStream.Close();
+
             return new Bitmap(image, size, size);
         }
 

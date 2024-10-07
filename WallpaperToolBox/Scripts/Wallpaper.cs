@@ -304,20 +304,20 @@ namespace WallpaperToolBox
             }
 
             // 剩下10%进度用于比对变更
-            var oldWallpapersDic = GetWallpaperDic();
+            var storeWallpapersDic = GetWallpaperDic();
             var localWallpaperList = WallpaperManager.localBackupLoader.wallpaperList;
             for (int i = 0; i < localWallpaperList.Count; i++)
             {
-                if (oldWallpapersDic.ContainsKey(localWallpaperList[i].id))
+                if (storeWallpapersDic.ContainsKey(localWallpaperList[i].id))
                 {
-                    if (oldWallpapersDic[localWallpaperList[i].id].lastWriteTime 
+                    if (storeWallpapersDic[localWallpaperList[i].id].lastWriteTime 
                         > localWallpaperList[i].lastWriteTime)
                     {
                         // 更改的壁纸
-                        changedWallpaperList.Add(localWallpaperList[i]);
+                        changedWallpaperList.Add(storeWallpapersDic[localWallpaperList[i].id]);
                     }
 
-                    oldWallpapersDic.Remove(localWallpaperList[i].id);
+                    storeWallpapersDic.Remove(localWallpaperList[i].id);
                 }
                 else
                 {
@@ -328,7 +328,7 @@ namespace WallpaperToolBox
                 loadingProgress = 90 + 9 * (i + 1) / localWallpaperList.Count;
             }
             // 新增的壁纸
-            newWallpaperList = oldWallpapersDic.Values.ToList();
+            newWallpaperList = storeWallpapersDic.Values.ToList();
 
             loadingProgress = 100;
             isLoading = false;
@@ -358,6 +358,18 @@ namespace WallpaperToolBox
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 准备全部重载(全部加载器)
+        /// </summary>
+        public void WaitForReloadAll()
+        {
+            WaitForReload();
+            for (int i = 0; i < m_Loaders.Length; i++)
+            {
+                m_Loaders[i].WaitForReload();
+            }
         }
 
         /// <summary>
