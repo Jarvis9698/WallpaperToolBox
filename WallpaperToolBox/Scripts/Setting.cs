@@ -731,7 +731,46 @@ namespace WallpaperToolBox
         /// </summary>
         private void RollbackProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            var rollbackNewList = GetSelectedWallpapers(m_NewWallpaperList, m_NewSelectedIndexList);
+            var rollbackChangedList = GetSelectedWallpapers(m_ChangedWallpaperList, m_ChangedSelectedIndexList);
+            var rollbackDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
 
+            string cmd;
+            // 删除新壁纸（已订阅的壁纸删了steam还会重下）
+            for (int i = 0; i < rollbackNewList.Count; i++)
+            {
+                cmd = "rmdir /s/q \"" + rollbackNewList[i].directoryPath + "\"";
+                Tools.RunCMD(cmd);
+
+                m_RollbackProgressWorker.ReportProgress((i + 1) / rollbackNewList.Count * 100 / 3);
+                Thread.Sleep(100);
+            }
+
+            // 复制并替换新壁纸
+            for (int i = 0; i < rollbackChangedList.Count; i++)
+            {
+                cmd = "XCOPY \"" + SettingManager.setting.localBackupPath + 
+                    rollbackChangedList[i].id + "\" \"" +
+                    rollbackChangedList[i].directoryPath + "\" /e/y";
+                Tools.RunCMD(cmd);
+
+                m_RollbackProgressWorker.ReportProgress(30 + (i + 1) / rollbackChangedList.Count * 100 / 3);
+                Thread.Sleep(100);
+            }
+
+            // 复制旧壁纸到官方备份目录
+            for (int i = 0; i < rollbackDelList.Count; i++)
+            {
+                cmd = "XCOPY \"" + rollbackDelList[i].directoryPath + "\" \"" +
+                    SettingManager.setting.backupPath + rollbackDelList[i].id + "\\\" /e/y";
+                Tools.RunCMD(cmd);
+
+                m_RollbackProgressWorker.ReportProgress(30 + (i + 1) / rollbackDelList.Count * 100 / 3);
+                Thread.Sleep(100);
+            }
+
+            Thread.Sleep(100);
+            m_RollbackProgressWorker.ReportProgress(100);
         }
 
         /// <summary>
