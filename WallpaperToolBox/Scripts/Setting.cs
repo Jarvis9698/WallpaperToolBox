@@ -674,6 +674,7 @@ namespace WallpaperToolBox
             var syncDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
 
             string cmd;
+            float maxProgress = (syncNewList.Count + syncChangedList.Count + syncDelList.Count) * 1.1f;
             float progress = 0;
             // 复制新壁纸
             for (int i = 0; i < syncNewList.Count; i++)
@@ -682,7 +683,7 @@ namespace WallpaperToolBox
                     SettingManager.setting.localBackupPath + syncNewList[i].id + "\\\" /e/y";
                 Tools.RunCMD(cmd);
 
-                progress = (i + 1) / (float)syncNewList.Count * 100 / 3;
+                progress = (i + 1) / maxProgress * 100;
                 m_SyncProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
@@ -694,7 +695,7 @@ namespace WallpaperToolBox
                     SettingManager.setting.localBackupPath + syncChangedList[i].id + "\\\" /e/y";
                 Tools.RunCMD(cmd);
 
-                progress = 30 + (i + 1) / (float)syncChangedList.Count * 100 / 3;
+                progress = (i + 1 + syncNewList.Count) / maxProgress * 100;
                 m_SyncProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
@@ -705,12 +706,13 @@ namespace WallpaperToolBox
                 cmd = "rmdir /s/q \"" + syncDelList[i].directoryPath + "\"";
                 Tools.RunCMD(cmd);
 
-                progress = 60 + (i + 1) / (float)syncDelList.Count * 100 / 3;
+                progress = (i + 1 + syncNewList.Count + syncChangedList.Count) / maxProgress * 100;
                 m_SyncProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
             Thread.Sleep(100);
+            // 进度100只调用一次，所以前面进度达不到100
             m_SyncProgressWorker.ReportProgress(100);
         }
 
@@ -740,6 +742,7 @@ namespace WallpaperToolBox
             var rollbackDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
 
             string cmd;
+            float maxProgress = (rollbackNewList.Count + rollbackChangedList.Count + rollbackDelList.Count) * 1.1f;
             float progress;
             // 删除新壁纸（已订阅的壁纸删了steam还会重下）
             for (int i = 0; i < rollbackNewList.Count; i++)
@@ -747,7 +750,7 @@ namespace WallpaperToolBox
                 cmd = "rmdir /s/q \"" + rollbackNewList[i].directoryPath + "\"";
                 Tools.RunCMD(cmd);
 
-                progress = (i + 1) / (float)rollbackNewList.Count * 100 / 3;
+                progress = (i + 1) / maxProgress * 100;
                 m_RollbackProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
@@ -760,7 +763,7 @@ namespace WallpaperToolBox
                     rollbackChangedList[i].directoryPath + "\" /e/y";
                 Tools.RunCMD(cmd);
 
-                progress = 30 + (i + 1) / (float)rollbackChangedList.Count * 100 / 3;
+                progress = (i + 1 + rollbackNewList.Count) / maxProgress * 100;
                 m_RollbackProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
@@ -772,12 +775,13 @@ namespace WallpaperToolBox
                     SettingManager.setting.backupPath + rollbackDelList[i].id + "\\\" /e/y";
                 Tools.RunCMD(cmd);
 
-                progress = 60 + (i + 1) / (float)rollbackDelList.Count * 100 / 3;
+                progress = (i + 1 + rollbackNewList.Count + rollbackChangedList.Count) / maxProgress * 100;
                 m_RollbackProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
             Thread.Sleep(100);
+            // 进度100只调用一次，所以前面进度达不到100
             m_RollbackProgressWorker.ReportProgress(100);
         }
 
