@@ -674,6 +674,7 @@ namespace WallpaperToolBox
             var syncDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
 
             string cmd;
+            float progress = 0;
             // 复制新壁纸
             for (int i = 0; i < syncNewList.Count; i++)
             {
@@ -681,7 +682,8 @@ namespace WallpaperToolBox
                     SettingManager.setting.localBackupPath + syncNewList[i].id + "\\\" /e/y";
                 Tools.RunCMD(cmd);
 
-                m_SyncProgressWorker.ReportProgress((i + 1) / syncNewList.Count * 100 / 3);
+                progress = (i + 1) / (float)syncNewList.Count * 100 / 3;
+                m_SyncProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
@@ -692,7 +694,8 @@ namespace WallpaperToolBox
                     SettingManager.setting.localBackupPath + syncChangedList[i].id + "\\\" /e/y";
                 Tools.RunCMD(cmd);
 
-                m_SyncProgressWorker.ReportProgress(30 + (i + 1) / syncChangedList.Count * 100 / 3);
+                progress = 30 + (i + 1) / (float)syncChangedList.Count * 100 / 3;
+                m_SyncProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
@@ -702,7 +705,8 @@ namespace WallpaperToolBox
                 cmd = "rmdir /s/q \"" + syncDelList[i].directoryPath + "\"";
                 Tools.RunCMD(cmd);
 
-                m_SyncProgressWorker.ReportProgress(60 + (i + 1) / syncDelList.Count * 100 / 3);
+                progress = 60 + (i + 1) / (float)syncDelList.Count * 100 / 3;
+                m_SyncProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
@@ -736,13 +740,15 @@ namespace WallpaperToolBox
             var rollbackDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
 
             string cmd;
+            float progress;
             // 删除新壁纸（已订阅的壁纸删了steam还会重下）
             for (int i = 0; i < rollbackNewList.Count; i++)
             {
                 cmd = "rmdir /s/q \"" + rollbackNewList[i].directoryPath + "\"";
                 Tools.RunCMD(cmd);
 
-                m_RollbackProgressWorker.ReportProgress((i + 1) / rollbackNewList.Count * 100 / 3);
+                progress = (i + 1) / (float)rollbackNewList.Count * 100 / 3;
+                m_RollbackProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
@@ -754,7 +760,8 @@ namespace WallpaperToolBox
                     rollbackChangedList[i].directoryPath + "\" /e/y";
                 Tools.RunCMD(cmd);
 
-                m_RollbackProgressWorker.ReportProgress(30 + (i + 1) / rollbackChangedList.Count * 100 / 3);
+                progress = 30 + (i + 1) / (float)rollbackChangedList.Count * 100 / 3;
+                m_RollbackProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
@@ -765,7 +772,8 @@ namespace WallpaperToolBox
                     SettingManager.setting.backupPath + rollbackDelList[i].id + "\\\" /e/y";
                 Tools.RunCMD(cmd);
 
-                m_RollbackProgressWorker.ReportProgress(30 + (i + 1) / rollbackDelList.Count * 100 / 3);
+                progress = 60 + (i + 1) / (float)rollbackDelList.Count * 100 / 3;
+                m_RollbackProgressWorker.ReportProgress((int)progress);
                 Thread.Sleep(100);
             }
 
