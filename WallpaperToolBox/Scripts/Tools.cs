@@ -104,6 +104,11 @@ namespace WallpaperToolBox
         /// </summary>
         public static Bitmap LoadImage(string path, int size)
         {
+            if (!File.Exists(path))
+            {
+                path = SettingManager.currentDirectoryPath + "Images\\image_1.jpg";
+            }
+
             FileStream fileStream = new FileStream(path, FileMode.Open, FileAccess.Read);
             Image image = Image.FromStream(fileStream);
             if (Path.GetExtension(path) == ".gif")
