@@ -33,30 +33,18 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
             this.uiTabControlMenu1 = new Sunny.UI.UITabControlMenu();
@@ -136,14 +124,42 @@
             this.newViewSelectAllBtn = new Sunny.UI.UIButton();
             this.newGridViewFooter = new Sunny.UI.UIDataGridViewFooter();
             this.newGridView = new Sunny.UI.UIDataGridView();
+            this.dataGridViewCheckBoxColumn1 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.newGridViewID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.newGridViewName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.uiGroupBox2 = new Sunny.UI.UIGroupBox();
+            this.uiLabel4 = new Sunny.UI.UILabel();
+            this.changedTypeLabel = new Sunny.UI.UILabel();
+            this.changedContentratingLabel = new Sunny.UI.UILabel();
+            this.changedNameLabel = new Sunny.UI.UILabel();
+            this.changedPictureBox = new System.Windows.Forms.PictureBox();
             this.changedViewSelectAllBtn = new Sunny.UI.UIButton();
             this.changedGridViewFooter = new Sunny.UI.UIDataGridViewFooter();
             this.changedGridView = new Sunny.UI.UIDataGridView();
+            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.changedGridViewID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.changedGridViewName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewTextBoxColumn9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.uiGroupBox3 = new Sunny.UI.UIGroupBox();
+            this.uiLabel3 = new Sunny.UI.UILabel();
+            this.delTypeLabel = new Sunny.UI.UILabel();
+            this.delContentratingLabel = new Sunny.UI.UILabel();
+            this.delNameLabel = new Sunny.UI.UILabel();
+            this.delPictureBox = new System.Windows.Forms.PictureBox();
             this.delViewSelectAllBtn = new Sunny.UI.UIButton();
             this.delGridViewFooter = new Sunny.UI.UIDataGridViewFooter();
             this.delGridView = new Sunny.UI.UIDataGridView();
+            this.dataGridViewTextBoxColumn10 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.DelGridViewID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DelGridViewName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewImageColumn3 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewTextBoxColumn15 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabPage_Backup = new System.Windows.Forms.TabPage();
             this.backupPageProgressBar1 = new Sunny.UI.UIProcessBar();
             this.uiPanel2 = new Sunny.UI.UIPanel();
@@ -164,62 +180,23 @@
             this.backupPreviewNameLabel1 = new Sunny.UI.UILabel();
             this.backupPreviewPicture1 = new System.Windows.Forms.PictureBox();
             this.tabPage_Unpack = new System.Windows.Forms.TabPage();
-            this.unpackViewProcessBar1 = new Sunny.UI.UIProcessBar();
-            this.unpackSelectAllBtn = new Sunny.UI.UIButton();
-            this.unpackViewFooter1 = new Sunny.UI.UIDataGridViewFooter();
-            this.unpackView1 = new Sunny.UI.UIDataGridView();
-            this.unpackView1_Select = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.unpackView1_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.unpackView1_Title = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.unpackView1_Preview = new System.Windows.Forms.DataGridViewImageColumn();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.storeViewProcessBar1 = new Sunny.UI.UIProcessBar();
-            this.uiLabel2 = new Sunny.UI.UILabel();
-            this.matureSwitch2 = new Sunny.UI.UISwitch();
-            this.questionableSwitch2 = new Sunny.UI.UISwitch();
-            this.everyoneSwitch2 = new Sunny.UI.UISwitch();
-            this.uiLabel1 = new Sunny.UI.UILabel();
-            this.tabPageUnpackUpdateBtn1 = new Sunny.UI.UIButton();
-            this.unpackBtn2 = new Sunny.UI.UIButton();
-            this.deleteBtn2 = new Sunny.UI.UIButton();
-            this.storeSelectAllBtn2 = new Sunny.UI.UIButton();
-            this.storeViewFooter1 = new Sunny.UI.UIDataGridViewFooter();
-            this.storeView1 = new Sunny.UI.UIDataGridView();
-            this.storeView1_Select = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.storeView1_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.storeView1_Title = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.storeView1_Preview = new System.Windows.Forms.DataGridViewImageColumn();
-            this.storeView1_Empty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.storeViewProgressWorker = new System.ComponentModel.BackgroundWorker();
-            this.unpackViewProgressWorker = new System.ComponentModel.BackgroundWorker();
-            this.delPictureBox = new System.Windows.Forms.PictureBox();
-            this.uiLabel3 = new Sunny.UI.UILabel();
-            this.delTypeLabel = new Sunny.UI.UILabel();
-            this.delContentratingLabel = new Sunny.UI.UILabel();
-            this.delNameLabel = new Sunny.UI.UILabel();
-            this.changedPictureBox = new System.Windows.Forms.PictureBox();
-            this.uiLabel4 = new Sunny.UI.UILabel();
-            this.changedTypeLabel = new Sunny.UI.UILabel();
-            this.changedContentratingLabel = new Sunny.UI.UILabel();
-            this.changedNameLabel = new Sunny.UI.UILabel();
-            this.dataGridViewCheckBoxColumn1 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.newGridViewID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.newGridViewName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.changedGridViewID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.changedGridViewName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewTextBoxColumn9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn10 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.DelGridViewID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DelGridViewName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewImageColumn3 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewTextBoxColumn15 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.uiPanel5 = new Sunny.UI.UIPanel();
+            this.unpackDeleteBtn1 = new Sunny.UI.UIButton();
+            this.unpackSelectAllBtn1 = new Sunny.UI.UIButton();
+            this.unpackReloadBtn1 = new Sunny.UI.UIButton();
+            this.unpackMatureSwitch1 = new Sunny.UI.UISwitch();
+            this.unpackQuestionableSwitch1 = new Sunny.UI.UISwitch();
+            this.unpackEveryoneSwitch1 = new Sunny.UI.UISwitch();
+            this.unpackPageProgressBar1 = new Sunny.UI.UIProcessBar();
+            this.uiGroupBox5 = new Sunny.UI.UIGroupBox();
+            this.unpackPreviewTipLabel1 = new Sunny.UI.UILabel();
+            this.unpackPreviewCountLabel1 = new Sunny.UI.UILabel();
+            this.uiGroupBox4 = new Sunny.UI.UIGroupBox();
+            this.unpackPreviewTypeLabel1 = new Sunny.UI.UILabel();
+            this.unpackPreviewContentratingLabel1 = new Sunny.UI.UILabel();
+            this.unpackPreviewNameLabel1 = new Sunny.UI.UILabel();
+            this.unpackPreviewPicture1 = new System.Windows.Forms.PictureBox();
+            this.unpackFlowLayoutPanel1 = new Sunny.UI.UIFlowLayoutPanel();
             this.uiTabControlMenu1.SuspendLayout();
             this.tabPage_Setting.SuspendLayout();
             this.backupPathGroupBox.SuspendLayout();
@@ -245,8 +222,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.newPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.newGridView)).BeginInit();
             this.uiGroupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.changedPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.changedGridView)).BeginInit();
             this.uiGroupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.delPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.delGridView)).BeginInit();
             this.tabPage_Backup.SuspendLayout();
             this.uiPanel2.SuspendLayout();
@@ -254,10 +233,10 @@
             this.backupPreviewGroupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.backupPreviewPicture1)).BeginInit();
             this.tabPage_Unpack.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.unpackView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.storeView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.delPictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.changedPictureBox)).BeginInit();
+            this.uiPanel5.SuspendLayout();
+            this.uiGroupBox5.SuspendLayout();
+            this.uiGroupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.unpackPreviewPicture1)).BeginInit();
             this.SuspendLayout();
             // 
             // uiTabControlMenu1
@@ -293,7 +272,7 @@
             this.tabPage_Main.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.tabPage_Main.Location = new System.Drawing.Point(131, 0);
             this.tabPage_Main.Name = "tabPage_Main";
-            this.tabPage_Main.Size = new System.Drawing.Size(1068, 1000);
+            this.tabPage_Main.Size = new System.Drawing.Size(1068, 660);
             this.tabPage_Main.TabIndex = 0;
             this.tabPage_Main.Text = "主页";
             // 
@@ -307,7 +286,7 @@
             this.tabPage_Setting.Controls.Add(this.storePathGroupBox);
             this.tabPage_Setting.Location = new System.Drawing.Point(131, 0);
             this.tabPage_Setting.Name = "tabPage_Setting";
-            this.tabPage_Setting.Size = new System.Drawing.Size(1068, 1000);
+            this.tabPage_Setting.Size = new System.Drawing.Size(1068, 660);
             this.tabPage_Setting.TabIndex = 1;
             this.tabPage_Setting.Text = "设置";
             // 
@@ -997,7 +976,7 @@
             this.localBackupPageProgressBar1.Name = "localBackupPageProgressBar1";
             this.localBackupPageProgressBar1.Radius = 0;
             this.localBackupPageProgressBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(823, 40);
+            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(937, 40);
             this.localBackupPageProgressBar1.Style = Sunny.UI.UIStyle.Custom;
             this.localBackupPageProgressBar1.TabIndex = 21;
             this.localBackupPageProgressBar1.Text = "uiProcessBar2";
@@ -1463,7 +1442,7 @@
             this.changedPanelProcessBar.Name = "changedPanelProcessBar";
             this.changedPanelProcessBar.Radius = 0;
             this.changedPanelProcessBar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.changedPanelProcessBar.Size = new System.Drawing.Size(823, 40);
+            this.changedPanelProcessBar.Size = new System.Drawing.Size(937, 40);
             this.changedPanelProcessBar.Style = Sunny.UI.UIStyle.Custom;
             this.changedPanelProcessBar.TabIndex = 22;
             this.changedPanelProcessBar.Text = "uiProcessBar2";
@@ -1708,6 +1687,52 @@
             this.newGridView.StyleCustomMode = true;
             this.newGridView.TabIndex = 3;
             // 
+            // dataGridViewCheckBoxColumn1
+            // 
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle3.NullValue = false;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gray;
+            this.dataGridViewCheckBoxColumn1.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dataGridViewCheckBoxColumn1.HeaderText = "选择";
+            this.dataGridViewCheckBoxColumn1.Name = "dataGridViewCheckBoxColumn1";
+            this.dataGridViewCheckBoxColumn1.ReadOnly = true;
+            this.dataGridViewCheckBoxColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewCheckBoxColumn1.Width = 50;
+            // 
+            // newGridViewID
+            // 
+            this.newGridViewID.HeaderText = "id";
+            this.newGridViewID.Name = "newGridViewID";
+            this.newGridViewID.ReadOnly = true;
+            this.newGridViewID.Width = 150;
+            // 
+            // newGridViewName
+            // 
+            this.newGridViewName.HeaderText = "名称";
+            this.newGridViewName.Name = "newGridViewName";
+            this.newGridViewName.ReadOnly = true;
+            this.newGridViewName.Width = 300;
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "最后更新日期";
+            this.Column2.Name = "Column2";
+            this.Column2.ReadOnly = true;
+            this.Column2.Width = 150;
+            // 
+            // dataGridViewImageColumn1
+            // 
+            this.dataGridViewImageColumn1.HeaderText = "预览图";
+            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
+            this.dataGridViewImageColumn1.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.HeaderText = "";
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
             // uiGroupBox2
             // 
             this.uiGroupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -1736,6 +1761,67 @@
             this.uiGroupBox2.TabIndex = 6;
             this.uiGroupBox2.Text = "修改的壁纸";
             this.uiGroupBox2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiLabel4
+            // 
+            this.uiLabel4.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel4.Location = new System.Drawing.Point(822, 382);
+            this.uiLabel4.Name = "uiLabel4";
+            this.uiLabel4.Size = new System.Drawing.Size(174, 110);
+            this.uiLabel4.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel4.StyleCustomMode = true;
+            this.uiLabel4.TabIndex = 14;
+            this.uiLabel4.Text = "（左键单击选择，双击打开目录，单击列表第一列可勾选/取消勾选）";
+            this.uiLabel4.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // changedTypeLabel
+            // 
+            this.changedTypeLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.changedTypeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.changedTypeLabel.Location = new System.Drawing.Point(835, 323);
+            this.changedTypeLabel.Name = "changedTypeLabel";
+            this.changedTypeLabel.Size = new System.Drawing.Size(150, 47);
+            this.changedTypeLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.changedTypeLabel.StyleCustomMode = true;
+            this.changedTypeLabel.TabIndex = 13;
+            this.changedTypeLabel.Text = "壁纸类型：";
+            this.changedTypeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // changedContentratingLabel
+            // 
+            this.changedContentratingLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.changedContentratingLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.changedContentratingLabel.Location = new System.Drawing.Point(835, 278);
+            this.changedContentratingLabel.Name = "changedContentratingLabel";
+            this.changedContentratingLabel.Size = new System.Drawing.Size(150, 45);
+            this.changedContentratingLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.changedContentratingLabel.StyleCustomMode = true;
+            this.changedContentratingLabel.TabIndex = 12;
+            this.changedContentratingLabel.Text = "年龄分级";
+            this.changedContentratingLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // changedNameLabel
+            // 
+            this.changedNameLabel.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.changedNameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.changedNameLabel.Location = new System.Drawing.Point(835, 208);
+            this.changedNameLabel.Name = "changedNameLabel";
+            this.changedNameLabel.Size = new System.Drawing.Size(150, 70);
+            this.changedNameLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.changedNameLabel.StyleCustomMode = true;
+            this.changedNameLabel.TabIndex = 11;
+            this.changedNameLabel.Text = "壁纸名壁纸名壁纸名壁纸名";
+            this.changedNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // changedPictureBox
+            // 
+            this.changedPictureBox.InitialImage = null;
+            this.changedPictureBox.Location = new System.Drawing.Point(835, 55);
+            this.changedPictureBox.Name = "changedPictureBox";
+            this.changedPictureBox.Size = new System.Drawing.Size(150, 150);
+            this.changedPictureBox.TabIndex = 7;
+            this.changedPictureBox.TabStop = false;
             // 
             // changedViewSelectAllBtn
             // 
@@ -1853,6 +1939,52 @@
             this.changedGridView.StyleCustomMode = true;
             this.changedGridView.TabIndex = 3;
             // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle9.NullValue = false;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.Gray;
+            this.dataGridViewTextBoxColumn4.DefaultCellStyle = dataGridViewCellStyle9;
+            this.dataGridViewTextBoxColumn4.HeaderText = "选择";
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            this.dataGridViewTextBoxColumn4.ReadOnly = true;
+            this.dataGridViewTextBoxColumn4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewTextBoxColumn4.Width = 50;
+            // 
+            // changedGridViewID
+            // 
+            this.changedGridViewID.HeaderText = "id";
+            this.changedGridViewID.Name = "changedGridViewID";
+            this.changedGridViewID.ReadOnly = true;
+            this.changedGridViewID.Width = 150;
+            // 
+            // changedGridViewName
+            // 
+            this.changedGridViewName.HeaderText = "名称";
+            this.changedGridViewName.Name = "changedGridViewName";
+            this.changedGridViewName.ReadOnly = true;
+            this.changedGridViewName.Width = 300;
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            this.dataGridViewTextBoxColumn7.HeaderText = "最后更新日期";
+            this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            this.dataGridViewTextBoxColumn7.ReadOnly = true;
+            this.dataGridViewTextBoxColumn7.Width = 150;
+            // 
+            // dataGridViewImageColumn2
+            // 
+            this.dataGridViewImageColumn2.HeaderText = "预览图";
+            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
+            this.dataGridViewImageColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn9
+            // 
+            this.dataGridViewTextBoxColumn9.HeaderText = "";
+            this.dataGridViewTextBoxColumn9.Name = "dataGridViewTextBoxColumn9";
+            this.dataGridViewTextBoxColumn9.ReadOnly = true;
+            // 
             // uiGroupBox3
             // 
             this.uiGroupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -1881,6 +2013,67 @@
             this.uiGroupBox3.TabIndex = 7;
             this.uiGroupBox3.Text = "删除的壁纸";
             this.uiGroupBox3.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiLabel3
+            // 
+            this.uiLabel3.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel3.Location = new System.Drawing.Point(822, 382);
+            this.uiLabel3.Name = "uiLabel3";
+            this.uiLabel3.Size = new System.Drawing.Size(174, 110);
+            this.uiLabel3.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel3.StyleCustomMode = true;
+            this.uiLabel3.TabIndex = 14;
+            this.uiLabel3.Text = "（左键单击选择，双击打开目录，单击列表第一列可勾选/取消勾选）";
+            this.uiLabel3.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // delTypeLabel
+            // 
+            this.delTypeLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.delTypeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.delTypeLabel.Location = new System.Drawing.Point(835, 323);
+            this.delTypeLabel.Name = "delTypeLabel";
+            this.delTypeLabel.Size = new System.Drawing.Size(150, 47);
+            this.delTypeLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.delTypeLabel.StyleCustomMode = true;
+            this.delTypeLabel.TabIndex = 13;
+            this.delTypeLabel.Text = "壁纸类型：";
+            this.delTypeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // delContentratingLabel
+            // 
+            this.delContentratingLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.delContentratingLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.delContentratingLabel.Location = new System.Drawing.Point(835, 278);
+            this.delContentratingLabel.Name = "delContentratingLabel";
+            this.delContentratingLabel.Size = new System.Drawing.Size(150, 45);
+            this.delContentratingLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.delContentratingLabel.StyleCustomMode = true;
+            this.delContentratingLabel.TabIndex = 12;
+            this.delContentratingLabel.Text = "年龄分级";
+            this.delContentratingLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // delNameLabel
+            // 
+            this.delNameLabel.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.delNameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.delNameLabel.Location = new System.Drawing.Point(835, 208);
+            this.delNameLabel.Name = "delNameLabel";
+            this.delNameLabel.Size = new System.Drawing.Size(150, 70);
+            this.delNameLabel.Style = Sunny.UI.UIStyle.Custom;
+            this.delNameLabel.StyleCustomMode = true;
+            this.delNameLabel.TabIndex = 11;
+            this.delNameLabel.Text = "壁纸名壁纸名壁纸名壁纸名";
+            this.delNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // delPictureBox
+            // 
+            this.delPictureBox.InitialImage = null;
+            this.delPictureBox.Location = new System.Drawing.Point(835, 55);
+            this.delPictureBox.Name = "delPictureBox";
+            this.delPictureBox.Size = new System.Drawing.Size(150, 150);
+            this.delPictureBox.TabIndex = 7;
+            this.delPictureBox.TabStop = false;
             // 
             // delViewSelectAllBtn
             // 
@@ -1998,6 +2191,52 @@
             this.delGridView.StyleCustomMode = true;
             this.delGridView.TabIndex = 3;
             // 
+            // dataGridViewTextBoxColumn10
+            // 
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle15.BackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle15.NullValue = false;
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.Gray;
+            this.dataGridViewTextBoxColumn10.DefaultCellStyle = dataGridViewCellStyle15;
+            this.dataGridViewTextBoxColumn10.HeaderText = "选择";
+            this.dataGridViewTextBoxColumn10.Name = "dataGridViewTextBoxColumn10";
+            this.dataGridViewTextBoxColumn10.ReadOnly = true;
+            this.dataGridViewTextBoxColumn10.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewTextBoxColumn10.Width = 50;
+            // 
+            // DelGridViewID
+            // 
+            this.DelGridViewID.HeaderText = "id";
+            this.DelGridViewID.Name = "DelGridViewID";
+            this.DelGridViewID.ReadOnly = true;
+            this.DelGridViewID.Width = 150;
+            // 
+            // DelGridViewName
+            // 
+            this.DelGridViewName.HeaderText = "名称";
+            this.DelGridViewName.Name = "DelGridViewName";
+            this.DelGridViewName.ReadOnly = true;
+            this.DelGridViewName.Width = 300;
+            // 
+            // dataGridViewTextBoxColumn13
+            // 
+            this.dataGridViewTextBoxColumn13.HeaderText = "最后更新类型";
+            this.dataGridViewTextBoxColumn13.Name = "dataGridViewTextBoxColumn13";
+            this.dataGridViewTextBoxColumn13.ReadOnly = true;
+            this.dataGridViewTextBoxColumn13.Width = 150;
+            // 
+            // dataGridViewImageColumn3
+            // 
+            this.dataGridViewImageColumn3.HeaderText = "预览图";
+            this.dataGridViewImageColumn3.Name = "dataGridViewImageColumn3";
+            this.dataGridViewImageColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn15
+            // 
+            this.dataGridViewTextBoxColumn15.HeaderText = "";
+            this.dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
+            this.dataGridViewTextBoxColumn15.ReadOnly = true;
+            // 
             // tabPage_Backup
             // 
             this.tabPage_Backup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
@@ -2008,7 +2247,7 @@
             this.tabPage_Backup.Controls.Add(this.backupPreviewGroupBox1);
             this.tabPage_Backup.Location = new System.Drawing.Point(131, 0);
             this.tabPage_Backup.Name = "tabPage_Backup";
-            this.tabPage_Backup.Size = new System.Drawing.Size(1068, 1000);
+            this.tabPage_Backup.Size = new System.Drawing.Size(1068, 660);
             this.tabPage_Backup.TabIndex = 5;
             this.tabPage_Backup.Text = "官方备份管理";
             // 
@@ -2045,7 +2284,7 @@
             this.uiPanel2.Controls.Add(this.backupEveryoneSwitch1);
             this.uiPanel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
             this.uiPanel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiPanel2.Location = new System.Drawing.Point(0, 955);
+            this.uiPanel2.Location = new System.Drawing.Point(0, 615);
             this.uiPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiPanel2.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiPanel2.Name = "uiPanel2";
@@ -2195,7 +2434,7 @@
             this.backupFlowLayoutPanel1.ScrollBarStyleInherited = false;
             this.backupFlowLayoutPanel1.ScrollBarWidth = 20;
             this.backupFlowLayoutPanel1.ShowText = false;
-            this.backupFlowLayoutPanel1.Size = new System.Drawing.Size(870, 945);
+            this.backupFlowLayoutPanel1.Size = new System.Drawing.Size(870, 605);
             this.backupFlowLayoutPanel1.Style = Sunny.UI.UIStyle.Custom;
             this.backupFlowLayoutPanel1.StyleCustomMode = true;
             this.backupFlowLayoutPanel1.TabIndex = 5;
@@ -2327,759 +2566,315 @@
             // 
             // tabPage_Unpack
             // 
-            this.tabPage_Unpack.AutoScroll = true;
             this.tabPage_Unpack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.tabPage_Unpack.Controls.Add(this.unpackViewProcessBar1);
-            this.tabPage_Unpack.Controls.Add(this.unpackSelectAllBtn);
-            this.tabPage_Unpack.Controls.Add(this.unpackViewFooter1);
-            this.tabPage_Unpack.Controls.Add(this.storeViewProcessBar1);
-            this.tabPage_Unpack.Controls.Add(this.unpackView1);
-            this.tabPage_Unpack.Controls.Add(this.uiLabel2);
-            this.tabPage_Unpack.Controls.Add(this.matureSwitch2);
-            this.tabPage_Unpack.Controls.Add(this.questionableSwitch2);
-            this.tabPage_Unpack.Controls.Add(this.everyoneSwitch2);
-            this.tabPage_Unpack.Controls.Add(this.uiLabel1);
-            this.tabPage_Unpack.Controls.Add(this.tabPageUnpackUpdateBtn1);
-            this.tabPage_Unpack.Controls.Add(this.unpackBtn2);
-            this.tabPage_Unpack.Controls.Add(this.deleteBtn2);
-            this.tabPage_Unpack.Controls.Add(this.storeSelectAllBtn2);
-            this.tabPage_Unpack.Controls.Add(this.storeViewFooter1);
-            this.tabPage_Unpack.Controls.Add(this.storeView1);
+            this.tabPage_Unpack.Controls.Add(this.uiPanel5);
+            this.tabPage_Unpack.Controls.Add(this.unpackPageProgressBar1);
+            this.tabPage_Unpack.Controls.Add(this.uiGroupBox5);
+            this.tabPage_Unpack.Controls.Add(this.uiGroupBox4);
+            this.tabPage_Unpack.Controls.Add(this.unpackFlowLayoutPanel1);
             this.tabPage_Unpack.Location = new System.Drawing.Point(131, 0);
             this.tabPage_Unpack.Name = "tabPage_Unpack";
-            this.tabPage_Unpack.Size = new System.Drawing.Size(1068, 1000);
+            this.tabPage_Unpack.Size = new System.Drawing.Size(1068, 660);
             this.tabPage_Unpack.TabIndex = 2;
             this.tabPage_Unpack.Text = "解包壁纸管理";
             // 
-            // unpackViewProcessBar1
-            // 
-            this.unpackViewProcessBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackViewProcessBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackViewProcessBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackViewProcessBar1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.unpackViewProcessBar1.Location = new System.Drawing.Point(607, 200);
-            this.unpackViewProcessBar1.MinimumSize = new System.Drawing.Size(70, 3);
-            this.unpackViewProcessBar1.Name = "unpackViewProcessBar1";
-            this.unpackViewProcessBar1.Radius = 0;
-            this.unpackViewProcessBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.unpackViewProcessBar1.Size = new System.Drawing.Size(443, 40);
-            this.unpackViewProcessBar1.Style = Sunny.UI.UIStyle.Custom;
-            this.unpackViewProcessBar1.TabIndex = 19;
-            this.unpackViewProcessBar1.Text = "uiProcessBar2";
-            this.unpackViewProcessBar1.Value = 50;
-            // 
-            // unpackSelectAllBtn
-            // 
-            this.unpackSelectAllBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackSelectAllBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.unpackSelectAllBtn.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackSelectAllBtn.ForeDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
-            this.unpackSelectAllBtn.Location = new System.Drawing.Point(594, 586);
-            this.unpackSelectAllBtn.MinimumSize = new System.Drawing.Size(1, 1);
-            this.unpackSelectAllBtn.Name = "unpackSelectAllBtn";
-            this.unpackSelectAllBtn.Radius = 10;
-            this.unpackSelectAllBtn.RectDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
-            this.unpackSelectAllBtn.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.unpackSelectAllBtn.Size = new System.Drawing.Size(48, 26);
-            this.unpackSelectAllBtn.Style = Sunny.UI.UIStyle.Custom;
-            this.unpackSelectAllBtn.TabIndex = 18;
-            this.unpackSelectAllBtn.Text = "全选";
-            this.unpackSelectAllBtn.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackSelectAllBtn.Click += new System.EventHandler(this.unpackSelectAllBtn_Click);
-            // 
-            // unpackViewFooter1
-            // 
-            this.unpackViewFooter1.DataGridView = this.unpackView1;
-            this.unpackViewFooter1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackViewFooter1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackViewFooter1.Location = new System.Drawing.Point(593, 584);
-            this.unpackViewFooter1.MinimumSize = new System.Drawing.Size(1, 1);
-            this.unpackViewFooter1.Name = "unpackViewFooter1";
-            this.unpackViewFooter1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
-            this.unpackViewFooter1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.unpackViewFooter1.Size = new System.Drawing.Size(450, 29);
-            this.unpackViewFooter1.Style = Sunny.UI.UIStyle.Custom;
-            this.unpackViewFooter1.TabIndex = 17;
-            this.unpackViewFooter1.Text = "uiDataGridViewFooter1";
-            // 
-            // unpackView1
-            // 
-            this.unpackView1.AllowUserToResizeColumns = false;
-            this.unpackView1.AllowUserToResizeRows = false;
-            dataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
-            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.unpackView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle19;
-            this.unpackView1.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.unpackView1.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.Disable;
-            this.unpackView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle20.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            dataGridViewCellStyle20.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.unpackView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle20;
-            this.unpackView1.ColumnHeadersHeight = 30;
-            this.unpackView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.unpackView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.unpackView1_Select,
-            this.unpackView1_ID,
-            this.unpackView1_Title,
-            this.unpackView1_Preview,
-            this.Column1});
-            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle22.BackColor = System.Drawing.SystemColors.ScrollBar;
-            dataGridViewCellStyle22.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle22.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.unpackView1.DefaultCellStyle = dataGridViewCellStyle22;
-            this.unpackView1.EnableHeadersVisualStyles = false;
-            this.unpackView1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.unpackView1.Location = new System.Drawing.Point(592, 54);
-            this.unpackView1.Name = "unpackView1";
-            this.unpackView1.ReadOnly = true;
-            this.unpackView1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.unpackView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle23.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle23.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle23.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.unpackView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle23;
-            this.unpackView1.RowHeadersVisible = false;
-            this.unpackView1.RowHeadersWidth = 40;
-            dataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            dataGridViewCellStyle24.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle24.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.unpackView1.RowsDefaultCellStyle = dataGridViewCellStyle24;
-            this.unpackView1.RowTemplate.Height = 100;
-            this.unpackView1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackView1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.unpackView1.ScrollBarHandleHeight = 10;
-            this.unpackView1.ScrollBarHandleWidth = 15;
-            this.unpackView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.unpackView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.unpackView1.ScrollBarStyleInherited = false;
-            this.unpackView1.ScrollBarWidth = 20;
-            this.unpackView1.SelectedIndex = -1;
-            this.unpackView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.unpackView1.Size = new System.Drawing.Size(473, 560);
-            this.unpackView1.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
-            this.unpackView1.Style = Sunny.UI.UIStyle.Custom;
-            this.unpackView1.TabIndex = 15;
-            this.unpackView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.unpackView1_CellClick);
-            this.unpackView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.unpackView1_CellDoubleClick);
-            // 
-            // unpackView1_Select
-            // 
-            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle21.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle21.NullValue = false;
-            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.Color.Gray;
-            this.unpackView1_Select.DefaultCellStyle = dataGridViewCellStyle21;
-            this.unpackView1_Select.HeaderText = "选择";
-            this.unpackView1_Select.Name = "unpackView1_Select";
-            this.unpackView1_Select.ReadOnly = true;
-            this.unpackView1_Select.Width = 50;
-            // 
-            // unpackView1_ID
-            // 
-            this.unpackView1_ID.HeaderText = "id";
-            this.unpackView1_ID.Name = "unpackView1_ID";
-            this.unpackView1_ID.ReadOnly = true;
-            // 
-            // unpackView1_Title
-            // 
-            this.unpackView1_Title.HeaderText = "名称";
-            this.unpackView1_Title.Name = "unpackView1_Title";
-            this.unpackView1_Title.ReadOnly = true;
-            this.unpackView1_Title.Width = 200;
-            // 
-            // unpackView1_Preview
-            // 
-            this.unpackView1_Preview.HeaderText = "预览图";
-            this.unpackView1_Preview.Name = "unpackView1_Preview";
-            this.unpackView1_Preview.ReadOnly = true;
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "";
-            this.Column1.Name = "Column1";
-            this.Column1.ReadOnly = true;
-            // 
-            // storeViewProcessBar1
-            // 
-            this.storeViewProcessBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeViewProcessBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeViewProcessBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeViewProcessBar1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeViewProcessBar1.Location = new System.Drawing.Point(20, 200);
-            this.storeViewProcessBar1.MinimumSize = new System.Drawing.Size(70, 3);
-            this.storeViewProcessBar1.Name = "storeViewProcessBar1";
-            this.storeViewProcessBar1.Radius = 0;
-            this.storeViewProcessBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeViewProcessBar1.Size = new System.Drawing.Size(443, 40);
-            this.storeViewProcessBar1.Style = Sunny.UI.UIStyle.Custom;
-            this.storeViewProcessBar1.TabIndex = 16;
-            this.storeViewProcessBar1.Text = "uiProcessBar2";
-            this.storeViewProcessBar1.Value = 50;
-            // 
-            // uiLabel2
-            // 
-            this.uiLabel2.Font = new System.Drawing.Font("微软雅黑", 16F);
-            this.uiLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.uiLabel2.Location = new System.Drawing.Point(592, 11);
-            this.uiLabel2.Name = "uiLabel2";
-            this.uiLabel2.Size = new System.Drawing.Size(472, 40);
-            this.uiLabel2.Style = Sunny.UI.UIStyle.Custom;
-            this.uiLabel2.TabIndex = 14;
-            this.uiLabel2.Text = "已解包壁纸预览列表";
-            this.uiLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // matureSwitch2
-            // 
-            this.matureSwitch2.ActiveText = "18+";
-            this.matureSwitch2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.matureSwitch2.InActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.matureSwitch2.InActiveText = "18+";
-            this.matureSwitch2.Location = new System.Drawing.Point(487, 136);
-            this.matureSwitch2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.matureSwitch2.Name = "matureSwitch2";
-            this.matureSwitch2.Size = new System.Drawing.Size(96, 35);
-            this.matureSwitch2.Style = Sunny.UI.UIStyle.Custom;
-            this.matureSwitch2.SwitchShape = Sunny.UI.UISwitch.UISwitchShape.Square;
-            this.matureSwitch2.TabIndex = 12;
-            this.matureSwitch2.Text = "uiSwitch3";
-            this.matureSwitch2.ValueChanged += new Sunny.UI.UISwitch.OnValueChanged(this.matureSwitch1_ValueChanged);
-            // 
-            // questionableSwitch2
-            // 
-            this.questionableSwitch2.ActiveText = "13+";
-            this.questionableSwitch2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.questionableSwitch2.InActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.questionableSwitch2.InActiveText = "13+";
-            this.questionableSwitch2.Location = new System.Drawing.Point(487, 95);
-            this.questionableSwitch2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.questionableSwitch2.Name = "questionableSwitch2";
-            this.questionableSwitch2.Size = new System.Drawing.Size(96, 35);
-            this.questionableSwitch2.Style = Sunny.UI.UIStyle.Custom;
-            this.questionableSwitch2.SwitchShape = Sunny.UI.UISwitch.UISwitchShape.Square;
-            this.questionableSwitch2.TabIndex = 11;
-            this.questionableSwitch2.Text = "uiSwitch2";
-            this.questionableSwitch2.ValueChanged += new Sunny.UI.UISwitch.OnValueChanged(this.questionableSwitch1_ValueChanged);
-            // 
-            // everyoneSwitch2
-            // 
-            this.everyoneSwitch2.Active = true;
-            this.everyoneSwitch2.ActiveText = "大众级";
-            this.everyoneSwitch2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.everyoneSwitch2.InActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.everyoneSwitch2.InActiveText = "大众级";
-            this.everyoneSwitch2.Location = new System.Drawing.Point(487, 54);
-            this.everyoneSwitch2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.everyoneSwitch2.Name = "everyoneSwitch2";
-            this.everyoneSwitch2.Size = new System.Drawing.Size(96, 35);
-            this.everyoneSwitch2.Style = Sunny.UI.UIStyle.Custom;
-            this.everyoneSwitch2.SwitchShape = Sunny.UI.UISwitch.UISwitchShape.Square;
-            this.everyoneSwitch2.TabIndex = 10;
-            this.everyoneSwitch2.Text = "uiSwitch1";
-            this.everyoneSwitch2.ValueChanged += new Sunny.UI.UISwitch.OnValueChanged(this.everyoneSwitch1_ValueChanged);
-            // 
-            // uiLabel1
-            // 
-            this.uiLabel1.Font = new System.Drawing.Font("微软雅黑", 16F);
-            this.uiLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.uiLabel1.Location = new System.Drawing.Point(5, 11);
-            this.uiLabel1.Name = "uiLabel1";
-            this.uiLabel1.Size = new System.Drawing.Size(472, 40);
-            this.uiLabel1.Style = Sunny.UI.UIStyle.Custom;
-            this.uiLabel1.TabIndex = 9;
-            this.uiLabel1.Text = "创意工坊壁纸预览列表";
-            this.uiLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // tabPageUnpackUpdateBtn1
-            // 
-            this.tabPageUnpackUpdateBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.tabPageUnpackUpdateBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.tabPageUnpackUpdateBtn1.Location = new System.Drawing.Point(487, 445);
-            this.tabPageUnpackUpdateBtn1.MinimumSize = new System.Drawing.Size(1, 1);
-            this.tabPageUnpackUpdateBtn1.Name = "tabPageUnpackUpdateBtn1";
-            this.tabPageUnpackUpdateBtn1.Size = new System.Drawing.Size(96, 127);
-            this.tabPageUnpackUpdateBtn1.Style = Sunny.UI.UIStyle.Custom;
-            this.tabPageUnpackUpdateBtn1.TabIndex = 8;
-            this.tabPageUnpackUpdateBtn1.Text = "重新\n读取\n并且\n刷新\n列表";
-            this.tabPageUnpackUpdateBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.tabPageUnpackUpdateBtn1.Click += new System.EventHandler(this.tabPageUnpackUpdateBtn1_Click);
-            // 
-            // unpackBtn2
-            // 
-            this.unpackBtn2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.unpackBtn2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackBtn2.Location = new System.Drawing.Point(487, 404);
-            this.unpackBtn2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.unpackBtn2.Name = "unpackBtn2";
-            this.unpackBtn2.Size = new System.Drawing.Size(96, 35);
-            this.unpackBtn2.Style = Sunny.UI.UIStyle.Custom;
-            this.unpackBtn2.TabIndex = 4;
-            this.unpackBtn2.Text = "解包";
-            this.unpackBtn2.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackBtn2.Click += new System.EventHandler(this.unpackBtn1_Click);
-            // 
-            // deleteBtn2
-            // 
-            this.deleteBtn2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.deleteBtn2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
-            this.deleteBtn2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
-            this.deleteBtn2.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
-            this.deleteBtn2.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.deleteBtn2.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.deleteBtn2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.deleteBtn2.Location = new System.Drawing.Point(487, 578);
-            this.deleteBtn2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.deleteBtn2.Name = "deleteBtn2";
-            this.deleteBtn2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
-            this.deleteBtn2.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
-            this.deleteBtn2.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.deleteBtn2.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
-            this.deleteBtn2.Size = new System.Drawing.Size(96, 35);
-            this.deleteBtn2.Style = Sunny.UI.UIStyle.Custom;
-            this.deleteBtn2.TabIndex = 3;
-            this.deleteBtn2.Text = "删除";
-            this.deleteBtn2.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.deleteBtn2.Click += new System.EventHandler(this.deleteBtn1_Click);
-            // 
-            // storeSelectAllBtn2
-            // 
-            this.storeSelectAllBtn2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeSelectAllBtn2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.storeSelectAllBtn2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeSelectAllBtn2.ForeDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
-            this.storeSelectAllBtn2.Location = new System.Drawing.Point(7, 586);
-            this.storeSelectAllBtn2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.storeSelectAllBtn2.Name = "storeSelectAllBtn2";
-            this.storeSelectAllBtn2.Radius = 10;
-            this.storeSelectAllBtn2.RectDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
-            this.storeSelectAllBtn2.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.storeSelectAllBtn2.Size = new System.Drawing.Size(48, 26);
-            this.storeSelectAllBtn2.Style = Sunny.UI.UIStyle.Custom;
-            this.storeSelectAllBtn2.TabIndex = 2;
-            this.storeSelectAllBtn2.Text = "全选";
-            this.storeSelectAllBtn2.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeSelectAllBtn2.Click += new System.EventHandler(this.storeSelectAllBtn_Click);
-            // 
-            // storeViewFooter1
-            // 
-            this.storeViewFooter1.DataGridView = this.storeView1;
-            this.storeViewFooter1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeViewFooter1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeViewFooter1.Location = new System.Drawing.Point(6, 584);
-            this.storeViewFooter1.MinimumSize = new System.Drawing.Size(1, 1);
-            this.storeViewFooter1.Name = "storeViewFooter1";
-            this.storeViewFooter1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
-            this.storeViewFooter1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.storeViewFooter1.Size = new System.Drawing.Size(450, 29);
-            this.storeViewFooter1.Style = Sunny.UI.UIStyle.Custom;
-            this.storeViewFooter1.TabIndex = 1;
-            this.storeViewFooter1.Text = "uiDataGridViewFooter1";
-            // 
-            // storeView1
-            // 
-            this.storeView1.AllowUserToResizeColumns = false;
-            this.storeView1.AllowUserToResizeRows = false;
-            dataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
-            dataGridViewCellStyle25.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle25.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle25;
-            this.storeView1.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.storeView1.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.Disable;
-            this.storeView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle26.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            dataGridViewCellStyle26.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle26.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.storeView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle26;
-            this.storeView1.ColumnHeadersHeight = 30;
-            this.storeView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.storeView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.storeView1_Select,
-            this.storeView1_ID,
-            this.storeView1_Title,
-            this.storeView1_Preview,
-            this.storeView1_Empty});
-            dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle28.BackColor = System.Drawing.SystemColors.ScrollBar;
-            dataGridViewCellStyle28.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle28.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle28.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle28.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle28.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.storeView1.DefaultCellStyle = dataGridViewCellStyle28;
-            this.storeView1.EnableHeadersVisualStyles = false;
-            this.storeView1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.storeView1.Location = new System.Drawing.Point(5, 54);
-            this.storeView1.Name = "storeView1";
-            this.storeView1.ReadOnly = true;
-            this.storeView1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.storeView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle29.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            dataGridViewCellStyle29.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.storeView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle29;
-            this.storeView1.RowHeadersVisible = false;
-            this.storeView1.RowHeadersWidth = 40;
-            dataGridViewCellStyle30.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            dataGridViewCellStyle30.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            dataGridViewCellStyle30.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle30.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeView1.RowsDefaultCellStyle = dataGridViewCellStyle30;
-            this.storeView1.RowTemplate.Height = 100;
-            this.storeView1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeView1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.storeView1.ScrollBarHandleHeight = 10;
-            this.storeView1.ScrollBarHandleWidth = 15;
-            this.storeView1.ScrollBarRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
-            this.storeView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.storeView1.ScrollBarStyleInherited = false;
-            this.storeView1.ScrollBarWidth = 20;
-            this.storeView1.SelectedIndex = -1;
-            this.storeView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.storeView1.Size = new System.Drawing.Size(473, 560);
-            this.storeView1.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
-            this.storeView1.Style = Sunny.UI.UIStyle.Custom;
-            this.storeView1.TabIndex = 0;
-            this.storeView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.StoreView1_CellClick);
-            this.storeView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.StoreView1_CellDoubleClick);
-            // 
-            // storeView1_Select
-            // 
-            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle27.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle27.NullValue = false;
-            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.Color.Gray;
-            this.storeView1_Select.DefaultCellStyle = dataGridViewCellStyle27;
-            this.storeView1_Select.HeaderText = "选择";
-            this.storeView1_Select.Name = "storeView1_Select";
-            this.storeView1_Select.ReadOnly = true;
-            this.storeView1_Select.Width = 50;
-            // 
-            // storeView1_ID
-            // 
-            this.storeView1_ID.HeaderText = "id";
-            this.storeView1_ID.Name = "storeView1_ID";
-            this.storeView1_ID.ReadOnly = true;
-            // 
-            // storeView1_Title
-            // 
-            this.storeView1_Title.HeaderText = "名称";
-            this.storeView1_Title.Name = "storeView1_Title";
-            this.storeView1_Title.ReadOnly = true;
-            this.storeView1_Title.Width = 200;
-            // 
-            // storeView1_Preview
-            // 
-            this.storeView1_Preview.HeaderText = "预览图";
-            this.storeView1_Preview.Name = "storeView1_Preview";
-            this.storeView1_Preview.ReadOnly = true;
-            // 
-            // storeView1_Empty
-            // 
-            this.storeView1_Empty.HeaderText = "";
-            this.storeView1_Empty.Name = "storeView1_Empty";
-            this.storeView1_Empty.ReadOnly = true;
-            // 
-            // storeViewProgressWorker
-            // 
-            this.storeViewProgressWorker.WorkerReportsProgress = true;
-            this.storeViewProgressWorker.WorkerSupportsCancellation = true;
-            this.storeViewProgressWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.StoreViewProgressWorker_DoWork);
-            this.storeViewProgressWorker.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.StoreViewProgressWorker_ProgressChanged);
-            // 
-            // unpackViewProgressWorker
-            // 
-            this.unpackViewProgressWorker.WorkerReportsProgress = true;
-            this.unpackViewProgressWorker.WorkerSupportsCancellation = true;
-            this.unpackViewProgressWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.unpackViewProgressWorker_DoWork);
-            this.unpackViewProgressWorker.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.unpackViewProgressWorker_ProgressChanged);
-            // 
-            // delPictureBox
-            // 
-            this.delPictureBox.InitialImage = null;
-            this.delPictureBox.Location = new System.Drawing.Point(835, 55);
-            this.delPictureBox.Name = "delPictureBox";
-            this.delPictureBox.Size = new System.Drawing.Size(150, 150);
-            this.delPictureBox.TabIndex = 7;
-            this.delPictureBox.TabStop = false;
-            // 
-            // uiLabel3
-            // 
-            this.uiLabel3.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel3.Location = new System.Drawing.Point(822, 382);
-            this.uiLabel3.Name = "uiLabel3";
-            this.uiLabel3.Size = new System.Drawing.Size(174, 110);
-            this.uiLabel3.Style = Sunny.UI.UIStyle.Custom;
-            this.uiLabel3.StyleCustomMode = true;
-            this.uiLabel3.TabIndex = 14;
-            this.uiLabel3.Text = "（左键单击选择，双击打开目录，单击列表第一列可勾选/取消勾选）";
-            this.uiLabel3.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // delTypeLabel
-            // 
-            this.delTypeLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.delTypeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.delTypeLabel.Location = new System.Drawing.Point(835, 323);
-            this.delTypeLabel.Name = "delTypeLabel";
-            this.delTypeLabel.Size = new System.Drawing.Size(150, 47);
-            this.delTypeLabel.Style = Sunny.UI.UIStyle.Custom;
-            this.delTypeLabel.StyleCustomMode = true;
-            this.delTypeLabel.TabIndex = 13;
-            this.delTypeLabel.Text = "壁纸类型：";
-            this.delTypeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // delContentratingLabel
-            // 
-            this.delContentratingLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.delContentratingLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.delContentratingLabel.Location = new System.Drawing.Point(835, 278);
-            this.delContentratingLabel.Name = "delContentratingLabel";
-            this.delContentratingLabel.Size = new System.Drawing.Size(150, 45);
-            this.delContentratingLabel.Style = Sunny.UI.UIStyle.Custom;
-            this.delContentratingLabel.StyleCustomMode = true;
-            this.delContentratingLabel.TabIndex = 12;
-            this.delContentratingLabel.Text = "年龄分级";
-            this.delContentratingLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // delNameLabel
-            // 
-            this.delNameLabel.Font = new System.Drawing.Font("微软雅黑", 10F);
-            this.delNameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.delNameLabel.Location = new System.Drawing.Point(835, 208);
-            this.delNameLabel.Name = "delNameLabel";
-            this.delNameLabel.Size = new System.Drawing.Size(150, 70);
-            this.delNameLabel.Style = Sunny.UI.UIStyle.Custom;
-            this.delNameLabel.StyleCustomMode = true;
-            this.delNameLabel.TabIndex = 11;
-            this.delNameLabel.Text = "壁纸名壁纸名壁纸名壁纸名";
-            this.delNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // changedPictureBox
-            // 
-            this.changedPictureBox.InitialImage = null;
-            this.changedPictureBox.Location = new System.Drawing.Point(835, 55);
-            this.changedPictureBox.Name = "changedPictureBox";
-            this.changedPictureBox.Size = new System.Drawing.Size(150, 150);
-            this.changedPictureBox.TabIndex = 7;
-            this.changedPictureBox.TabStop = false;
-            // 
-            // uiLabel4
-            // 
-            this.uiLabel4.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel4.Location = new System.Drawing.Point(822, 382);
-            this.uiLabel4.Name = "uiLabel4";
-            this.uiLabel4.Size = new System.Drawing.Size(174, 110);
-            this.uiLabel4.Style = Sunny.UI.UIStyle.Custom;
-            this.uiLabel4.StyleCustomMode = true;
-            this.uiLabel4.TabIndex = 14;
-            this.uiLabel4.Text = "（左键单击选择，双击打开目录，单击列表第一列可勾选/取消勾选）";
-            this.uiLabel4.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // changedTypeLabel
-            // 
-            this.changedTypeLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.changedTypeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.changedTypeLabel.Location = new System.Drawing.Point(835, 323);
-            this.changedTypeLabel.Name = "changedTypeLabel";
-            this.changedTypeLabel.Size = new System.Drawing.Size(150, 47);
-            this.changedTypeLabel.Style = Sunny.UI.UIStyle.Custom;
-            this.changedTypeLabel.StyleCustomMode = true;
-            this.changedTypeLabel.TabIndex = 13;
-            this.changedTypeLabel.Text = "壁纸类型：";
-            this.changedTypeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // changedContentratingLabel
-            // 
-            this.changedContentratingLabel.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.changedContentratingLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.changedContentratingLabel.Location = new System.Drawing.Point(835, 278);
-            this.changedContentratingLabel.Name = "changedContentratingLabel";
-            this.changedContentratingLabel.Size = new System.Drawing.Size(150, 45);
-            this.changedContentratingLabel.Style = Sunny.UI.UIStyle.Custom;
-            this.changedContentratingLabel.StyleCustomMode = true;
-            this.changedContentratingLabel.TabIndex = 12;
-            this.changedContentratingLabel.Text = "年龄分级";
-            this.changedContentratingLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // changedNameLabel
-            // 
-            this.changedNameLabel.Font = new System.Drawing.Font("微软雅黑", 10F);
-            this.changedNameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.changedNameLabel.Location = new System.Drawing.Point(835, 208);
-            this.changedNameLabel.Name = "changedNameLabel";
-            this.changedNameLabel.Size = new System.Drawing.Size(150, 70);
-            this.changedNameLabel.Style = Sunny.UI.UIStyle.Custom;
-            this.changedNameLabel.StyleCustomMode = true;
-            this.changedNameLabel.TabIndex = 11;
-            this.changedNameLabel.Text = "壁纸名壁纸名壁纸名壁纸名";
-            this.changedNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // dataGridViewCheckBoxColumn1
-            // 
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle3.NullValue = false;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gray;
-            this.dataGridViewCheckBoxColumn1.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dataGridViewCheckBoxColumn1.HeaderText = "选择";
-            this.dataGridViewCheckBoxColumn1.Name = "dataGridViewCheckBoxColumn1";
-            this.dataGridViewCheckBoxColumn1.ReadOnly = true;
-            this.dataGridViewCheckBoxColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewCheckBoxColumn1.Width = 50;
-            // 
-            // newGridViewID
-            // 
-            this.newGridViewID.HeaderText = "id";
-            this.newGridViewID.Name = "newGridViewID";
-            this.newGridViewID.ReadOnly = true;
-            this.newGridViewID.Width = 150;
-            // 
-            // newGridViewName
-            // 
-            this.newGridViewName.HeaderText = "名称";
-            this.newGridViewName.Name = "newGridViewName";
-            this.newGridViewName.ReadOnly = true;
-            this.newGridViewName.Width = 300;
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "最后更新日期";
-            this.Column2.Name = "Column2";
-            this.Column2.ReadOnly = true;
-            this.Column2.Width = 150;
-            // 
-            // dataGridViewImageColumn1
-            // 
-            this.dataGridViewImageColumn1.HeaderText = "预览图";
-            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
-            this.dataGridViewImageColumn1.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            this.dataGridViewTextBoxColumn3.HeaderText = "";
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            this.dataGridViewTextBoxColumn3.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle9.NullValue = false;
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.Gray;
-            this.dataGridViewTextBoxColumn4.DefaultCellStyle = dataGridViewCellStyle9;
-            this.dataGridViewTextBoxColumn4.HeaderText = "选择";
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            this.dataGridViewTextBoxColumn4.ReadOnly = true;
-            this.dataGridViewTextBoxColumn4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewTextBoxColumn4.Width = 50;
-            // 
-            // changedGridViewID
-            // 
-            this.changedGridViewID.HeaderText = "id";
-            this.changedGridViewID.Name = "changedGridViewID";
-            this.changedGridViewID.ReadOnly = true;
-            this.changedGridViewID.Width = 150;
-            // 
-            // changedGridViewName
-            // 
-            this.changedGridViewName.HeaderText = "名称";
-            this.changedGridViewName.Name = "changedGridViewName";
-            this.changedGridViewName.ReadOnly = true;
-            this.changedGridViewName.Width = 300;
-            // 
-            // dataGridViewTextBoxColumn7
-            // 
-            this.dataGridViewTextBoxColumn7.HeaderText = "最后更新日期";
-            this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
-            this.dataGridViewTextBoxColumn7.ReadOnly = true;
-            this.dataGridViewTextBoxColumn7.Width = 150;
-            // 
-            // dataGridViewImageColumn2
-            // 
-            this.dataGridViewImageColumn2.HeaderText = "预览图";
-            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
-            this.dataGridViewImageColumn2.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn9
-            // 
-            this.dataGridViewTextBoxColumn9.HeaderText = "";
-            this.dataGridViewTextBoxColumn9.Name = "dataGridViewTextBoxColumn9";
-            this.dataGridViewTextBoxColumn9.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn10
-            // 
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle15.NullValue = false;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.Gray;
-            this.dataGridViewTextBoxColumn10.DefaultCellStyle = dataGridViewCellStyle15;
-            this.dataGridViewTextBoxColumn10.HeaderText = "选择";
-            this.dataGridViewTextBoxColumn10.Name = "dataGridViewTextBoxColumn10";
-            this.dataGridViewTextBoxColumn10.ReadOnly = true;
-            this.dataGridViewTextBoxColumn10.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewTextBoxColumn10.Width = 50;
-            // 
-            // DelGridViewID
-            // 
-            this.DelGridViewID.HeaderText = "id";
-            this.DelGridViewID.Name = "DelGridViewID";
-            this.DelGridViewID.ReadOnly = true;
-            this.DelGridViewID.Width = 150;
-            // 
-            // DelGridViewName
-            // 
-            this.DelGridViewName.HeaderText = "名称";
-            this.DelGridViewName.Name = "DelGridViewName";
-            this.DelGridViewName.ReadOnly = true;
-            this.DelGridViewName.Width = 300;
-            // 
-            // dataGridViewTextBoxColumn13
-            // 
-            this.dataGridViewTextBoxColumn13.HeaderText = "最后更新类型";
-            this.dataGridViewTextBoxColumn13.Name = "dataGridViewTextBoxColumn13";
-            this.dataGridViewTextBoxColumn13.ReadOnly = true;
-            this.dataGridViewTextBoxColumn13.Width = 150;
-            // 
-            // dataGridViewImageColumn3
-            // 
-            this.dataGridViewImageColumn3.HeaderText = "预览图";
-            this.dataGridViewImageColumn3.Name = "dataGridViewImageColumn3";
-            this.dataGridViewImageColumn3.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn15
-            // 
-            this.dataGridViewTextBoxColumn15.HeaderText = "";
-            this.dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
-            this.dataGridViewTextBoxColumn15.ReadOnly = true;
+            // uiPanel5
+            // 
+            this.uiPanel5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiPanel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.uiPanel5.Controls.Add(this.unpackDeleteBtn1);
+            this.uiPanel5.Controls.Add(this.unpackSelectAllBtn1);
+            this.uiPanel5.Controls.Add(this.unpackReloadBtn1);
+            this.uiPanel5.Controls.Add(this.unpackMatureSwitch1);
+            this.uiPanel5.Controls.Add(this.unpackQuestionableSwitch1);
+            this.uiPanel5.Controls.Add(this.unpackEveryoneSwitch1);
+            this.uiPanel5.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.uiPanel5.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiPanel5.Location = new System.Drawing.Point(0, 615);
+            this.uiPanel5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiPanel5.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiPanel5.Name = "uiPanel5";
+            this.uiPanel5.Radius = 0;
+            this.uiPanel5.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
+            this.uiPanel5.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.uiPanel5.Size = new System.Drawing.Size(1068, 45);
+            this.uiPanel5.Style = Sunny.UI.UIStyle.Custom;
+            this.uiPanel5.StyleCustomMode = true;
+            this.uiPanel5.TabIndex = 5;
+            this.uiPanel5.Text = null;
+            this.uiPanel5.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // unpackDeleteBtn1
+            // 
+            this.unpackDeleteBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.unpackDeleteBtn1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
+            this.unpackDeleteBtn1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
+            this.unpackDeleteBtn1.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
+            this.unpackDeleteBtn1.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.unpackDeleteBtn1.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.unpackDeleteBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackDeleteBtn1.Location = new System.Drawing.Point(631, 6);
+            this.unpackDeleteBtn1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackDeleteBtn1.Name = "unpackDeleteBtn1";
+            this.unpackDeleteBtn1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(158)))), ((int)(((byte)(75)))));
+            this.unpackDeleteBtn1.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(179)))), ((int)(((byte)(122)))));
+            this.unpackDeleteBtn1.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.unpackDeleteBtn1.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(130)))), ((int)(((byte)(62)))));
+            this.unpackDeleteBtn1.Size = new System.Drawing.Size(96, 35);
+            this.unpackDeleteBtn1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackDeleteBtn1.StyleCustomMode = true;
+            this.unpackDeleteBtn1.TabIndex = 16;
+            this.unpackDeleteBtn1.Text = "删除";
+            this.unpackDeleteBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            // 
+            // unpackSelectAllBtn1
+            // 
+            this.unpackSelectAllBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.unpackSelectAllBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackSelectAllBtn1.Location = new System.Drawing.Point(331, 6);
+            this.unpackSelectAllBtn1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackSelectAllBtn1.Name = "unpackSelectAllBtn1";
+            this.unpackSelectAllBtn1.Size = new System.Drawing.Size(96, 35);
+            this.unpackSelectAllBtn1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackSelectAllBtn1.StyleCustomMode = true;
+            this.unpackSelectAllBtn1.TabIndex = 17;
+            this.unpackSelectAllBtn1.Text = "全选";
+            this.unpackSelectAllBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            // 
+            // unpackReloadBtn1
+            // 
+            this.unpackReloadBtn1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.unpackReloadBtn1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackReloadBtn1.Location = new System.Drawing.Point(433, 6);
+            this.unpackReloadBtn1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackReloadBtn1.Name = "unpackReloadBtn1";
+            this.unpackReloadBtn1.Size = new System.Drawing.Size(192, 35);
+            this.unpackReloadBtn1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackReloadBtn1.StyleCustomMode = true;
+            this.unpackReloadBtn1.TabIndex = 14;
+            this.unpackReloadBtn1.Text = "重新读取并刷新列表";
+            this.unpackReloadBtn1.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            // 
+            // unpackMatureSwitch1
+            // 
+            this.unpackMatureSwitch1.ActiveText = "18+";
+            this.unpackMatureSwitch1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackMatureSwitch1.InActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackMatureSwitch1.InActiveText = "18+";
+            this.unpackMatureSwitch1.Location = new System.Drawing.Point(209, 6);
+            this.unpackMatureSwitch1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackMatureSwitch1.Name = "unpackMatureSwitch1";
+            this.unpackMatureSwitch1.Size = new System.Drawing.Size(96, 35);
+            this.unpackMatureSwitch1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackMatureSwitch1.StyleCustomMode = true;
+            this.unpackMatureSwitch1.SwitchShape = Sunny.UI.UISwitch.UISwitchShape.Square;
+            this.unpackMatureSwitch1.TabIndex = 13;
+            this.unpackMatureSwitch1.Text = "uiSwitch1";
+            // 
+            // unpackQuestionableSwitch1
+            // 
+            this.unpackQuestionableSwitch1.ActiveText = "13+";
+            this.unpackQuestionableSwitch1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackQuestionableSwitch1.InActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackQuestionableSwitch1.InActiveText = "13+";
+            this.unpackQuestionableSwitch1.Location = new System.Drawing.Point(107, 6);
+            this.unpackQuestionableSwitch1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackQuestionableSwitch1.Name = "unpackQuestionableSwitch1";
+            this.unpackQuestionableSwitch1.Size = new System.Drawing.Size(96, 35);
+            this.unpackQuestionableSwitch1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackQuestionableSwitch1.StyleCustomMode = true;
+            this.unpackQuestionableSwitch1.SwitchShape = Sunny.UI.UISwitch.UISwitchShape.Square;
+            this.unpackQuestionableSwitch1.TabIndex = 12;
+            this.unpackQuestionableSwitch1.Text = "uiSwitch1";
+            // 
+            // unpackEveryoneSwitch1
+            // 
+            this.unpackEveryoneSwitch1.Active = true;
+            this.unpackEveryoneSwitch1.ActiveText = "大众级";
+            this.unpackEveryoneSwitch1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackEveryoneSwitch1.InActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackEveryoneSwitch1.InActiveText = "大众级";
+            this.unpackEveryoneSwitch1.Location = new System.Drawing.Point(5, 6);
+            this.unpackEveryoneSwitch1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackEveryoneSwitch1.Name = "unpackEveryoneSwitch1";
+            this.unpackEveryoneSwitch1.Size = new System.Drawing.Size(96, 35);
+            this.unpackEveryoneSwitch1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackEveryoneSwitch1.StyleCustomMode = true;
+            this.unpackEveryoneSwitch1.SwitchShape = Sunny.UI.UISwitch.UISwitchShape.Square;
+            this.unpackEveryoneSwitch1.TabIndex = 11;
+            this.unpackEveryoneSwitch1.Text = "uiSwitch1";
+            // 
+            // unpackPageProgressBar1
+            // 
+            this.unpackPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.unpackPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.unpackPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.unpackPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackPageProgressBar1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.unpackPageProgressBar1.Location = new System.Drawing.Point(123, 242);
+            this.unpackPageProgressBar1.MinimumSize = new System.Drawing.Size(70, 3);
+            this.unpackPageProgressBar1.Name = "unpackPageProgressBar1";
+            this.unpackPageProgressBar1.Radius = 0;
+            this.unpackPageProgressBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.unpackPageProgressBar1.Size = new System.Drawing.Size(823, 40);
+            this.unpackPageProgressBar1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackPageProgressBar1.TabIndex = 22;
+            this.unpackPageProgressBar1.Text = "uiProcessBar2";
+            this.unpackPageProgressBar1.Value = 50;
+            // 
+            // uiGroupBox5
+            // 
+            this.uiGroupBox5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox5.Controls.Add(this.unpackPreviewTipLabel1);
+            this.uiGroupBox5.Controls.Add(this.unpackPreviewCountLabel1);
+            this.uiGroupBox5.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox5.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox5.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox5.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiGroupBox5.ForeColor = System.Drawing.Color.White;
+            this.uiGroupBox5.Location = new System.Drawing.Point(882, 396);
+            this.uiGroupBox5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiGroupBox5.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiGroupBox5.Name = "uiGroupBox5";
+            this.uiGroupBox5.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.uiGroupBox5.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.uiGroupBox5.Size = new System.Drawing.Size(180, 214);
+            this.uiGroupBox5.Style = Sunny.UI.UIStyle.Custom;
+            this.uiGroupBox5.StyleCustomMode = true;
+            this.uiGroupBox5.TabIndex = 21;
+            this.uiGroupBox5.Text = "Tips";
+            this.uiGroupBox5.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // unpackPreviewTipLabel1
+            // 
+            this.unpackPreviewTipLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackPreviewTipLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.unpackPreviewTipLabel1.Location = new System.Drawing.Point(3, 85);
+            this.unpackPreviewTipLabel1.Name = "unpackPreviewTipLabel1";
+            this.unpackPreviewTipLabel1.Size = new System.Drawing.Size(174, 120);
+            this.unpackPreviewTipLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackPreviewTipLabel1.StyleCustomMode = true;
+            this.unpackPreviewTipLabel1.TabIndex = 3;
+            this.unpackPreviewTipLabel1.Text = "（左键选择，右键勾选，shift+右键范围勾选，ctrl+右键范围取消，双击打开目录）";
+            this.unpackPreviewTipLabel1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // unpackPreviewCountLabel1
+            // 
+            this.unpackPreviewCountLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackPreviewCountLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.unpackPreviewCountLabel1.Location = new System.Drawing.Point(15, 32);
+            this.unpackPreviewCountLabel1.Name = "unpackPreviewCountLabel1";
+            this.unpackPreviewCountLabel1.Size = new System.Drawing.Size(150, 40);
+            this.unpackPreviewCountLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackPreviewCountLabel1.StyleCustomMode = true;
+            this.unpackPreviewCountLabel1.TabIndex = 2;
+            this.unpackPreviewCountLabel1.Text = "合计：0";
+            this.unpackPreviewCountLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.unpackPreviewCountLabel1.UseCompatibleTextRendering = true;
+            // 
+            // uiGroupBox4
+            // 
+            this.uiGroupBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox4.Controls.Add(this.unpackPreviewTypeLabel1);
+            this.uiGroupBox4.Controls.Add(this.unpackPreviewContentratingLabel1);
+            this.uiGroupBox4.Controls.Add(this.unpackPreviewNameLabel1);
+            this.uiGroupBox4.Controls.Add(this.unpackPreviewPicture1);
+            this.uiGroupBox4.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox4.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox4.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox4.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiGroupBox4.ForeColor = System.Drawing.Color.White;
+            this.uiGroupBox4.Location = new System.Drawing.Point(882, 5);
+            this.uiGroupBox4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiGroupBox4.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiGroupBox4.Name = "uiGroupBox4";
+            this.uiGroupBox4.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.uiGroupBox4.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.uiGroupBox4.Size = new System.Drawing.Size(180, 381);
+            this.uiGroupBox4.Style = Sunny.UI.UIStyle.Custom;
+            this.uiGroupBox4.StyleCustomMode = true;
+            this.uiGroupBox4.TabIndex = 20;
+            this.uiGroupBox4.Text = "壁纸信息";
+            this.uiGroupBox4.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // unpackPreviewTypeLabel1
+            // 
+            this.unpackPreviewTypeLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackPreviewTypeLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.unpackPreviewTypeLabel1.Location = new System.Drawing.Point(15, 305);
+            this.unpackPreviewTypeLabel1.Name = "unpackPreviewTypeLabel1";
+            this.unpackPreviewTypeLabel1.Size = new System.Drawing.Size(150, 47);
+            this.unpackPreviewTypeLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackPreviewTypeLabel1.StyleCustomMode = true;
+            this.unpackPreviewTypeLabel1.TabIndex = 3;
+            this.unpackPreviewTypeLabel1.Text = "壁纸类型：";
+            this.unpackPreviewTypeLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // unpackPreviewContentratingLabel1
+            // 
+            this.unpackPreviewContentratingLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackPreviewContentratingLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.unpackPreviewContentratingLabel1.Location = new System.Drawing.Point(15, 260);
+            this.unpackPreviewContentratingLabel1.Name = "unpackPreviewContentratingLabel1";
+            this.unpackPreviewContentratingLabel1.Size = new System.Drawing.Size(150, 45);
+            this.unpackPreviewContentratingLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackPreviewContentratingLabel1.StyleCustomMode = true;
+            this.unpackPreviewContentratingLabel1.TabIndex = 2;
+            this.unpackPreviewContentratingLabel1.Text = "年龄分级";
+            this.unpackPreviewContentratingLabel1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // unpackPreviewNameLabel1
+            // 
+            this.unpackPreviewNameLabel1.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.unpackPreviewNameLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.unpackPreviewNameLabel1.Location = new System.Drawing.Point(15, 188);
+            this.unpackPreviewNameLabel1.Name = "unpackPreviewNameLabel1";
+            this.unpackPreviewNameLabel1.Size = new System.Drawing.Size(150, 70);
+            this.unpackPreviewNameLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackPreviewNameLabel1.StyleCustomMode = true;
+            this.unpackPreviewNameLabel1.TabIndex = 1;
+            this.unpackPreviewNameLabel1.Text = "壁纸名壁纸名壁纸名壁纸名";
+            this.unpackPreviewNameLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // unpackPreviewPicture1
+            // 
+            this.unpackPreviewPicture1.InitialImage = null;
+            this.unpackPreviewPicture1.Location = new System.Drawing.Point(15, 35);
+            this.unpackPreviewPicture1.Name = "unpackPreviewPicture1";
+            this.unpackPreviewPicture1.Size = new System.Drawing.Size(150, 150);
+            this.unpackPreviewPicture1.TabIndex = 0;
+            this.unpackPreviewPicture1.TabStop = false;
+            // 
+            // unpackFlowLayoutPanel1
+            // 
+            this.unpackFlowLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.unpackFlowLayoutPanel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackFlowLayoutPanel1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackFlowLayoutPanel1.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackFlowLayoutPanel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackFlowLayoutPanel1.Location = new System.Drawing.Point(5, 5);
+            this.unpackFlowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.unpackFlowLayoutPanel1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.unpackFlowLayoutPanel1.Name = "unpackFlowLayoutPanel1";
+            this.unpackFlowLayoutPanel1.Padding = new System.Windows.Forms.Padding(2);
+            this.unpackFlowLayoutPanel1.Radius = 0;
+            this.unpackFlowLayoutPanel1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackFlowLayoutPanel1.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.unpackFlowLayoutPanel1.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.unpackFlowLayoutPanel1.ScrollBarHandleWidth = 15;
+            this.unpackFlowLayoutPanel1.ScrollBarStyleInherited = false;
+            this.unpackFlowLayoutPanel1.ScrollBarWidth = 20;
+            this.unpackFlowLayoutPanel1.ShowText = false;
+            this.unpackFlowLayoutPanel1.Size = new System.Drawing.Size(870, 605);
+            this.unpackFlowLayoutPanel1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackFlowLayoutPanel1.StyleCustomMode = true;
+            this.unpackFlowLayoutPanel1.TabIndex = 6;
+            this.unpackFlowLayoutPanel1.Text = "uiFlowLayoutPanel1";
+            this.unpackFlowLayoutPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // MainWindow
             // 
@@ -3122,8 +2917,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.newPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.newGridView)).EndInit();
             this.uiGroupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.changedPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.changedGridView)).EndInit();
             this.uiGroupBox3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.delPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.delGridView)).EndInit();
             this.tabPage_Backup.ResumeLayout(false);
             this.uiPanel2.ResumeLayout(false);
@@ -3131,10 +2928,10 @@
             this.backupPreviewGroupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.backupPreviewPicture1)).EndInit();
             this.tabPage_Unpack.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.unpackView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.storeView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.delPictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.changedPictureBox)).EndInit();
+            this.uiPanel5.ResumeLayout(false);
+            this.uiGroupBox5.ResumeLayout(false);
+            this.uiGroupBox4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.unpackPreviewPicture1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -3149,37 +2946,9 @@
         private Sunny.UI.UIGroupBox storePathGroupBox;
         private Sunny.UI.UITextBox storePathTextBox1;
         private Sunny.UI.UIButton storePathSelectBtn;
-        private System.ComponentModel.BackgroundWorker storeViewProgressWorker;
-        private Sunny.UI.UIDataGridView storeView1;
-        private Sunny.UI.UIDataGridViewFooter storeViewFooter1;
-        private Sunny.UI.UIButton storeSelectAllBtn2;
-        private Sunny.UI.UIButton tabPageUnpackUpdateBtn1;
-        private Sunny.UI.UIButton unpackBtn2;
-        private Sunny.UI.UIButton deleteBtn2;
-        private Sunny.UI.UILabel uiLabel1;
-        private Sunny.UI.UISwitch everyoneSwitch2;
-        private Sunny.UI.UISwitch matureSwitch2;
-        private Sunny.UI.UISwitch questionableSwitch2;
-        private Sunny.UI.UILabel uiLabel2;
-        private Sunny.UI.UIDataGridView unpackView1;
-        private Sunny.UI.UIProcessBar storeViewProcessBar1;
         private Sunny.UI.UIGroupBox unpackPathGroupBox;
         private Sunny.UI.UIButton unpackPathSelectBtn;
         private Sunny.UI.UITextBox unpackPathTextBox1;
-        private System.ComponentModel.BackgroundWorker unpackViewProgressWorker;
-        private Sunny.UI.UIButton unpackSelectAllBtn;
-        private Sunny.UI.UIDataGridViewFooter unpackViewFooter1;
-        private Sunny.UI.UIProcessBar unpackViewProcessBar1;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn storeView1_Select;
-        private System.Windows.Forms.DataGridViewTextBoxColumn storeView1_ID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn storeView1_Title;
-        private System.Windows.Forms.DataGridViewImageColumn storeView1_Preview;
-        private System.Windows.Forms.DataGridViewTextBoxColumn storeView1_Empty;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn unpackView1_Select;
-        private System.Windows.Forms.DataGridViewTextBoxColumn unpackView1_ID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn unpackView1_Title;
-        private System.Windows.Forms.DataGridViewImageColumn unpackView1_Preview;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.TabPage tabPage_Store;
         private Sunny.UI.UIFlowLayoutPanel storeFlowLayoutPanel1;
         private Sunny.UI.UIPanel uiPanel1;
@@ -3302,5 +3071,22 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn13;
         private System.Windows.Forms.DataGridViewImageColumn dataGridViewImageColumn3;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn15;
+        private Sunny.UI.UIPanel uiPanel5;
+        private Sunny.UI.UIButton unpackDeleteBtn1;
+        private Sunny.UI.UIButton unpackSelectAllBtn1;
+        private Sunny.UI.UIButton unpackReloadBtn1;
+        private Sunny.UI.UISwitch unpackMatureSwitch1;
+        private Sunny.UI.UISwitch unpackQuestionableSwitch1;
+        private Sunny.UI.UISwitch unpackEveryoneSwitch1;
+        private Sunny.UI.UIFlowLayoutPanel unpackFlowLayoutPanel1;
+        private Sunny.UI.UIGroupBox uiGroupBox5;
+        private Sunny.UI.UILabel unpackPreviewTipLabel1;
+        private Sunny.UI.UILabel unpackPreviewCountLabel1;
+        private Sunny.UI.UIGroupBox uiGroupBox4;
+        private Sunny.UI.UILabel unpackPreviewTypeLabel1;
+        private Sunny.UI.UILabel unpackPreviewContentratingLabel1;
+        private Sunny.UI.UILabel unpackPreviewNameLabel1;
+        private System.Windows.Forms.PictureBox unpackPreviewPicture1;
+        private Sunny.UI.UIProcessBar unpackPageProgressBar1;
     }
 }

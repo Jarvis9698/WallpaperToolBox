@@ -545,6 +545,7 @@ namespace WallpaperToolBox
                     if (!m_UnpackProgressWorker.IsBusy)
                     {
                         m_UnpackProgressWorker.RunWorkerAsync();
+                        m_ProgressBar.Value = 0;
                         m_ProgressBar.Show();
                     }
                 }
