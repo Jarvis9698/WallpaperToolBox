@@ -90,7 +90,7 @@ namespace WallpaperToolBox
             // 更新图片
             tempString = wallpaper.directoryPath + wallpaper.preview;
             m_pictureBox.Image = Tools.LoadImage(tempString, SettingManager.PreviewInformationPictureSize);
-            
+
             // 壁纸名
             m_NameLabel.Text = wallpaper.title;
 
@@ -1821,18 +1821,23 @@ namespace WallpaperToolBox
                 informationGroupBox = m_delInformationGroupBox;
             }
 
-            if (e.ColumnIndex == 0 && wallpaperList.Count > 0)
+            if (wallpaperList.Count > 0)
             {
-                bool isSelected = !(bool)gridView.Rows[e.RowIndex].Cells[0].EditedFormattedValue;
-                DataGridViewCheckBoxCell chekBox = (DataGridViewCheckBoxCell)gridView.Rows[e.RowIndex].Cells[0];
-                chekBox.Value = isSelected;
-                chekBox.EditingCellFormattedValue = isSelected;
+                // 刷新壁纸信息UI
+                informationGroupBox.Update(wallpaperList[e.RowIndex]);
 
-                // 更新下标
-                UpdateSelectedRange(selectedList, e.RowIndex, e.RowIndex, isSelected);
+                // 勾选框
+                if (e.ColumnIndex == 0)
+                {
+                    bool isSelected = !(bool)gridView.Rows[e.RowIndex].Cells[0].EditedFormattedValue;
+                    DataGridViewCheckBoxCell chekBox = (DataGridViewCheckBoxCell)gridView.Rows[e.RowIndex].Cells[0];
+                    chekBox.Value = isSelected;
+                    chekBox.EditingCellFormattedValue = isSelected;
+
+                    // 更新下标
+                    UpdateSelectedRange(selectedList, e.RowIndex, e.RowIndex, isSelected);
+                }
             }
-
-            informationGroupBox.Update(wallpaperList[e.RowIndex]);
         }
 
         /// <summary>

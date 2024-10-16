@@ -104,6 +104,11 @@ namespace WallpaperToolBox
         /// </summary>
         public static Bitmap LoadImage(string path, int size)
         {
+            if (!File.Exists(path))
+            {
+                path = SettingManager.currentDirectoryPath + "Images\\image_1.jpg";
+            }
+
             FileStream fileStream = new FileStream(path, FileMode.Open, FileAccess.Read);
             Image image = Image.FromStream(fileStream);
             if (Path.GetExtension(path) == ".gif")
@@ -142,56 +147,6 @@ namespace WallpaperToolBox
             return result;
         }
         #endregion I/O
-
-        #region 滚动列表功能
-        /// <summary>
-        /// 更新单个壁纸已选下标
-        /// </summary>
-        public static void UpdateSelectIndexList(List<int> indexList, int index, bool isSelect)
-        {
-            if (isSelect && !indexList.Contains(index))
-            {
-                indexList.Add(index);
-            }
-            else if (!isSelect)
-            {
-                indexList.Remove(index);
-            }
-        }
-
-        /// <summary>
-        /// 更新范围内的已选下标
-        /// </summary>
-        public static void UpdateSelectRange(List<int> indexList, int startIndex, int endIndex, bool isSelect)
-        {
-            for (int i = startIndex; i <= endIndex; i++)
-            {
-                UpdateSelectIndexList(indexList, i, isSelect);
-            }
-        }
-
-        /// <summary>
-        /// 列表全选 / 全不选
-        /// </summary>
-        public static void DataGridViewSelectAll(ref UIDataGridView view, List<Wallpaper> viewList, List<int> indexList)
-        {
-            bool isSelectAll = true;
-            if (indexList.Count == viewList.Count)
-            {
-                isSelectAll = false;
-            }
-
-            DataGridViewCheckBoxCell chekBox;
-            for (int i = 0; i < viewList.Count; i++)
-            {
-                chekBox = (DataGridViewCheckBoxCell)view.Rows[i].Cells[0];
-                chekBox.Value = isSelectAll;
-                chekBox.EditingCellFormattedValue = isSelectAll;
-                UpdateSelectIndexList(indexList, i, isSelectAll);
-            }
-        }
-
-        #endregion 滚动列表功能
 
         /// <summary>
         /// 计算目录大小
