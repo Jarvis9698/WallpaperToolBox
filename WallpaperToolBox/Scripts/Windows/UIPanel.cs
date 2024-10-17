@@ -36,6 +36,37 @@ namespace WallpaperToolBox
     }
 
     /// <summary>
+    /// 壁纸排序类型
+    /// </summary>
+    public enum WallpaperSortType
+    {
+        /// <summary>
+        /// 名称
+        /// </summary>
+        Name,
+        /// <summary>
+        /// 名称-反向
+        /// </summary>
+        UnName,
+        /// <summary>
+        /// 文件大小
+        /// </summary>
+        Size,
+        /// <summary>
+        /// 文件大小-反向
+        /// </summary>
+        UnSize,
+        /// <summary>
+        /// 更新日志
+        /// </summary>
+        UpdatedDate,
+        /// <summary>
+        /// 更新日志-反向
+        /// </summary>
+        UnUpdatedDate,
+    }
+
+    /// <summary>
     /// 壁纸页面详情UI管理类
     /// </summary>
     public class InformationGroupBox
@@ -1021,7 +1052,7 @@ namespace WallpaperToolBox
             // 勾选图标设置
             btn.ShowTips = true;
             //btn.TipsColor = Color.FromArgb(115, 179, 255);
-            btn.TipsColor = btn.ForeColor;
+            btn.TipsColor = Color.FromArgb(255, 185, 0);
             //btn.TipsForeColor = Color.FromArgb(250, 250, 250);
             btn.TipsForeColor = Color.Black;
 
@@ -1161,9 +1192,8 @@ namespace WallpaperToolBox
     }
 
     /// <summary>
-    /// 壁纸预览列表 临时放在这里
-    /// <para>同时控制新增、修改、删除的变更管理列表
-    /// </para>
+    /// 壁纸预览列表
+    /// <para>同时控制新增、修改、删除的变更管理列表</para>
     /// </summary>
     public class WallpaperDataGridView : WallpaperFlowPanelBase
     {
@@ -1171,6 +1201,7 @@ namespace WallpaperToolBox
         UIDataGridViewFooter m_NewGridViewFooter;
         InformationGroupBox m_newInformationGroupBox;
         List<Wallpaper> m_NewWallpaperList = new List<Wallpaper>();
+        //Dictionary<string, Wallpaper> m_NewWallpaperList = new Dictionary<string, Wallpaper>();
         List<int> m_NewSelectedIndexList = new List<int>();
 
         UIDataGridView m_ChangedGridView;
