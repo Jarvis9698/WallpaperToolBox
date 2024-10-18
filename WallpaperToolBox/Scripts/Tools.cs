@@ -106,7 +106,7 @@ namespace WallpaperToolBox
         {
             if (!File.Exists(path))
             {
-                path = SettingManager.currentDirectoryPath + "Images\\image_1.jpg";
+                path = SettingManager.currentDirectoryPath + "Images\\image_error.png";
             }
 
             FileStream fileStream = new FileStream(path, FileMode.Open, FileAccess.Read);

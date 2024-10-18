@@ -322,6 +322,14 @@ namespace WallpaperToolBox
         protected UISwitch m_MatureSwitch;
 
         /// <summary>
+        /// 排序类型
+        /// </summary>
+        protected WallpaperSortType m_WallpaperSortType = WallpaperSortType.Name;
+        /// <summary>
+        /// 壁纸字典
+        /// </summary>
+        protected Dictionary<string, Wallpaper> m_WallpaperDic = new Dictionary<string, Wallpaper>();
+        /// <summary>
         /// 用于预览的壁纸列表
         /// </summary>
         protected List<Wallpaper> m_WallpaperList = new List<Wallpaper>();
@@ -533,7 +541,7 @@ namespace WallpaperToolBox
         private void AfterUpdateStateChanged()
         {
             Thread.Sleep(50);
-            if (panelUpdateState <= VieweUpdateState.IsUpdating)
+            if (panelUpdateState != VieweUpdateState.Updated)
             {
                 m_EverySwitch.ReadOnly = true;
                 m_QuestionableSwitch.ReadOnly = true;
@@ -1585,7 +1593,7 @@ namespace WallpaperToolBox
                 List<Wallpaper> wallpaperList;
                 UIDataGridView wallpaperGridView;
                 UIDataGridViewFooter wallpaperFooter;
-                int viewUpdatedProgress = 0;
+                float viewUpdatedProgress = 0;
                 int maxNum = 100;
                 // 刷新三个列表
                 for (int i = 0; i < 3; i++)
@@ -1621,7 +1629,7 @@ namespace WallpaperToolBox
                         }
                     }
                 }
-                m_ProgressBar.Value = 95 + 5 * viewUpdatedProgress / 3;
+                m_ProgressBar.Value = (int)(95 + 5 * viewUpdatedProgress / 3);
             }
 
             // 加载完成
@@ -1643,7 +1651,7 @@ namespace WallpaperToolBox
         {
             int rowCount = gridView.RowCount;
             int wallpaperCount = wallpaperList.Count;
-            int n = 0;
+            int n = 0;// 已处理的数量
             int i = 0;
             // 增加行数
             if (rowCount < wallpaperCount)
@@ -1659,7 +1667,7 @@ namespace WallpaperToolBox
             }
 
             // 逐行设置信息
-            for (i = index; i < wallpaperList.Count && i < gridView.RowCount; i++)
+            for (i = index; i < wallpaperCount && i < gridView.RowCount; i++)
             {
                 gridView.Rows[i].Height = SettingManager.PreviewRowsHeight;
                 gridView.Rows[i].Cells[1].Value = wallpaperList[i].id;
@@ -1667,6 +1675,7 @@ namespace WallpaperToolBox
                 gridView.Rows[i].Cells[3].Value = wallpaperList[i].lastWriteTime;
                 gridView.Rows[i].Cells[4].Value = wallpaperList[i].previewImage;
             }
+
             if ((i - index) >= n)
             {
                 n = i - index;

@@ -179,4 +179,113 @@ namespace WallpaperToolBox
             WallpaperManager.Init();
         }
     }
+
+    /// <summary>
+    /// 壁纸展示按钮管理类，用于预览列表
+    /// </summary>
+    public class WallpaperHeaderButton
+    {
+        protected UIFlowLayoutPanel m_panel;
+        protected UIHeaderButton m_Btn;
+
+        /// <summary>
+        /// 壁纸ID
+        /// </summary>
+        public string wallpaperID { get; protected set; }
+        /// <summary>
+        /// 若已勾选
+        /// </summary>
+        public bool isSelected { get; protected set; } = false;
+
+        public WallpaperHeaderButton(UIFlowLayoutPanel panel,
+            Action<WallpaperHeaderButton, EventArgs> onClick,
+            Action<WallpaperHeaderButton, EventArgs> onDoubleClick)
+        {
+            m_panel = panel;
+            m_Btn = new UIHeaderButton();
+            int size = SettingManager.PreviewRowsHeight;
+            int top = (size - SettingManager.PreviewImageSize) / 2;
+
+            m_Btn.Name = "error";
+            m_Btn.Size = new Size(size, size + 20);
+            m_Btn.ImageTop = top;
+            m_Btn.Font = new Font("微软雅黑", 8f);
+            m_Btn.ForeHoverColor = Color.FromArgb(90, 90, 90);
+            m_Btn.ForePressColor = Color.FromArgb(64, 64, 64);
+            m_Btn.ForeSelectedColor = Color.FromArgb(64, 64, 64);
+
+            m_Btn.Style = UIStyle.Custom;
+            m_Btn.StyleCustomMode = true;
+            m_Btn.FillColor = Color.FromArgb(115, 115, 115);
+            m_Btn.FillDisableColor = Color.FromArgb(115, 115, 115);
+            m_Btn.FillHoverColor = Color.FromArgb(215, 215, 215);
+            m_Btn.FillPressColor = Color.FromArgb(250, 250, 250);
+            m_Btn.FillSelectedColor = Color.FromArgb(250, 250, 250);
+
+            // 勾选图标设置
+            m_Btn.ShowTips = true;
+            // 勾选图标底色
+            m_Btn.TipsColor = Color.FromArgb(255, 185, 0);
+            // 勾选图标文本颜色
+            m_Btn.TipsForeColor = Color.Black;
+
+            // 按钮事件注册
+            m_Btn.Click += (object sender, EventArgs e) =>
+            {
+                onClick(this, e);
+            };
+            m_Btn.UseDoubleClick = true;
+            m_Btn.DoubleClick += (object sender, EventArgs e) =>
+            {
+                onDoubleClick(this, e);
+            };
+
+            m_panel.Add(m_Btn);
+        }
+
+        public void Destory()
+        {
+            isSelected = false;
+            m_panel.Remove(m_Btn);
+        }
+
+        public void Update(Wallpaper wallpaper)
+        {
+            m_Btn.Image = wallpaper.previewImage;
+            m_Btn.Name = wallpaper.title;
+            m_Btn.Text = Tools.GetStringWithByteLength(wallpaper.title, 16);
+            wallpaperID = wallpaper.id;
+            m_Btn.Selected = false;
+        }
+
+        /// <summary>
+        /// 勾选或取消勾选
+        /// </summary>
+        public void ChangeSelected()
+        {
+            isSelected = !isSelected;
+            OnSelectedChanged();
+        }
+
+        /// <summary>
+        /// 设置勾选状态
+        /// </summary>
+        public void SetSelected(bool selected)
+        {
+            isSelected = selected;
+            OnSelectedChanged();
+        }
+
+        protected void OnSelectedChanged()
+        {
+            if (isSelected)
+            {
+                m_Btn.TipsText = "✔";
+            }
+            else
+            {
+                m_Btn.TipsText = string.Empty;
+            }
+        }
+    }
 }
