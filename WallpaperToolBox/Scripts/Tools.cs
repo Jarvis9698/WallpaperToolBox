@@ -76,7 +76,7 @@ namespace WallpaperToolBox
                 result.previewImage = LoadImage(dirPath + result.preview, SettingManager.PreviewImageSize);
 
                 FileSystemObject file = new FileSystemObject();
-                result.dirSize = GetDirSize((float)file.GetFolder(dirPath).Size);
+                result.dirSize = (float)file.GetFolder(dirPath).Size;
 
                 FileInfo fileInfo = new FileInfo(jsonPath);
                 result.lastWriteTime = fileInfo.LastWriteTime;
@@ -147,33 +147,6 @@ namespace WallpaperToolBox
             return result;
         }
         #endregion I/O
-
-        /// <summary>
-        /// 计算目录大小
-        /// </summary>
-        public static string GetDirSize(float size = 0)
-        {
-            string result;
-            int i = 0;
-            for (i = 0; size >= 1000; i++)
-            {
-                size /= 1024;
-            }
-            result = size.ToString("#0.0");
-
-            string unit = "KB";
-            if (i == 2)
-            {
-                unit = "MB";
-            }
-            else if (i == 3)
-            {
-                unit = "GB";
-            }
-            result += unit;
-
-            return result;
-        }
 
         /// <summary>
         /// 获取限制字节长度的字符串

@@ -182,6 +182,7 @@ namespace WallpaperToolBox
 
     /// <summary>
     /// 壁纸展示按钮管理类，用于预览列表
+    /// <para>===该类暂时无用，留作备用===</para>
     /// </summary>
     public class WallpaperHeaderButton
     {
