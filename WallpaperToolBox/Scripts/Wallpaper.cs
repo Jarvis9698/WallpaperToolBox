@@ -61,7 +61,7 @@ namespace WallpaperToolBox
         /// <summary>
         /// 目录大小
         /// </summary>
-        public string dirSize { get; set; }
+        public float dirSize { get; set; }
         /// <summary>
         /// 预览图
         /// </summary>
@@ -70,6 +70,34 @@ namespace WallpaperToolBox
         /// 最后修改时间
         /// </summary>
         public DateTime lastWriteTime { get; set; }
+
+        /// <summary>
+        /// 获取目录大小文本（自带单位，保留小数点后一位）
+        /// </summary>
+        public string GetDirSizeText()
+        {
+            float size = dirSize;
+            string result;
+            int i = 0;
+            for (i = 0; size >= 1000; i++)
+            {
+                size /= 1024;
+            }
+            result = size.ToString("#0.0");
+
+            string unit = "KB";
+            if (i == 2)
+            {
+                unit = "MB";
+            }
+            else if (i == 3)
+            {
+                unit = "GB";
+            }
+            result += unit;
+
+            return result;
+        }
     }
 
     public class WallpaperLoader
@@ -196,7 +224,7 @@ namespace WallpaperToolBox
         /// <summary>
         /// 根据过滤选项获取用于展示的壁纸数据
         /// </summary>
-        public List<Wallpaper> GetViewList(bool isEveryone, bool isQuestionable, bool isMature)
+        public List<Wallpaper> GetViewList(bool isEveryone, bool isQuestionable, bool isMature, WallpaperSortType sortType = WallpaperSortType.None)
         {
             List<Wallpaper> result = new List<Wallpaper>();
             string contentrating;
@@ -218,6 +246,54 @@ namespace WallpaperToolBox
                     result.Add(wallpaperList[i]);
                 }
             }
+
+            #region 排序
+            if (sortType == WallpaperSortType.Name)
+            {
+                result.Sort((x, y) =>
+                {
+                    return x.title.CompareTo(y.title);
+                });
+            }
+            else if (sortType == WallpaperSortType.UnName)
+            {
+                result.Sort((x, y) =>
+                {
+                    return x.title.CompareTo(y.title);
+                });
+                result.Reverse();
+            }
+            else if (sortType == WallpaperSortType.Size)
+            {
+                result.Sort((x, y) =>
+                {
+                    return x.dirSize.CompareTo(y.dirSize);
+                });
+                result.Reverse();
+            }
+            else if (sortType == WallpaperSortType.UnSize)
+            {
+                result.Sort((x, y) =>
+                {
+                    return x.dirSize.CompareTo(y.dirSize);
+                });
+            }
+            else if (sortType == WallpaperSortType.UpdatedDate)
+            {
+                result.Sort((x, y) =>
+                {
+                    return x.lastWriteTime.CompareTo(y.lastWriteTime);
+                });
+                result.Reverse();
+            }
+            else if (sortType == WallpaperSortType.UnUpdatedDate)
+            {
+                result.Sort((x, y) =>
+                {
+                    return x.lastWriteTime.CompareTo(y.lastWriteTime);
+                });
+            }
+            #endregion 排序
 
             return result;
         }

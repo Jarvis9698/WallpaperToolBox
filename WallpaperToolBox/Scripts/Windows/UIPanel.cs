@@ -36,6 +36,41 @@ namespace WallpaperToolBox
     }
 
     /// <summary>
+    /// 壁纸排序类型
+    /// </summary>
+    public enum WallpaperSortType
+    {
+        /// <summary>
+        /// 无排序
+        /// </summary>
+        None,
+        /// <summary>
+        /// 名称
+        /// </summary>
+        Name,
+        /// <summary>
+        /// 名称-反向
+        /// </summary>
+        UnName,
+        /// <summary>
+        /// 文件大小
+        /// </summary>
+        Size,
+        /// <summary>
+        /// 文件大小-反向
+        /// </summary>
+        UnSize,
+        /// <summary>
+        /// 更新时间
+        /// </summary>
+        UpdatedDate,
+        /// <summary>
+        /// 更新时间-反向
+        /// </summary>
+        UnUpdatedDate,
+    }
+
+    /// <summary>
     /// 壁纸页面详情UI管理类
     /// </summary>
     public class InformationGroupBox
@@ -112,7 +147,7 @@ namespace WallpaperToolBox
             {
                 tempString = SettingManager.PreviewContentratingEmptyTip;
             }
-            tempString = wallpaper.dirSize + " " + tempString;
+            tempString = wallpaper.GetDirSizeText() + "\n" + tempString;
             m_ContentratingLabel.Text = tempString;
 
             tempString = wallpaper.type;
@@ -291,6 +326,14 @@ namespace WallpaperToolBox
         protected UISwitch m_MatureSwitch;
 
         /// <summary>
+        /// 排序类型
+        /// </summary>
+        protected WallpaperSortType m_WallpaperSortType = WallpaperSortType.None;
+        /// <summary>
+        /// 壁纸字典
+        /// </summary>
+        protected Dictionary<string, Wallpaper> m_WallpaperDic = new Dictionary<string, Wallpaper>();
+        /// <summary>
         /// 用于预览的壁纸列表
         /// </summary>
         protected List<Wallpaper> m_WallpaperList = new List<Wallpaper>();
@@ -466,7 +509,8 @@ namespace WallpaperToolBox
             m_WallpaperList = m_WallpaperLoader.GetViewList(
                 m_EverySwitch.Active,
                 m_QuestionableSwitch.Active,
-                m_MatureSwitch.Active);
+                m_MatureSwitch.Active,
+                m_WallpaperSortType);
 
             // 后面5%进度用于刷新列表，此时progress不再表示进度，而是滚动列表每次刷新按钮的数量
             int progress = 0;
@@ -499,10 +543,10 @@ namespace WallpaperToolBox
         /// <summary>
         /// 更新状态变化后
         /// </summary>
-        private void AfterUpdateStateChanged()
+        protected virtual void AfterUpdateStateChanged()
         {
             Thread.Sleep(50);
-            if (panelUpdateState <= VieweUpdateState.IsUpdating)
+            if (panelUpdateState != VieweUpdateState.Updated)
             {
                 m_EverySwitch.ReadOnly = true;
                 m_QuestionableSwitch.ReadOnly = true;
@@ -595,6 +639,14 @@ namespace WallpaperToolBox
         /// </summary>
         BackgroundWorker m_ToBackupProgressWorker = new BackgroundWorker();
 
+        /// <summary>
+        /// 排序下拉框
+        /// </summary>
+        protected UIComboBox m_sortComboBox;
+        /// <summary>
+        /// 上一个排序下标
+        /// </summary>
+        protected int m_LastSortIndex = 0;
         /// <summary>
         /// 壁纸信息管理类
         /// </summary>
@@ -774,6 +826,58 @@ namespace WallpaperToolBox
             m_ToBackupProgressWorker.ProgressChanged += (sender, e) =>
             {
                 ToBackupProgressWorker_ProgressChanged(sender, e, backupPanel);
+            };
+        }
+
+        /// <summary>
+        /// 设置排序下拉框
+        /// </summary>
+        public void SetSortComboBox(UIComboBox comboBox)
+        {
+            m_sortComboBox = comboBox;
+            m_sortComboBox.SelectedIndex = m_LastSortIndex;
+            m_sortComboBox.SelectedIndexChanged += (sender, e) =>
+            {
+                if (m_sortComboBox.SelectedIndex == m_LastSortIndex)
+                {
+                    return;
+                }
+
+                if (panelUpdateState == VieweUpdateState.Updated)
+                {
+                    m_LastSortIndex = comboBox.SelectedIndex;
+
+                    switch (m_LastSortIndex)
+                    {
+                        case 1:
+                            m_WallpaperSortType = WallpaperSortType.Name;
+                            break;
+                        case 2:
+                            m_WallpaperSortType = WallpaperSortType.UnName;
+                            break;
+                        case 3:
+                            m_WallpaperSortType = WallpaperSortType.Size;
+                            break;
+                        case 4:
+                            m_WallpaperSortType = WallpaperSortType.UnSize;
+                            break;
+                        case 5:
+                            m_WallpaperSortType = WallpaperSortType.UpdatedDate;
+                            break;
+                        case 6:
+                            m_WallpaperSortType = WallpaperSortType.UnUpdatedDate;
+                            break;
+                        default:
+                            m_WallpaperSortType = WallpaperSortType.None;
+                            break;
+                    }
+                    panelUpdateState = VieweUpdateState.WaitingForUpdateView;
+                    UpdatePanel();
+                }
+                else
+                {
+                    m_sortComboBox.SelectedIndex = m_LastSortIndex;
+                }
             };
         }
         #endregion 接口
@@ -1021,7 +1125,7 @@ namespace WallpaperToolBox
             // 勾选图标设置
             btn.ShowTips = true;
             //btn.TipsColor = Color.FromArgb(115, 179, 255);
-            btn.TipsColor = btn.ForeColor;
+            btn.TipsColor = Color.FromArgb(255, 185, 0);
             //btn.TipsForeColor = Color.FromArgb(250, 250, 250);
             btn.TipsForeColor = Color.Black;
 
@@ -1161,9 +1265,8 @@ namespace WallpaperToolBox
     }
 
     /// <summary>
-    /// 壁纸预览列表 临时放在这里
-    /// <para>同时控制新增、修改、删除的变更管理列表
-    /// </para>
+    /// 壁纸预览列表
+    /// <para>同时控制新增、修改、删除的变更管理列表</para>
     /// </summary>
     public class WallpaperDataGridView : WallpaperFlowPanelBase
     {
@@ -1171,6 +1274,7 @@ namespace WallpaperToolBox
         UIDataGridViewFooter m_NewGridViewFooter;
         InformationGroupBox m_newInformationGroupBox;
         List<Wallpaper> m_NewWallpaperList = new List<Wallpaper>();
+        //Dictionary<string, Wallpaper> m_NewWallpaperList = new Dictionary<string, Wallpaper>();
         List<int> m_NewSelectedIndexList = new List<int>();
 
         UIDataGridView m_ChangedGridView;
@@ -1554,7 +1658,7 @@ namespace WallpaperToolBox
                 List<Wallpaper> wallpaperList;
                 UIDataGridView wallpaperGridView;
                 UIDataGridViewFooter wallpaperFooter;
-                int viewUpdatedProgress = 0;
+                float viewUpdatedProgress = 0;
                 int maxNum = 100;
                 // 刷新三个列表
                 for (int i = 0; i < 3; i++)
@@ -1590,7 +1694,7 @@ namespace WallpaperToolBox
                         }
                     }
                 }
-                m_ProgressBar.Value = 95 + 5 * viewUpdatedProgress / 3;
+                m_ProgressBar.Value = (int)(95 + 5 * viewUpdatedProgress / 3);
             }
 
             // 加载完成
@@ -1612,7 +1716,7 @@ namespace WallpaperToolBox
         {
             int rowCount = gridView.RowCount;
             int wallpaperCount = wallpaperList.Count;
-            int n = 0;
+            int n = 0;// 已处理的数量
             int i = 0;
             // 增加行数
             if (rowCount < wallpaperCount)
@@ -1628,7 +1732,7 @@ namespace WallpaperToolBox
             }
 
             // 逐行设置信息
-            for (i = index; i < wallpaperList.Count && i < gridView.RowCount; i++)
+            for (i = index; i < wallpaperCount && i < gridView.RowCount; i++)
             {
                 gridView.Rows[i].Height = SettingManager.PreviewRowsHeight;
                 gridView.Rows[i].Cells[1].Value = wallpaperList[i].id;
@@ -1636,6 +1740,7 @@ namespace WallpaperToolBox
                 gridView.Rows[i].Cells[3].Value = wallpaperList[i].lastWriteTime;
                 gridView.Rows[i].Cells[4].Value = wallpaperList[i].previewImage;
             }
+
             if ((i - index) >= n)
             {
                 n = i - index;

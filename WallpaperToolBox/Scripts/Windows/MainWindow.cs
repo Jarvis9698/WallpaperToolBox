@@ -220,6 +220,7 @@ namespace WallpaperToolBox
             m_StorePanel.SetUnpackBtn(storeUnpackBtn1, m_unpackPanel);
             m_StorePanel.SetDeleteBtn(storeDeleteBtn1);
             m_StorePanel.SetToBackupBtn(storeToBackupBtn1, m_BackupPanel);
+            m_StorePanel.SetSortComboBox(storeComboBox1);
 
             storePreviewTipLabel1.Text = SettingManager.PreviewContentTip;
         }
@@ -300,6 +301,7 @@ namespace WallpaperToolBox
             m_LocalBackupPanel.SetUnpackBtn(localBackupUnpackBtn1, m_unpackPanel);
             m_LocalBackupPanel.SetDeleteBtn(localBackupDeleteBtn1);
             m_LocalBackupPanel.SetToBackupBtn(localBackupToBackupBtn1, m_BackupPanel);
+            m_LocalBackupPanel.SetSortComboBox(localBackupComboBox1);
 
             localBackupPreviewTipLabel1.Text = SettingManager.PreviewContentTip;
         }
@@ -378,6 +380,7 @@ namespace WallpaperToolBox
             m_BackupPanel.SetReloadBtn(backupReloadBtn1);
             m_BackupPanel.SetUnpackBtn(backupUnpackBtn1, m_unpackPanel);
             m_BackupPanel.SetDeleteBtn(backupDeleteBtn1);
+            m_BackupPanel.SetSortComboBox(backupComboBox1);
 
             backupPreviewTipLabel1.Text = SettingManager.PreviewContentTip;
         }
@@ -414,6 +417,7 @@ namespace WallpaperToolBox
             m_unpackPanel.SetSelectAllBtn(unpackSelectAllBtn1);
             m_unpackPanel.SetReloadBtn(unpackReloadBtn1);
             m_unpackPanel.SetDeleteBtn(unpackDeleteBtn1);
+            m_unpackPanel.SetSortComboBox(unpackComboBox1);
 
             unpackPreviewTipLabel1.Text = SettingManager.PreviewContentTip;
         }
