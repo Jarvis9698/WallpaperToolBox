@@ -1273,21 +1273,18 @@ namespace WallpaperToolBox
         UIDataGridView m_NewGridView;
         UIDataGridViewFooter m_NewGridViewFooter;
         InformationGroupBox m_newInformationGroupBox;
-        //List<Wallpaper> m_NewWallpaperList = new List<Wallpaper>();
         Dictionary<string, Wallpaper> m_NewWallpaperDic = new Dictionary<string, Wallpaper>();
         List<string> m_NewSelectedIDList = new List<string>();
 
         UIDataGridView m_ChangedGridView;
         UIDataGridViewFooter m_ChangedGridViewFooter;
         InformationGroupBox m_changedInformationGroupBox;
-        //List<Wallpaper> m_ChangedWallpaperList = new List<Wallpaper>();
         Dictionary<string, Wallpaper> m_ChangedWallpaperDic = new Dictionary<string, Wallpaper>();
         List<string> m_ChangedSelectedIDList = new List<string>();
 
         UIDataGridView m_DelGridView;
         UIDataGridViewFooter m_DelGridViewFooter;
         InformationGroupBox m_delInformationGroupBox;
-        //List<Wallpaper> m_DelWallpaperList = new List<Wallpaper>();
         Dictionary<string, Wallpaper> m_DelWallpaperDic = new Dictionary<string, Wallpaper>();
         List<string> m_DelSelectedIDList = new List<string>();
 
@@ -1393,7 +1390,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //SelectAll(m_NewSelectedIndexList, m_NewWallpaperList);
                 bool isSelectedAll = false;
                 if (m_NewSelectedIDList.Count != m_NewWallpaperDic.Count)
                 {
@@ -1416,7 +1412,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //SelectAll(m_ChangedSelectedIndexList, m_ChangedWallpaperList);
                 bool isSelectedAll = false;
                 if (m_ChangedSelectedIDList.Count != m_ChangedWallpaperDic.Count)
                 {
@@ -1439,7 +1434,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //SelectAll(m_DelSelectedIndexList, m_DelWallpaperList);
                 bool isSelectedAll = false;
                 if (m_DelSelectedIDList.Count != m_DelWallpaperDic.Count)
                 {
@@ -1469,9 +1463,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //int selectedNum = m_NewSelectedIndexList.Count
-                //    + m_ChangedSelectedIndexList.Count
-                //    + m_DelSelectedIndexList.Count;
                 int selectedNum = m_NewSelectedIDList.Count
                     + m_ChangedSelectedIDList.Count
                     + m_DelSelectedIDList.Count;
@@ -1488,11 +1479,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //string tip = "将同步 " + selectedNum + " 个壁纸，具体操作如下：\n" +
-                //    "从订阅壁纸目录和官方备份目录复制 " + m_NewSelectedIndexList.Count + " 个壁纸到本地备份目录\n" +
-                //    "从订阅壁纸目录和官方备份目录复制并替换 " + m_ChangedSelectedIndexList.Count + " 个壁纸到本地备份目录\n" +
-                //    "从本地备份目录删除 " + m_DelSelectedIndexList.Count + " 个壁纸\n" +
-                //    "操作执行后不可撤回！被替换和删除的壁纸不可恢复！";
                 string tip = "将同步 " + selectedNum + " 个壁纸，具体操作如下：\n" +
                     "从订阅壁纸目录和官方备份目录复制 " + m_NewSelectedIDList.Count + " 个壁纸到本地备份目录\n" +
                     "从订阅壁纸目录和官方备份目录复制并替换 " + m_ChangedSelectedIDList.Count + " 个壁纸到本地备份目录\n" +
@@ -1522,9 +1508,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //int selectedNum = m_NewSelectedIndexList.Count
-                //    + m_ChangedSelectedIndexList.Count
-                //    + m_DelSelectedIndexList.Count;
                 int selectedNum = m_NewSelectedIDList.Count
                     + m_ChangedSelectedIDList.Count
                     + m_DelSelectedIDList.Count;
@@ -1541,11 +1524,6 @@ namespace WallpaperToolBox
                     return;
                 }
 
-                //string tip = "将撤销更改 " + selectedNum + " 个壁纸，具体操作如下：\n" +
-                //    "从订阅壁纸目录和官方备份目录删除 " + m_NewSelectedIndexList.Count + " 个壁纸\n" +
-                //    "从本地备份目录复制并替换 " + m_ChangedSelectedIndexList.Count + " 个壁纸到订阅壁纸目录和官方备份目录\n" +
-                //    "从本地备份目录复制 " + m_DelSelectedIndexList.Count + " 个壁纸到官方备份目录\n" +
-                //    "被替换和删除的订阅目录壁纸若未取消订阅，则会被steam恢复！";
                 string tip = "将撤销更改 " + selectedNum + " 个壁纸，具体操作如下：\n" +
                     "从订阅壁纸目录和官方备份目录删除 " + m_NewSelectedIDList.Count + " 个壁纸\n" +
                     "从本地备份目录复制并替换 " + m_ChangedSelectedIDList.Count + " 个壁纸到订阅壁纸目录和官方备份目录\n" +
@@ -1671,19 +1649,6 @@ namespace WallpaperToolBox
                 Thread.Sleep(10);
             }
 
-            //m_NewWallpaperList = ((WallpaperChanger)m_WallpaperLoader).GetNewViewList(
-            //    m_EverySwitch.Active,
-            //    m_QuestionableSwitch.Active,
-            //    m_MatureSwitch.Active);
-            //m_ChangedWallpaperList = ((WallpaperChanger)m_WallpaperLoader).GetChangedViewList(
-            //    m_EverySwitch.Active,
-            //    m_QuestionableSwitch.Active,
-            //    m_MatureSwitch.Active);
-            //m_DelWallpaperList = ((WallpaperChanger)m_WallpaperLoader).GetDelViewList(
-            //    m_EverySwitch.Active,
-            //    m_QuestionableSwitch.Active,
-            //    m_MatureSwitch.Active);
-
             m_NewWallpaperDic = ((WallpaperChanger)m_WallpaperLoader).GetNewViewDic(
                 m_EverySwitch.Active,
                 m_QuestionableSwitch.Active,
@@ -1723,7 +1688,6 @@ namespace WallpaperToolBox
             else
             {
                 List<Wallpaper> wallpaperList;
-                //Dictionary<string, Wallpaper> wallpaperDic;
                 UIDataGridView wallpaperGridView;
                 UIDataGridViewFooter wallpaperFooter;
                 float viewUpdatedProgress = 0;
@@ -1733,21 +1697,18 @@ namespace WallpaperToolBox
                 {
                     if (i == 0)
                     {
-                        //wallpaperList = m_NewWallpaperList;
                         wallpaperList = m_NewWallpaperDic.Values.ToList();
                         wallpaperGridView = m_NewGridView;
                         wallpaperFooter = m_NewGridViewFooter;
                     }
                     else if (i == 1)
                     {
-                        //wallpaperList = m_ChangedWallpaperList;
                         wallpaperList = m_ChangedWallpaperDic.Values.ToList();
                         wallpaperGridView = m_ChangedGridView;
                         wallpaperFooter = m_ChangedGridViewFooter;
                     }
                     else
                     {
-                        //wallpaperList = m_DelWallpaperList;
                         wallpaperList = m_DelWallpaperDic.Values.ToList();
                         wallpaperGridView = m_DelGridView;
                         wallpaperFooter = m_DelGridViewFooter;
@@ -1825,10 +1786,6 @@ namespace WallpaperToolBox
         /// </summary>
         private void SyncProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            //var syncNewList = GetSelectedWallpapers(m_NewWallpaperList, m_NewSelectedIndexList);
-            //var syncChangedList = GetSelectedWallpapers(m_ChangedWallpaperList, m_ChangedSelectedIndexList);
-            //var syncDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
-
             var syncNewList = GetSelectedWallpapers(m_NewWallpaperDic, m_NewSelectedIDList);
             var syncChangedList = GetSelectedWallpapers(m_ChangedWallpaperDic, m_ChangedSelectedIDList);
             var syncDelList = GetSelectedWallpapers(m_DelWallpaperDic, m_DelSelectedIDList);
@@ -1897,10 +1854,6 @@ namespace WallpaperToolBox
         /// </summary>
         private void RollbackProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            //var rollbackNewList = GetSelectedWallpapers(m_NewWallpaperList, m_NewSelectedIndexList);
-            //var rollbackChangedList = GetSelectedWallpapers(m_ChangedWallpaperList, m_ChangedSelectedIndexList);
-            //var rollbackDelList = GetSelectedWallpapers(m_DelWallpaperList, m_DelSelectedIndexList);
-
             var rollbackNewList = GetSelectedWallpapers(m_NewWallpaperDic, m_NewSelectedIDList);
             var rollbackChangedList = GetSelectedWallpapers(m_ChangedWallpaperDic, m_ChangedSelectedIDList);
             var rollbackDelList = GetSelectedWallpapers(m_DelWallpaperDic, m_DelSelectedIDList);
@@ -1982,7 +1935,6 @@ namespace WallpaperToolBox
             }
 
             List<string> selectedList;
-            //List<Wallpaper> wallpaperList;
             Dictionary<string, Wallpaper> wallpaperDic;
             UIDataGridView gridView = ((UIDataGridView)sender);
             InformationGroupBox informationGroupBox;
@@ -1990,21 +1942,18 @@ namespace WallpaperToolBox
             if (gridView.Name == "newGridView")
             {
                 selectedList = m_NewSelectedIDList;
-                //wallpaperList = m_NewWallpaperList;
                 wallpaperDic = m_NewWallpaperDic;
                 informationGroupBox = m_newInformationGroupBox;
             }
             else if (gridView.Name == "changedGridView")
             {
                 selectedList = m_ChangedSelectedIDList;
-                //wallpaperList = m_ChangedWallpaperList;
                 wallpaperDic = m_ChangedWallpaperDic;
                 informationGroupBox = m_changedInformationGroupBox;
             }
             else
             {
                 selectedList = m_DelSelectedIDList;
-                //wallpaperList = m_DelWallpaperList;
                 wallpaperDic = m_DelWallpaperDic;
                 informationGroupBox = m_delInformationGroupBox;
             }
@@ -2024,7 +1973,6 @@ namespace WallpaperToolBox
                     chekBox.EditingCellFormattedValue = isSelected;
 
                     // 更新下标
-                    //UpdateSelectedRange(selectedList, e.RowIndex, e.RowIndex, isSelected);
                     if (isSelected && !selectedList.Contains(wallpaperID))
                     {
                         selectedList.Add(wallpaperID);
@@ -2053,23 +2001,19 @@ namespace WallpaperToolBox
                 return;
             }
 
-            //List<Wallpaper> wallpaperList;
             Dictionary<string, Wallpaper> wallpaperDic;
             UIDataGridView gridView = ((UIDataGridView)sender);
             // 区分变更类型
             if (gridView.Name == "newGridView")
             {
-                //wallpaperList = m_NewWallpaperList;
                 wallpaperDic = m_NewWallpaperDic;
             }
             else if (gridView.Name == "changedGridView")
             {
-                //wallpaperList = m_ChangedWallpaperList;
                 wallpaperDic = m_ChangedWallpaperDic;
             }
             else
             {
-                //wallpaperList = m_DelWallpaperList;
                 wallpaperDic = m_DelWallpaperDic;
             }
 
@@ -2081,11 +2025,6 @@ namespace WallpaperToolBox
                 System.Diagnostics.Process.Start(path);
             }
         }
-
-        //protected override void AfterUpdateSelectRange()
-        //{
-        //    UpdateGridViewFooters();
-        //}
 
         private void UpdateGridViewFooters()
         {

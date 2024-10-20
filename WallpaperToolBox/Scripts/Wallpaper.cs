@@ -490,33 +490,6 @@ namespace WallpaperToolBox
         {
             return GetViewDic(delWallpaperList, isEveryone, isQuestionable, isMature);
         }
-
-        /// <summary>
-        /// 根据筛选条件获取新增壁纸列表
-        /// </summary>
-        public List<Wallpaper> GetNewViewList(bool isEveryone, bool isQuestionable, bool isMature)
-        {
-            wallpaperList = newWallpaperList;
-            return GetViewList(isEveryone, isQuestionable, isMature);
-        }
-
-        /// <summary>
-        /// 获取修改壁纸列表
-        /// </summary>
-        public List<Wallpaper> GetChangedViewList(bool isEveryone, bool isQuestionable, bool isMature)
-        {
-            wallpaperList = changedWallpaperList;
-            return GetViewList(isEveryone, isQuestionable, isMature);
-        }
-
-        /// <summary>
-        /// 获取移除壁纸列表
-        /// </summary>
-        public List<Wallpaper> GetDelViewList(bool isEveryone, bool isQuestionable, bool isMature)
-        {
-            wallpaperList = delWallpaperList;
-            return GetViewList(isEveryone, isQuestionable, isMature);
-        }
     }
 
     /// <summary>
