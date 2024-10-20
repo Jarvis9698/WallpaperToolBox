@@ -449,6 +449,49 @@ namespace WallpaperToolBox
         }
 
         /// <summary>
+        /// 获取用于展示的壁纸字典
+        /// </summary>
+        private Dictionary<string, Wallpaper> GetViewDic(List<Wallpaper> list, bool isEveryone, bool isQuestionable, bool isMature)
+        {
+            var result = new Dictionary<string, Wallpaper>();
+            string contentrating;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                contentrating = list[i].contentrating;
+                if (isQuestionable && contentrating == Contentrating.Questionable)
+                {
+                    result.Add(list[i].id, list[i]);
+                }
+                else if (isMature && contentrating == Contentrating.Mature)
+                {
+                    result.Add(list[i].id, list[i]);
+                }
+                else if (isEveryone && (contentrating != Contentrating.Questionable && contentrating != Contentrating.Mature))
+                {
+                    result.Add(list[i].id, list[i]);
+                }
+            }
+
+            return result;
+        }
+
+        public Dictionary<string, Wallpaper> GetNewViewDic(bool isEveryone, bool isQuestionable, bool isMature)
+        {
+            return GetViewDic(newWallpaperList, isEveryone, isQuestionable, isMature);
+        }
+
+        public Dictionary<string, Wallpaper> GetChangedViewDic(bool isEveryone, bool isQuestionable, bool isMature)
+        {
+            return GetViewDic(changedWallpaperList, isEveryone, isQuestionable, isMature);
+        }
+
+        public Dictionary<string, Wallpaper> GetDelViewDic(bool isEveryone, bool isQuestionable, bool isMature)
+        {
+            return GetViewDic(delWallpaperList, isEveryone, isQuestionable, isMature);
+        }
+
+        /// <summary>
         /// 根据筛选条件获取新增壁纸列表
         /// </summary>
         public List<Wallpaper> GetNewViewList(bool isEveryone, bool isQuestionable, bool isMature)
