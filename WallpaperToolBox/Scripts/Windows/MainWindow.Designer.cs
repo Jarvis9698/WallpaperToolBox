@@ -49,6 +49,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
             this.uiTabControlMenu1 = new Sunny.UI.UITabControlMenu();
             this.tabPage_Main = new System.Windows.Forms.TabPage();
+            this.uiFlowLayoutPanel2 = new Sunny.UI.UIFlowLayoutPanel();
+            this.uiUserControl1 = new WallpaperToolBox.TabPage_Main();
             this.tabPage_Setting = new System.Windows.Forms.TabPage();
             this.backupPathGroupBox = new Sunny.UI.UIGroupBox();
             this.backupPathFindBtn = new Sunny.UI.UIButton();
@@ -202,6 +204,8 @@
             this.unpackPreviewPicture1 = new System.Windows.Forms.PictureBox();
             this.unpackFlowLayoutPanel1 = new Sunny.UI.UIFlowLayoutPanel();
             this.uiTabControlMenu1.SuspendLayout();
+            this.tabPage_Main.SuspendLayout();
+            this.uiFlowLayoutPanel2.SuspendLayout();
             this.tabPage_Setting.SuspendLayout();
             this.backupPathGroupBox.SuspendLayout();
             this.localBackupPathGroupBox.SuspendLayout();
@@ -272,13 +276,61 @@
             // 
             // tabPage_Main
             // 
-            this.tabPage_Main.AutoScroll = true;
             this.tabPage_Main.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.tabPage_Main.Controls.Add(this.uiFlowLayoutPanel2);
             this.tabPage_Main.Location = new System.Drawing.Point(131, 0);
             this.tabPage_Main.Name = "tabPage_Main";
             this.tabPage_Main.Size = new System.Drawing.Size(1068, 660);
             this.tabPage_Main.TabIndex = 0;
             this.tabPage_Main.Text = "主页";
+            // 
+            // uiFlowLayoutPanel2
+            // 
+            this.uiFlowLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiFlowLayoutPanel2.Controls.Add(this.uiUserControl1);
+            this.uiFlowLayoutPanel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiFlowLayoutPanel2.ForeDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.uiFlowLayoutPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiFlowLayoutPanel2.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiFlowLayoutPanel2.Name = "uiFlowLayoutPanel2";
+            this.uiFlowLayoutPanel2.Padding = new System.Windows.Forms.Padding(2);
+            this.uiFlowLayoutPanel2.Radius = 0;
+            this.uiFlowLayoutPanel2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.uiFlowLayoutPanel2.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.uiFlowLayoutPanel2.ScrollBarHandleWidth = 15;
+            this.uiFlowLayoutPanel2.ScrollBarStyleInherited = false;
+            this.uiFlowLayoutPanel2.ScrollBarWidth = 20;
+            this.uiFlowLayoutPanel2.ShowText = false;
+            this.uiFlowLayoutPanel2.Size = new System.Drawing.Size(1068, 660);
+            this.uiFlowLayoutPanel2.Style = Sunny.UI.UIStyle.Custom;
+            this.uiFlowLayoutPanel2.StyleCustomMode = true;
+            this.uiFlowLayoutPanel2.TabIndex = 7;
+            this.uiFlowLayoutPanel2.Text = "uiFlowLayoutPanel2";
+            this.uiFlowLayoutPanel2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // uiUserControl1
+            // 
+            this.uiUserControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiUserControl1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiUserControl1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiUserControl1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiUserControl1.Location = new System.Drawing.Point(0, 0);
+            this.uiUserControl1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiUserControl1.Name = "uiUserControl1";
+            this.uiUserControl1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
+            this.uiUserControl1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
+            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1200);
+            this.uiUserControl1.TabIndex = 0;
+            this.uiUserControl1.Text = null;
+            this.uiUserControl1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tabPage_Setting
             // 
@@ -630,8 +682,7 @@
             // 
             // storePageProgressBar1
             // 
-            this.storePageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.storePageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.storePageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.storePageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.storePageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1041,8 +1092,7 @@
             // 
             // localBackupPageProgressBar1
             // 
-            this.localBackupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.localBackupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.localBackupPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.localBackupPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.localBackupPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1052,7 +1102,7 @@
             this.localBackupPageProgressBar1.Name = "localBackupPageProgressBar1";
             this.localBackupPageProgressBar1.Radius = 0;
             this.localBackupPageProgressBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(823, 40);
+            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(937, 40);
             this.localBackupPageProgressBar1.Style = Sunny.UI.UIStyle.Custom;
             this.localBackupPageProgressBar1.TabIndex = 21;
             this.localBackupPageProgressBar1.Text = "uiProcessBar2";
@@ -1507,8 +1557,7 @@
             // 
             // changedPanelProcessBar
             // 
-            this.changedPanelProcessBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.changedPanelProcessBar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.changedPanelProcessBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedPanelProcessBar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedPanelProcessBar.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1518,7 +1567,7 @@
             this.changedPanelProcessBar.Name = "changedPanelProcessBar";
             this.changedPanelProcessBar.Radius = 0;
             this.changedPanelProcessBar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.changedPanelProcessBar.Size = new System.Drawing.Size(823, 40);
+            this.changedPanelProcessBar.Size = new System.Drawing.Size(937, 40);
             this.changedPanelProcessBar.Style = Sunny.UI.UIStyle.Custom;
             this.changedPanelProcessBar.TabIndex = 22;
             this.changedPanelProcessBar.Text = "uiProcessBar2";
@@ -1676,7 +1725,7 @@
             this.newGridViewFooter.Name = "newGridViewFooter";
             this.newGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.newGridViewFooter.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.newGridViewFooter.Size = new System.Drawing.Size(750, 29);
+            this.newGridViewFooter.Size = new System.Drawing.Size(868, 29);
             this.newGridViewFooter.Style = Sunny.UI.UIStyle.Custom;
             this.newGridViewFooter.StyleCustomMode = true;
             this.newGridViewFooter.TabIndex = 4;
@@ -1756,7 +1805,7 @@
             this.newGridView.ScrollBarWidth = 20;
             this.newGridView.SelectedIndex = -1;
             this.newGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.newGridView.Size = new System.Drawing.Size(773, 459);
+            this.newGridView.Size = new System.Drawing.Size(867, 459);
             this.newGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.newGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.newGridView.Style = Sunny.UI.UIStyle.Custom;
@@ -1928,7 +1977,7 @@
             this.changedGridViewFooter.Name = "changedGridViewFooter";
             this.changedGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.changedGridViewFooter.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.changedGridViewFooter.Size = new System.Drawing.Size(750, 29);
+            this.changedGridViewFooter.Size = new System.Drawing.Size(868, 29);
             this.changedGridViewFooter.Style = Sunny.UI.UIStyle.Custom;
             this.changedGridViewFooter.StyleCustomMode = true;
             this.changedGridViewFooter.TabIndex = 4;
@@ -2008,7 +2057,7 @@
             this.changedGridView.ScrollBarWidth = 20;
             this.changedGridView.SelectedIndex = -1;
             this.changedGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.changedGridView.Size = new System.Drawing.Size(773, 459);
+            this.changedGridView.Size = new System.Drawing.Size(867, 459);
             this.changedGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.changedGridView.Style = Sunny.UI.UIStyle.Custom;
@@ -2180,7 +2229,7 @@
             this.delGridViewFooter.Name = "delGridViewFooter";
             this.delGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.delGridViewFooter.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.delGridViewFooter.Size = new System.Drawing.Size(750, 29);
+            this.delGridViewFooter.Size = new System.Drawing.Size(868, 29);
             this.delGridViewFooter.Style = Sunny.UI.UIStyle.Custom;
             this.delGridViewFooter.StyleCustomMode = true;
             this.delGridViewFooter.TabIndex = 4;
@@ -2260,7 +2309,7 @@
             this.delGridView.ScrollBarWidth = 20;
             this.delGridView.SelectedIndex = -1;
             this.delGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.delGridView.Size = new System.Drawing.Size(773, 459);
+            this.delGridView.Size = new System.Drawing.Size(867, 459);
             this.delGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.delGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.delGridView.Style = Sunny.UI.UIStyle.Custom;
@@ -2365,8 +2414,7 @@
             // 
             // backupPageProgressBar1
             // 
-            this.backupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.backupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.backupPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.backupPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.backupPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -2856,8 +2904,7 @@
             // 
             // unpackPageProgressBar1
             // 
-            this.unpackPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.unpackPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.unpackPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.unpackPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.unpackPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -3041,7 +3088,10 @@
             this.Text = "Wallpaper工具箱";
             this.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
             this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 800, 450);
+            this.SizeChanged += new System.EventHandler(this.MainWindow_SizeChanged);
             this.uiTabControlMenu1.ResumeLayout(false);
+            this.tabPage_Main.ResumeLayout(false);
+            this.uiFlowLayoutPanel2.ResumeLayout(false);
             this.tabPage_Setting.ResumeLayout(false);
             this.backupPathGroupBox.ResumeLayout(false);
             this.localBackupPathGroupBox.ResumeLayout(false);
@@ -3241,5 +3291,7 @@
         private Sunny.UI.UIComboBox storeComboBox1;
         private Sunny.UI.UIComboBox backupComboBox1;
         private Sunny.UI.UIComboBox unpackComboBox1;
+        private TabPage_Main uiUserControl1;
+        private Sunny.UI.UIFlowLayoutPanel uiFlowLayoutPanel2;
     }
 }

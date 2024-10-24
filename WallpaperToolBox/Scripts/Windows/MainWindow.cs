@@ -47,6 +47,7 @@ namespace WallpaperToolBox
                     break;
                 // 设置页面
                 case 1:
+                    UpdateSettingPage();
                     break;
                 // 订阅壁纸管理页面
                 case 2:
@@ -171,7 +172,12 @@ namespace WallpaperToolBox
             }
             path = Tools.GetDirectory(processes[0].MainModule.FileName);
             path += "projects\\backup\\";
-            m_SettingBackupPathPanel.UpdatePath(path);
+            // 创建目录
+            if (!Directory.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+            }
+            m_SettingBackupPathPanel.SetPath(path);
 
             this.ShowSuccessTip("自动识别成功");
         }
@@ -180,6 +186,14 @@ namespace WallpaperToolBox
         private void unpackPathSelectBtn_Click(object sender, EventArgs e)
         {
             m_SettingUnpackPathPanel.OpenSelectPathView();
+        }
+
+        private void UpdateSettingPage()
+        {
+            m_SettingStorePathPanel.Update();
+            m_SettintLocalBackupPathPanel.Update();
+            m_SettingBackupPathPanel.Update();
+            m_SettingUnpackPathPanel.Update();
         }
 
         #endregion 设置页面
@@ -428,5 +442,11 @@ namespace WallpaperToolBox
         }
 
         #endregion 壁纸解包页面
+
+        private void MainWindow_SizeChanged(object sender, EventArgs e)
+        {
+            // 重置主页uiUserControl1的宽度
+            uiUserControl1.Size = new Size(uiFlowLayoutPanel2.Size.Width - 28, uiUserControl1.Size.Height);
+        }
     }
 }

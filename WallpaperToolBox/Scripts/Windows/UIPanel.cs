@@ -246,14 +246,14 @@ namespace WallpaperToolBox
             string path = "";
             if (DirEx.SelectDirEx(m_SelectDirViewTip, ref path))
             {
-                UpdatePath(path);
+                SetPath(path);
             }
         }
 
         /// <summary>
-        /// 更新路径
+        /// 设置路径
         /// </summary>
-        public void UpdatePath(string path)
+        public void SetPath(string path)
         {
             if (m_GetPath() == path)
             {
@@ -262,7 +262,25 @@ namespace WallpaperToolBox
 
             m_SetPath(path);
             SettingManager.SaveSetting();
-            m_TextBox.Text = path;
+            if (!Directory.Exists(path))
+            {
+                m_TextBox.Text = m_EmptyPathTip;
+            }
+            else
+            {
+                m_TextBox.Text = path;
+            }
+        }
+
+        /// <summary>
+        /// 刷新
+        /// </summary>
+        public void Update()
+        {
+            if (!Directory.Exists(m_GetPath()))
+            {
+                SetPath(string.Empty);
+            }
         }
         #endregion 接口
 
@@ -291,7 +309,7 @@ namespace WallpaperToolBox
             string path = ((Array)e.Data.GetData(DataFormats.FileDrop)).GetValue(0).ToString();
             path = Tools.GetDirectory(path);
 
-            UpdatePath(path);
+            SetPath(path);
         }
     }
 
@@ -1220,8 +1238,15 @@ namespace WallpaperToolBox
             if (m_WallpaperList.Count > 0)
             {
                 string path = m_WallpaperList[index].directoryPath;
-                // 打开目录
-                System.Diagnostics.Process.Start(path);
+                if (Directory.Exists(path))
+                {
+                    // 打开目录
+                    System.Diagnostics.Process.Start(path);
+                }
+                else
+                {
+                    m_UIForm.ShowErrorTip(SettingManager.FileNullErrorTip);
+                }
             }
         }
 
@@ -2021,8 +2046,15 @@ namespace WallpaperToolBox
             {
                 string wallpaperID = ((UIDataGridView)sender).Rows[e.RowIndex].Cells[1].Value.ToString();
                 string path = wallpaperDic[wallpaperID].directoryPath;
-                // 打开目录
-                System.Diagnostics.Process.Start(path);
+                if (Directory.Exists(path))
+                {
+                    // 打开目录
+                    System.Diagnostics.Process.Start(path);
+                }
+                else
+                {
+                    m_UIForm.ShowErrorTip(SettingManager.FileNullErrorTip);
+                }
             }
         }
 

@@ -165,6 +165,9 @@ namespace WallpaperToolBox
             {
                 return;
             }
+
+            wallpaperList.Clear();
+            BeforeLoading();
             if (string.IsNullOrEmpty(loadPath) || !Directory.Exists(loadPath))
             {
                 isLoaded = true;
@@ -173,9 +176,6 @@ namespace WallpaperToolBox
 
             isLoading = true;
             loadingProgress = 0;
-            wallpaperList.Clear();
-            BeforeLoading();
-
             m_WallpaperLoadTask = new Task(LoadTask);
             m_WallpaperLoadTask.Start();
         }

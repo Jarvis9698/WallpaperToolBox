@@ -56,3 +56,4 @@ D:\@Project\WallpaperToolBox_gitee\WallpaperToolBox\obj\Debug\WallpaperToolBox.c
 D:\@Project\WallpaperToolBox_gitee\WallpaperToolBox\obj\Debug\WallpaperToolBox.csproj.CopyComplete
 D:\@Project\WallpaperToolBox_gitee\WallpaperToolBox\obj\Debug\WallpaperToolBox.exe
 D:\@Project\WallpaperToolBox_gitee\WallpaperToolBox\obj\Debug\WallpaperToolBox.pdb
+D:\@Project\.NET_Framework\WallpaperToolBox\WallpaperToolBox\obj\Debug\WallpaperToolBox.TabPage_Main.resources

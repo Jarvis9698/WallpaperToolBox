@@ -72,6 +72,7 @@ namespace WallpaperToolBox
         public const string PreviewTypeEmptyTip = "无壁纸类型";
         public const string PreviewContentTip = "左键查看\n左键双击打开目录\n右键勾选\nshift+右键范围勾选\nctrl+右键范围取消";
         public const string PreviewContentTip_2 = "左键单击选择\n双击打开目录\n单击列表第一列可勾选/取消勾选";
+        public const string FileNullErrorTip = "文件不存在！";
 
         #region 常量_提示_设置页面
         public const string SettingStoreSelectDirViewTip = "请选择创意工坊壁纸的存放目录";
