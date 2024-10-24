@@ -16,6 +16,7 @@ namespace WallpaperToolBox
         public TabPage_Main()
         {
             InitializeComponent();
+            pictureBox2.Image = Tools.LoadImage(SettingManager.currentDirectoryPath + "Images\\功能概念图.png", new Size(441, 381));
         }
     }
 }

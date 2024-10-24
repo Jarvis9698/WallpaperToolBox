@@ -229,7 +229,7 @@ namespace WallpaperToolBox
             m_EmptyPathTip = emptyPathTip;
             m_WaitLoadTip = waitLoadTip;
 
-            m_TextBox.Text = m_GetPath();
+            Update();
         }
 
         /// <summary>
@@ -262,14 +262,8 @@ namespace WallpaperToolBox
 
             m_SetPath(path);
             SettingManager.SaveSetting();
-            if (!Directory.Exists(path))
-            {
-                m_TextBox.Text = m_EmptyPathTip;
-            }
-            else
-            {
-                m_TextBox.Text = path;
-            }
+
+            Update();
         }
 
         /// <summary>
@@ -279,7 +273,11 @@ namespace WallpaperToolBox
         {
             if (!Directory.Exists(m_GetPath()))
             {
-                SetPath(string.Empty);
+                m_TextBox.Text = m_EmptyPathTip;
+            }
+            else
+            {
+                m_TextBox.Text = m_GetPath();
             }
         }
         #endregion 接口
@@ -1614,8 +1612,7 @@ namespace WallpaperToolBox
             // 最后更新日期
             uiView.Rows[0].Cells[3].Value = "/";
             // 预览图
-            Image image = Image.FromFile(SettingManager.currentDirectoryPath + "Images\\image_1.jpg");
-            Bitmap bitmap = new Bitmap(image, SettingManager.PreviewImageSize, SettingManager.PreviewImageSize);
+            Bitmap bitmap = Tools.LoadImage(SettingManager.currentDirectoryPath + "Images\\image_1.jpg", SettingManager.PreviewImageSize);
             uiView.Rows[0].Cells[4].Value = bitmap;
 
             footer.Clear();
