@@ -37,11 +37,12 @@
             this.uiGroupBox2 = new Sunny.UI.UIGroupBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.uiGroupBox3 = new Sunny.UI.UIGroupBox();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.uiLabel2 = new Sunny.UI.UILabel();
+            this.uiLabel3 = new Sunny.UI.UILabel();
             this.uiGroupBox1.SuspendLayout();
+            this.uiGroupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.uiGroupBox3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
             // uiGroupBox1
@@ -166,6 +167,7 @@
             // uiGroupBox2
             // 
             this.uiGroupBox2.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.uiGroupBox2.Controls.Add(this.uiLabel2);
             this.uiGroupBox2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox2.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
@@ -177,7 +179,7 @@
             this.uiGroupBox2.Name = "uiGroupBox2";
             this.uiGroupBox2.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
             this.uiGroupBox2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.uiGroupBox2.Size = new System.Drawing.Size(1000, 260);
+            this.uiGroupBox2.Size = new System.Drawing.Size(1000, 230);
             this.uiGroupBox2.Style = Sunny.UI.UIStyle.Custom;
             this.uiGroupBox2.StyleCustomMode = true;
             this.uiGroupBox2.TabIndex = 21;
@@ -196,33 +198,48 @@
             // uiGroupBox3
             // 
             this.uiGroupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.uiGroupBox3.Controls.Add(this.pictureBox3);
+            this.uiGroupBox3.Controls.Add(this.uiLabel3);
             this.uiGroupBox3.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox3.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox3.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox3.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiGroupBox3.ForeColor = System.Drawing.Color.White;
-            this.uiGroupBox3.Location = new System.Drawing.Point(20, 1090);
+            this.uiGroupBox3.Location = new System.Drawing.Point(20, 1060);
             this.uiGroupBox3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiGroupBox3.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiGroupBox3.Name = "uiGroupBox3";
             this.uiGroupBox3.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
             this.uiGroupBox3.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.uiGroupBox3.Size = new System.Drawing.Size(1000, 89);
+            this.uiGroupBox3.Size = new System.Drawing.Size(1000, 185);
             this.uiGroupBox3.Style = Sunny.UI.UIStyle.Custom;
             this.uiGroupBox3.StyleCustomMode = true;
             this.uiGroupBox3.TabIndex = 22;
             this.uiGroupBox3.Text = "更新内容";
             this.uiGroupBox3.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // pictureBox3
+            // uiLabel2
             // 
-            this.pictureBox3.InitialImage = null;
-            this.pictureBox3.Location = new System.Drawing.Point(15, 35);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(150, 150);
-            this.pictureBox3.TabIndex = 0;
-            this.pictureBox3.TabStop = false;
+            this.uiLabel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel2.Location = new System.Drawing.Point(20, 40);
+            this.uiLabel2.Name = "uiLabel2";
+            this.uiLabel2.Size = new System.Drawing.Size(960, 177);
+            this.uiLabel2.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel2.StyleCustomMode = true;
+            this.uiLabel2.TabIndex = 7;
+            this.uiLabel2.Text = resources.GetString("uiLabel2.Text");
+            // 
+            // uiLabel3
+            // 
+            this.uiLabel3.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel3.Location = new System.Drawing.Point(20, 40);
+            this.uiLabel3.Name = "uiLabel3";
+            this.uiLabel3.Size = new System.Drawing.Size(960, 132);
+            this.uiLabel3.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel3.StyleCustomMode = true;
+            this.uiLabel3.TabIndex = 8;
+            this.uiLabel3.Text = "当前版本0.5.0.0，更新内容：\r\n新增：\r\n    更新主页面内容\r\n修改：\r\n    差异变更页面增加提示\r\n    差异变更页面UI布局优化";
             // 
             // TabPage_Main
             // 
@@ -235,11 +252,11 @@
             this.Name = "TabPage_Main";
             this.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.Size = new System.Drawing.Size(1040, 1200);
+            this.Size = new System.Drawing.Size(1040, 1270);
             this.uiGroupBox1.ResumeLayout(false);
+            this.uiGroupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.uiGroupBox3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -250,10 +267,11 @@
         private Sunny.UI.UIGroupBox uiGroupBox2;
         private System.Windows.Forms.PictureBox pictureBox2;
         private Sunny.UI.UIGroupBox uiGroupBox3;
-        private System.Windows.Forms.PictureBox pictureBox3;
         private Sunny.UI.UITextBox uiTextBox1;
         private Sunny.UI.UILabel uiLabel1;
         private Sunny.UI.UITextBox uiTextBox2;
         private Sunny.UI.UITextBox uiTextBox3;
+        private Sunny.UI.UILabel uiLabel2;
+        private Sunny.UI.UILabel uiLabel3;
     }
 }

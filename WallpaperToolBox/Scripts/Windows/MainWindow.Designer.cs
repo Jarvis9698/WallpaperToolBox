@@ -327,7 +327,7 @@
             this.uiUserControl1.Name = "uiUserControl1";
             this.uiUserControl1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.uiUserControl1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1200);
+            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1270);
             this.uiUserControl1.TabIndex = 0;
             this.uiUserControl1.Text = null;
             this.uiUserControl1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1608,8 +1608,7 @@
             // 
             // uiGroupBox1
             // 
-            this.uiGroupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.uiGroupBox1.Controls.Add(this.uiLabel6);
             this.uiGroupBox1.Controls.Add(this.newTypeLabel);
             this.uiGroupBox1.Controls.Add(this.newContentratingLabel);
@@ -1621,7 +1620,7 @@
             this.uiGroupBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiGroupBox1.ForeColor = System.Drawing.Color.White;
-            this.uiGroupBox1.Location = new System.Drawing.Point(19, 7);
+            this.uiGroupBox1.Location = new System.Drawing.Point(9, 238);
             this.uiGroupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiGroupBox1.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiGroupBox1.Name = "uiGroupBox1";
@@ -1725,7 +1724,7 @@
             this.newGridViewFooter.Name = "newGridViewFooter";
             this.newGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.newGridViewFooter.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.newGridViewFooter.Size = new System.Drawing.Size(868, 29);
+            this.newGridViewFooter.Size = new System.Drawing.Size(750, 29);
             this.newGridViewFooter.Style = Sunny.UI.UIStyle.Custom;
             this.newGridViewFooter.StyleCustomMode = true;
             this.newGridViewFooter.TabIndex = 4;
@@ -1805,7 +1804,7 @@
             this.newGridView.ScrollBarWidth = 20;
             this.newGridView.SelectedIndex = -1;
             this.newGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.newGridView.Size = new System.Drawing.Size(867, 459);
+            this.newGridView.Size = new System.Drawing.Size(773, 459);
             this.newGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.newGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.newGridView.Style = Sunny.UI.UIStyle.Custom;
@@ -1860,8 +1859,7 @@
             // 
             // uiGroupBox2
             // 
-            this.uiGroupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox2.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.uiGroupBox2.Controls.Add(this.uiLabel4);
             this.uiGroupBox2.Controls.Add(this.changedTypeLabel);
             this.uiGroupBox2.Controls.Add(this.changedContentratingLabel);
@@ -1977,7 +1975,7 @@
             this.changedGridViewFooter.Name = "changedGridViewFooter";
             this.changedGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.changedGridViewFooter.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.changedGridViewFooter.Size = new System.Drawing.Size(868, 29);
+            this.changedGridViewFooter.Size = new System.Drawing.Size(750, 29);
             this.changedGridViewFooter.Style = Sunny.UI.UIStyle.Custom;
             this.changedGridViewFooter.StyleCustomMode = true;
             this.changedGridViewFooter.TabIndex = 4;
@@ -2057,7 +2055,7 @@
             this.changedGridView.ScrollBarWidth = 20;
             this.changedGridView.SelectedIndex = -1;
             this.changedGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.changedGridView.Size = new System.Drawing.Size(867, 459);
+            this.changedGridView.Size = new System.Drawing.Size(773, 459);
             this.changedGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.changedGridView.Style = Sunny.UI.UIStyle.Custom;
@@ -2112,8 +2110,7 @@
             // 
             // uiGroupBox3
             // 
-            this.uiGroupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.uiGroupBox3.Controls.Add(this.uiLabel3);
             this.uiGroupBox3.Controls.Add(this.delTypeLabel);
             this.uiGroupBox3.Controls.Add(this.delContentratingLabel);
@@ -2229,7 +2226,7 @@
             this.delGridViewFooter.Name = "delGridViewFooter";
             this.delGridViewFooter.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.delGridViewFooter.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.delGridViewFooter.Size = new System.Drawing.Size(868, 29);
+            this.delGridViewFooter.Size = new System.Drawing.Size(750, 29);
             this.delGridViewFooter.Style = Sunny.UI.UIStyle.Custom;
             this.delGridViewFooter.StyleCustomMode = true;
             this.delGridViewFooter.TabIndex = 4;
@@ -2309,7 +2306,7 @@
             this.delGridView.ScrollBarWidth = 20;
             this.delGridView.SelectedIndex = -1;
             this.delGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.delGridView.Size = new System.Drawing.Size(867, 459);
+            this.delGridView.Size = new System.Drawing.Size(773, 459);
             this.delGridView.StripeEvenColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.delGridView.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(176)))), ((int)(((byte)(173)))));
             this.delGridView.Style = Sunny.UI.UIStyle.Custom;
