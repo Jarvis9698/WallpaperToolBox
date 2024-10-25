@@ -519,7 +519,7 @@ namespace WallpaperToolBox
             while (m_WallpaperLoader.isLoading)
             {
                 m_LoadProgressWorker.ReportProgress((int)(m_WallpaperLoader.loadingProgress * 0.95f));
-                Thread.Sleep(20);
+                Thread.Sleep(50);
             }
 
             m_WallpaperList = m_WallpaperLoader.GetViewList(
@@ -535,7 +535,7 @@ namespace WallpaperToolBox
                 m_LoadProgressWorker.ReportProgress(progress);
 
                 progress += 100;
-                Thread.Sleep(50);
+                Thread.Sleep(100);
             }
         }
 
@@ -561,7 +561,6 @@ namespace WallpaperToolBox
         /// </summary>
         protected virtual void AfterUpdateStateChanged()
         {
-            Thread.Sleep(50);
             if (panelUpdateState != VieweUpdateState.Updated)
             {
                 m_EverySwitch.ReadOnly = true;
@@ -570,6 +569,8 @@ namespace WallpaperToolBox
             }
             else
             {
+                // 延迟一点更新，避免快速切换年龄分级导致显示bug
+                Thread.Sleep(100);
                 m_EverySwitch.ReadOnly = false;
                 m_QuestionableSwitch.ReadOnly = false;
                 m_MatureSwitch.ReadOnly = false;
@@ -1386,7 +1387,7 @@ namespace WallpaperToolBox
             InitDataGridView(m_DelGridView, m_DelGridViewFooter);
 
             m_ProgressBar.Hide();
-            panelUpdateState = VieweUpdateState.Updated;
+            panelUpdateState = VieweUpdateState.WaitingForReload;
 
             isInited = true;
         }
@@ -1571,8 +1572,6 @@ namespace WallpaperToolBox
 
         public override void UpdatePanel()
         {
-            base.UpdatePanel();
-
             // 避免切换页面后清空列表
             if (panelUpdateState == VieweUpdateState.Updated)
             {
@@ -1582,6 +1581,8 @@ namespace WallpaperToolBox
             InitDataGridView(m_NewGridView, m_NewGridViewFooter);
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
             InitDataGridView(m_DelGridView, m_DelGridViewFooter);
+
+            base.UpdatePanel();
         }
 
         /// <summary>
@@ -1662,7 +1663,7 @@ namespace WallpaperToolBox
         /// </summary>
         protected override void LoadProgressWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            Thread.Sleep(50);
+            Thread.Sleep(100);
 
             // 前面95%进度用于读取壁纸数据以及对比
             while (m_WallpaperLoader.isLoading)
@@ -1983,6 +1984,10 @@ namespace WallpaperToolBox
             if (wallpaperDic.Count > 0)
             {
                 string wallpaperID = gridView.Rows[e.RowIndex].Cells[1].Value.ToString();
+                if (!wallpaperDic.ContainsKey(wallpaperID))
+                {
+                    return;
+                }
                 // 刷新壁纸信息UI
                 informationGroupBox.Update(wallpaperDic[wallpaperID]);
 

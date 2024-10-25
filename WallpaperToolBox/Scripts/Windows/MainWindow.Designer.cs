@@ -203,6 +203,8 @@
             this.unpackPreviewNameLabel1 = new Sunny.UI.UILabel();
             this.unpackPreviewPicture1 = new System.Windows.Forms.PictureBox();
             this.unpackFlowLayoutPanel1 = new Sunny.UI.UIFlowLayoutPanel();
+            this.uiGroupBox6 = new Sunny.UI.UIGroupBox();
+            this.uiLabel1 = new Sunny.UI.UILabel();
             this.uiTabControlMenu1.SuspendLayout();
             this.tabPage_Main.SuspendLayout();
             this.uiFlowLayoutPanel2.SuspendLayout();
@@ -245,6 +247,7 @@
             this.uiGroupBox5.SuspendLayout();
             this.uiGroupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.unpackPreviewPicture1)).BeginInit();
+            this.uiGroupBox6.SuspendLayout();
             this.SuspendLayout();
             // 
             // uiTabControlMenu1
@@ -1578,6 +1581,7 @@
             this.uiFlowLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox6);
             this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox1);
             this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox2);
             this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox3);
@@ -3069,6 +3073,44 @@
             this.unpackFlowLayoutPanel1.Text = "uiFlowLayoutPanel1";
             this.unpackFlowLayoutPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // uiGroupBox6
+            // 
+            this.uiGroupBox6.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.uiGroupBox6.Controls.Add(this.uiLabel1);
+            this.uiGroupBox6.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox6.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox6.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox6.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiGroupBox6.ForeColor = System.Drawing.Color.White;
+            this.uiGroupBox6.Location = new System.Drawing.Point(9, 9);
+            this.uiGroupBox6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiGroupBox6.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiGroupBox6.Name = "uiGroupBox6";
+            this.uiGroupBox6.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.uiGroupBox6.Radius = 10;
+            this.uiGroupBox6.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.uiGroupBox6.Size = new System.Drawing.Size(1022, 185);
+            this.uiGroupBox6.Style = Sunny.UI.UIStyle.Custom;
+            this.uiGroupBox6.StyleCustomMode = true;
+            this.uiGroupBox6.TabIndex = 23;
+            this.uiGroupBox6.Text = "更新内容";
+            this.uiGroupBox6.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // uiLabel1
+            // 
+            this.uiLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel1.Location = new System.Drawing.Point(20, 40);
+            this.uiLabel1.Name = "uiLabel1";
+            this.uiLabel1.Size = new System.Drawing.Size(982, 132);
+            this.uiLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel1.StyleCustomMode = true;
+            this.uiLabel1.TabIndex = 8;
+            this.uiLabel1.Text = "该页面的滚动列表有时会有一些显示Bug，如刷新后没有显示壁纸、已处理的壁纸行刷新后还在等Bug，遇到这些情况的时候可以通过分级按钮或重新读取按钮来手动刷新一下列表" +
+    "来解决";
+            // 
             // MainWindow
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -3128,6 +3170,7 @@
             this.uiGroupBox5.ResumeLayout(false);
             this.uiGroupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.unpackPreviewPicture1)).EndInit();
+            this.uiGroupBox6.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -3290,5 +3333,7 @@
         private Sunny.UI.UIComboBox unpackComboBox1;
         private TabPage_Main uiUserControl1;
         private Sunny.UI.UIFlowLayoutPanel uiFlowLayoutPanel2;
+        private Sunny.UI.UIGroupBox uiGroupBox6;
+        private Sunny.UI.UILabel uiLabel1;
     }
 }
