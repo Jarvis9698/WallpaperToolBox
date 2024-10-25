@@ -3106,7 +3106,7 @@
             this.uiUserControl1.Name = "uiUserControl1";
             this.uiUserControl1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
             this.uiUserControl1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1270);
+            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1070);
             this.uiUserControl1.TabIndex = 0;
             this.uiUserControl1.Text = null;
             this.uiUserControl1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
