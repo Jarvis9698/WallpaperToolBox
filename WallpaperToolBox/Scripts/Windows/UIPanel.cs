@@ -364,6 +364,14 @@ namespace WallpaperToolBox
         protected BackgroundWorker m_LoadProgressWorker = new BackgroundWorker();
 
         /// <summary>
+        /// 刷新壁纸的CD时间（毫秒）
+        /// </summary>
+        protected int m_UpdateWallpaperCD = 100;
+        /// <summary>
+        /// 每次刷新的壁纸数量
+        /// </summary>
+        protected int m_UpdateWallpaperNum = 100;
+        /// <summary>
         /// 是否已启动
         /// </summary>
         public bool isInited { get; protected set; }
@@ -534,8 +542,8 @@ namespace WallpaperToolBox
             {
                 m_LoadProgressWorker.ReportProgress(progress);
 
-                progress += 100;
-                Thread.Sleep(100);
+                progress += m_UpdateWallpaperNum;
+                Thread.Sleep(m_UpdateWallpaperCD);
             }
         }
 
@@ -921,7 +929,7 @@ namespace WallpaperToolBox
                 else
                 {
                     // 没有可预览的壁纸，显示清空按钮的进度
-                    m_ProgressBar.Value = 95 + 5 * progress / (m_ButtonList.Count + 1);
+                    m_ProgressBar.Value = 95 + 5 / (m_ButtonList.Count + 1);
                 }
             }
 
@@ -1083,14 +1091,13 @@ namespace WallpaperToolBox
         // 更新列表按钮
         private void UpdateUIHeaderButton(int headIndex)
         {
-            int maxCount = 100;
             int btnCount = m_ButtonList.Count;
             int wallpaperCount = m_WallpaperList.Count;
 
             // 调整按钮数量
             if (btnCount < wallpaperCount)
             {
-                for (int i = btnCount; i < wallpaperCount && i - btnCount < maxCount; i++)
+                for (int i = btnCount; i < wallpaperCount && i - btnCount < m_UpdateWallpaperNum; i++)
                 {
                     UIHeaderButton btn = CreateUIHeaderButton(i.ToString());
                     m_ButtonList.Add(btn);
@@ -1099,7 +1106,7 @@ namespace WallpaperToolBox
             }
             else if (btnCount > wallpaperCount)
             {
-                for (int i = 0; i < maxCount && m_ButtonList.Count > m_WallpaperList.Count; i++)
+                for (int i = 0; i < m_UpdateWallpaperNum && m_ButtonList.Count > m_WallpaperList.Count; i++)
                 {
                     UIHeaderButton btn = m_ButtonList[m_ButtonList.Count - 1];
                     m_ButtonList.RemoveAt(m_ButtonList.Count - 1);
@@ -1712,7 +1719,6 @@ namespace WallpaperToolBox
             {
                 List<Wallpaper> wallpaperList;
                 UIDataGridView wallpaperGridView;
-                UIDataGridViewFooter wallpaperFooter;
                 float viewUpdatedProgress = 0;
                 int maxNum = 100;
                 // 刷新三个列表
@@ -1722,19 +1728,16 @@ namespace WallpaperToolBox
                     {
                         wallpaperList = m_NewWallpaperDic.Values.ToList();
                         wallpaperGridView = m_NewGridView;
-                        wallpaperFooter = m_NewGridViewFooter;
                     }
                     else if (i == 1)
                     {
                         wallpaperList = m_ChangedWallpaperDic.Values.ToList();
                         wallpaperGridView = m_ChangedGridView;
-                        wallpaperFooter = m_ChangedGridViewFooter;
                     }
                     else
                     {
                         wallpaperList = m_DelWallpaperDic.Values.ToList();
                         wallpaperGridView = m_DelGridView;
-                        wallpaperFooter = m_DelGridViewFooter;
                     }
 
                     // 更新列表

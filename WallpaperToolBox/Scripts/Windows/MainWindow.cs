@@ -44,6 +44,7 @@ namespace WallpaperToolBox
             {
                 // 主页
                 case 0:
+                    UpdateUIUserControl1Size();
                     break;
                 // 设置页面
                 case 1:
@@ -443,10 +444,15 @@ namespace WallpaperToolBox
 
         #endregion 壁纸解包页面
 
-        private void MainWindow_SizeChanged(object sender, EventArgs e)
+        private void UpdateUIUserControl1Size()
         {
             // 重置主页uiUserControl1的宽度
             uiUserControl1.Size = new Size(uiFlowLayoutPanel2.Size.Width - 28, uiUserControl1.Size.Height);
+        }
+
+        private void MainWindow_SizeChanged(object sender, EventArgs e)
+        {
+            UpdateUIUserControl1Size();
         }
     }
 }
