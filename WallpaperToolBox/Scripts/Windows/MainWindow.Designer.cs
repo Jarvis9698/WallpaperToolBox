@@ -50,7 +50,6 @@
             this.uiTabControlMenu1 = new Sunny.UI.UITabControlMenu();
             this.tabPage_Main = new System.Windows.Forms.TabPage();
             this.uiFlowLayoutPanel2 = new Sunny.UI.UIFlowLayoutPanel();
-            this.uiUserControl1 = new WallpaperToolBox.TabPage_Main();
             this.tabPage_Setting = new System.Windows.Forms.TabPage();
             this.backupPathGroupBox = new Sunny.UI.UIGroupBox();
             this.backupPathFindBtn = new Sunny.UI.UIButton();
@@ -205,6 +204,7 @@
             this.unpackFlowLayoutPanel1 = new Sunny.UI.UIFlowLayoutPanel();
             this.uiGroupBox6 = new Sunny.UI.UIGroupBox();
             this.uiLabel1 = new Sunny.UI.UILabel();
+            this.uiUserControl1 = new WallpaperToolBox.TabPage_Main();
             this.uiTabControlMenu1.SuspendLayout();
             this.tabPage_Main.SuspendLayout();
             this.uiFlowLayoutPanel2.SuspendLayout();
@@ -317,23 +317,6 @@
             this.uiFlowLayoutPanel2.TabIndex = 7;
             this.uiFlowLayoutPanel2.Text = "uiFlowLayoutPanel2";
             this.uiFlowLayoutPanel2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // uiUserControl1
-            // 
-            this.uiUserControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.uiUserControl1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.uiUserControl1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.uiUserControl1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiUserControl1.Location = new System.Drawing.Point(0, 0);
-            this.uiUserControl1.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiUserControl1.Name = "uiUserControl1";
-            this.uiUserControl1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
-            this.uiUserControl1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
-            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1270);
-            this.uiUserControl1.TabIndex = 0;
-            this.uiUserControl1.Text = null;
-            this.uiUserControl1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tabPage_Setting
             // 
@@ -1105,7 +1088,7 @@
             this.localBackupPageProgressBar1.Name = "localBackupPageProgressBar1";
             this.localBackupPageProgressBar1.Radius = 0;
             this.localBackupPageProgressBar1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(937, 40);
+            this.localBackupPageProgressBar1.Size = new System.Drawing.Size(823, 40);
             this.localBackupPageProgressBar1.Style = Sunny.UI.UIStyle.Custom;
             this.localBackupPageProgressBar1.TabIndex = 21;
             this.localBackupPageProgressBar1.Text = "uiProcessBar2";
@@ -1570,7 +1553,7 @@
             this.changedPanelProcessBar.Name = "changedPanelProcessBar";
             this.changedPanelProcessBar.Radius = 0;
             this.changedPanelProcessBar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.changedPanelProcessBar.Size = new System.Drawing.Size(937, 40);
+            this.changedPanelProcessBar.Size = new System.Drawing.Size(823, 40);
             this.changedPanelProcessBar.Style = Sunny.UI.UIStyle.Custom;
             this.changedPanelProcessBar.TabIndex = 22;
             this.changedPanelProcessBar.Text = "uiProcessBar2";
@@ -3089,27 +3072,44 @@
             this.uiGroupBox6.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
             this.uiGroupBox6.Radius = 10;
             this.uiGroupBox6.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.uiGroupBox6.Size = new System.Drawing.Size(1022, 185);
+            this.uiGroupBox6.Size = new System.Drawing.Size(1022, 131);
             this.uiGroupBox6.Style = Sunny.UI.UIStyle.Custom;
             this.uiGroupBox6.StyleCustomMode = true;
             this.uiGroupBox6.TabIndex = 23;
-            this.uiGroupBox6.Text = "更新内容";
+            this.uiGroupBox6.Text = "重要提醒";
             this.uiGroupBox6.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // uiLabel1
             // 
-            this.uiLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.uiLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.uiLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.uiLabel1.Location = new System.Drawing.Point(20, 40);
             this.uiLabel1.Name = "uiLabel1";
-            this.uiLabel1.Size = new System.Drawing.Size(982, 132);
+            this.uiLabel1.Size = new System.Drawing.Size(982, 70);
             this.uiLabel1.Style = Sunny.UI.UIStyle.Custom;
             this.uiLabel1.StyleCustomMode = true;
             this.uiLabel1.TabIndex = 8;
             this.uiLabel1.Text = "该页面的滚动列表有时会有一些显示Bug，如刷新后没有显示壁纸、已处理的壁纸行刷新后还在等Bug，遇到这些情况的时候可以通过分级按钮或重新读取按钮来手动刷新一下列表" +
-    "来解决";
+    "来解决。\r\n由于该Bug无法稳定复现，暂时没法修复，先这么用着吧。";
+            // 
+            // uiUserControl1
+            // 
+            this.uiUserControl1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.uiUserControl1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiUserControl1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiUserControl1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiUserControl1.Location = new System.Drawing.Point(0, 0);
+            this.uiUserControl1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiUserControl1.Name = "uiUserControl1";
+            this.uiUserControl1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
+            this.uiUserControl1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
+            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1270);
+            this.uiUserControl1.TabIndex = 0;
+            this.uiUserControl1.Text = null;
+            this.uiUserControl1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // MainWindow
             // 
