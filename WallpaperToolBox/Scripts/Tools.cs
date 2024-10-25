@@ -16,6 +16,7 @@ using System.Reflection;
 using Scripting;
 
 using File = System.IO.File;
+using Sunny.UI.Win32;
 
 namespace WallpaperToolBox
 {
@@ -104,9 +105,18 @@ namespace WallpaperToolBox
         /// </summary>
         public static Bitmap LoadImage(string path, int size)
         {
+            return LoadImage(path, new Size(size, size));
+        }
+
+        public static Bitmap LoadImage(string path, Size size)
+        {
             if (!File.Exists(path))
             {
                 path = SettingManager.currentDirectoryPath + "Images\\image_error.png";
+            }
+            if (!File.Exists(path))
+            {
+                return null;
             }
 
             FileStream fileStream = new FileStream(path, FileMode.Open, FileAccess.Read);
@@ -119,7 +129,7 @@ namespace WallpaperToolBox
             }
             fileStream.Close();
 
-            return new Bitmap(image, size, size);
+            return new Bitmap(image, size);
         }
 
         /// <summary>

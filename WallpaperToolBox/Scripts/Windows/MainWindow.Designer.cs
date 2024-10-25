@@ -49,6 +49,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
             this.uiTabControlMenu1 = new Sunny.UI.UITabControlMenu();
             this.tabPage_Main = new System.Windows.Forms.TabPage();
+            this.uiFlowLayoutPanel2 = new Sunny.UI.UIFlowLayoutPanel();
             this.tabPage_Setting = new System.Windows.Forms.TabPage();
             this.backupPathGroupBox = new Sunny.UI.UIGroupBox();
             this.backupPathFindBtn = new Sunny.UI.UIButton();
@@ -64,6 +65,7 @@
             this.storePathSelectBtn = new Sunny.UI.UIButton();
             this.storePathTextBox1 = new Sunny.UI.UITextBox();
             this.tabPage_Store = new System.Windows.Forms.TabPage();
+            this.storeComboBox1 = new Sunny.UI.UIComboBox();
             this.storePageProgressBar1 = new Sunny.UI.UIProcessBar();
             this.uiPanel1 = new Sunny.UI.UIPanel();
             this.storeToBackupBtn1 = new Sunny.UI.UIButton();
@@ -162,6 +164,7 @@
             this.dataGridViewImageColumn3 = new System.Windows.Forms.DataGridViewImageColumn();
             this.dataGridViewTextBoxColumn15 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabPage_Backup = new System.Windows.Forms.TabPage();
+            this.backupComboBox1 = new Sunny.UI.UIComboBox();
             this.backupPageProgressBar1 = new Sunny.UI.UIProcessBar();
             this.uiPanel2 = new Sunny.UI.UIPanel();
             this.backupUnpackBtn1 = new Sunny.UI.UIButton();
@@ -181,6 +184,7 @@
             this.backupPreviewNameLabel1 = new Sunny.UI.UILabel();
             this.backupPreviewPicture1 = new System.Windows.Forms.PictureBox();
             this.tabPage_Unpack = new System.Windows.Forms.TabPage();
+            this.unpackComboBox1 = new Sunny.UI.UIComboBox();
             this.uiPanel5 = new Sunny.UI.UIPanel();
             this.unpackDeleteBtn1 = new Sunny.UI.UIButton();
             this.unpackSelectAllBtn1 = new Sunny.UI.UIButton();
@@ -198,10 +202,12 @@
             this.unpackPreviewNameLabel1 = new Sunny.UI.UILabel();
             this.unpackPreviewPicture1 = new System.Windows.Forms.PictureBox();
             this.unpackFlowLayoutPanel1 = new Sunny.UI.UIFlowLayoutPanel();
-            this.storeComboBox1 = new Sunny.UI.UIComboBox();
-            this.backupComboBox1 = new Sunny.UI.UIComboBox();
-            this.unpackComboBox1 = new Sunny.UI.UIComboBox();
+            this.uiGroupBox6 = new Sunny.UI.UIGroupBox();
+            this.uiLabel1 = new Sunny.UI.UILabel();
+            this.uiUserControl1 = new WallpaperToolBox.TabPage_Main();
             this.uiTabControlMenu1.SuspendLayout();
+            this.tabPage_Main.SuspendLayout();
+            this.uiFlowLayoutPanel2.SuspendLayout();
             this.tabPage_Setting.SuspendLayout();
             this.backupPathGroupBox.SuspendLayout();
             this.localBackupPathGroupBox.SuspendLayout();
@@ -241,6 +247,7 @@
             this.uiGroupBox5.SuspendLayout();
             this.uiGroupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.unpackPreviewPicture1)).BeginInit();
+            this.uiGroupBox6.SuspendLayout();
             this.SuspendLayout();
             // 
             // uiTabControlMenu1
@@ -272,13 +279,44 @@
             // 
             // tabPage_Main
             // 
-            this.tabPage_Main.AutoScroll = true;
             this.tabPage_Main.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.tabPage_Main.Controls.Add(this.uiFlowLayoutPanel2);
             this.tabPage_Main.Location = new System.Drawing.Point(131, 0);
             this.tabPage_Main.Name = "tabPage_Main";
             this.tabPage_Main.Size = new System.Drawing.Size(1068, 660);
             this.tabPage_Main.TabIndex = 0;
             this.tabPage_Main.Text = "主页";
+            // 
+            // uiFlowLayoutPanel2
+            // 
+            this.uiFlowLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiFlowLayoutPanel2.Controls.Add(this.uiUserControl1);
+            this.uiFlowLayoutPanel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiFlowLayoutPanel2.ForeDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.uiFlowLayoutPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiFlowLayoutPanel2.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiFlowLayoutPanel2.Name = "uiFlowLayoutPanel2";
+            this.uiFlowLayoutPanel2.Padding = new System.Windows.Forms.Padding(2);
+            this.uiFlowLayoutPanel2.Radius = 0;
+            this.uiFlowLayoutPanel2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiFlowLayoutPanel2.ScrollBarBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.uiFlowLayoutPanel2.ScrollBarColor = System.Drawing.Color.FromArgb(((int)(((byte)(96)))), ((int)(((byte)(94)))), ((int)(((byte)(92)))));
+            this.uiFlowLayoutPanel2.ScrollBarHandleWidth = 15;
+            this.uiFlowLayoutPanel2.ScrollBarStyleInherited = false;
+            this.uiFlowLayoutPanel2.ScrollBarWidth = 20;
+            this.uiFlowLayoutPanel2.ShowText = false;
+            this.uiFlowLayoutPanel2.Size = new System.Drawing.Size(1068, 660);
+            this.uiFlowLayoutPanel2.Style = Sunny.UI.UIStyle.Custom;
+            this.uiFlowLayoutPanel2.StyleCustomMode = true;
+            this.uiFlowLayoutPanel2.TabIndex = 7;
+            this.uiFlowLayoutPanel2.Text = "uiFlowLayoutPanel2";
+            this.uiFlowLayoutPanel2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tabPage_Setting
             // 
@@ -593,10 +631,44 @@
             this.tabPage_Store.TabIndex = 4;
             this.tabPage_Store.Text = "订阅壁纸管理";
             // 
+            // storeComboBox1
+            // 
+            this.storeComboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.storeComboBox1.DataSource = null;
+            this.storeComboBox1.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
+            this.storeComboBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.storeComboBox1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.storeComboBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.storeComboBox1.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.storeComboBox1.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(103)))));
+            this.storeComboBox1.ItemRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.storeComboBox1.Items.AddRange(new object[] {
+            " 无排序",
+            " 名称↑",
+            " 名称↓",
+            " 文件大小↑",
+            " 文件大小↓",
+            " 最近更新↑",
+            " 最近更新↓"});
+            this.storeComboBox1.ItemSelectBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.storeComboBox1.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.storeComboBox1.Location = new System.Drawing.Point(882, 5);
+            this.storeComboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.storeComboBox1.MinimumSize = new System.Drawing.Size(63, 0);
+            this.storeComboBox1.Name = "storeComboBox1";
+            this.storeComboBox1.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+            this.storeComboBox1.Radius = 0;
+            this.storeComboBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.storeComboBox1.Size = new System.Drawing.Size(180, 30);
+            this.storeComboBox1.Style = Sunny.UI.UIStyle.Custom;
+            this.storeComboBox1.SymbolSize = 24;
+            this.storeComboBox1.TabIndex = 24;
+            this.storeComboBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.storeComboBox1.Watermark = "";
+            // 
             // storePageProgressBar1
             // 
-            this.storePageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.storePageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.storePageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.storePageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.storePageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1006,8 +1078,7 @@
             // 
             // localBackupPageProgressBar1
             // 
-            this.localBackupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.localBackupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.localBackupPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.localBackupPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.localBackupPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1472,8 +1543,7 @@
             // 
             // changedPanelProcessBar
             // 
-            this.changedPanelProcessBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.changedPanelProcessBar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.changedPanelProcessBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedPanelProcessBar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.changedPanelProcessBar.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -1494,6 +1564,7 @@
             this.uiFlowLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox6);
             this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox1);
             this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox2);
             this.uiFlowLayoutPanel1.Controls.Add(this.uiGroupBox3);
@@ -1524,8 +1595,7 @@
             // 
             // uiGroupBox1
             // 
-            this.uiGroupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.uiGroupBox1.Controls.Add(this.uiLabel6);
             this.uiGroupBox1.Controls.Add(this.newTypeLabel);
             this.uiGroupBox1.Controls.Add(this.newContentratingLabel);
@@ -1537,7 +1607,7 @@
             this.uiGroupBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
             this.uiGroupBox1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiGroupBox1.ForeColor = System.Drawing.Color.White;
-            this.uiGroupBox1.Location = new System.Drawing.Point(19, 7);
+            this.uiGroupBox1.Location = new System.Drawing.Point(9, 238);
             this.uiGroupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiGroupBox1.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiGroupBox1.Name = "uiGroupBox1";
@@ -1776,8 +1846,7 @@
             // 
             // uiGroupBox2
             // 
-            this.uiGroupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox2.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.uiGroupBox2.Controls.Add(this.uiLabel4);
             this.uiGroupBox2.Controls.Add(this.changedTypeLabel);
             this.uiGroupBox2.Controls.Add(this.changedContentratingLabel);
@@ -2028,8 +2097,7 @@
             // 
             // uiGroupBox3
             // 
-            this.uiGroupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiGroupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.uiGroupBox3.Controls.Add(this.uiLabel3);
             this.uiGroupBox3.Controls.Add(this.delTypeLabel);
             this.uiGroupBox3.Controls.Add(this.delContentratingLabel);
@@ -2293,10 +2361,44 @@
             this.tabPage_Backup.TabIndex = 5;
             this.tabPage_Backup.Text = "官方备份管理";
             // 
+            // backupComboBox1
+            // 
+            this.backupComboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.backupComboBox1.DataSource = null;
+            this.backupComboBox1.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
+            this.backupComboBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.backupComboBox1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.backupComboBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.backupComboBox1.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.backupComboBox1.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(103)))));
+            this.backupComboBox1.ItemRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.backupComboBox1.Items.AddRange(new object[] {
+            " 无排序",
+            " 名称↑",
+            " 名称↓",
+            " 文件大小↑",
+            " 文件大小↓",
+            " 最近更新↑",
+            " 最近更新↓"});
+            this.backupComboBox1.ItemSelectBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.backupComboBox1.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.backupComboBox1.Location = new System.Drawing.Point(882, 5);
+            this.backupComboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.backupComboBox1.MinimumSize = new System.Drawing.Size(63, 0);
+            this.backupComboBox1.Name = "backupComboBox1";
+            this.backupComboBox1.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+            this.backupComboBox1.Radius = 0;
+            this.backupComboBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.backupComboBox1.Size = new System.Drawing.Size(180, 30);
+            this.backupComboBox1.Style = Sunny.UI.UIStyle.Custom;
+            this.backupComboBox1.SymbolSize = 24;
+            this.backupComboBox1.TabIndex = 25;
+            this.backupComboBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.backupComboBox1.Watermark = "";
+            // 
             // backupPageProgressBar1
             // 
-            this.backupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.backupPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.backupPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.backupPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.backupPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -2622,6 +2724,41 @@
             this.tabPage_Unpack.TabIndex = 2;
             this.tabPage_Unpack.Text = "解包壁纸管理";
             // 
+            // unpackComboBox1
+            // 
+            this.unpackComboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.unpackComboBox1.DataSource = null;
+            this.unpackComboBox1.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
+            this.unpackComboBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.unpackComboBox1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.unpackComboBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.unpackComboBox1.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
+            this.unpackComboBox1.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(103)))));
+            this.unpackComboBox1.ItemRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.unpackComboBox1.Items.AddRange(new object[] {
+            " 无排序",
+            " 名称↑",
+            " 名称↓",
+            " 文件大小↑",
+            " 文件大小↓",
+            " 最近更新↑",
+            " 最近更新↓"});
+            this.unpackComboBox1.ItemSelectBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
+            this.unpackComboBox1.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.unpackComboBox1.Location = new System.Drawing.Point(882, 5);
+            this.unpackComboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.unpackComboBox1.MinimumSize = new System.Drawing.Size(63, 0);
+            this.unpackComboBox1.Name = "unpackComboBox1";
+            this.unpackComboBox1.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+            this.unpackComboBox1.Radius = 0;
+            this.unpackComboBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.unpackComboBox1.Size = new System.Drawing.Size(180, 30);
+            this.unpackComboBox1.Style = Sunny.UI.UIStyle.Custom;
+            this.unpackComboBox1.SymbolSize = 24;
+            this.unpackComboBox1.TabIndex = 26;
+            this.unpackComboBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.unpackComboBox1.Watermark = "";
+            // 
             // uiPanel5
             // 
             this.uiPanel5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
@@ -2751,8 +2888,7 @@
             // 
             // unpackPageProgressBar1
             // 
-            this.unpackPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.unpackPageProgressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.unpackPageProgressBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.unpackPageProgressBar1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
             this.unpackPageProgressBar1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -2920,110 +3056,60 @@
             this.unpackFlowLayoutPanel1.Text = "uiFlowLayoutPanel1";
             this.unpackFlowLayoutPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // storeComboBox1
+            // uiGroupBox6
             // 
-            this.storeComboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.storeComboBox1.DataSource = null;
-            this.storeComboBox1.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
-            this.storeComboBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.storeComboBox1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.storeComboBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.storeComboBox1.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.storeComboBox1.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(103)))));
-            this.storeComboBox1.ItemRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.storeComboBox1.Items.AddRange(new object[] {
-            " 无排序",
-            " 名称↑",
-            " 名称↓",
-            " 文件大小↑",
-            " 文件大小↓",
-            " 最近更新↑",
-            " 最近更新↓"});
-            this.storeComboBox1.ItemSelectBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.storeComboBox1.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-            this.storeComboBox1.Location = new System.Drawing.Point(882, 5);
-            this.storeComboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.storeComboBox1.MinimumSize = new System.Drawing.Size(63, 0);
-            this.storeComboBox1.Name = "storeComboBox1";
-            this.storeComboBox1.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
-            this.storeComboBox1.Radius = 0;
-            this.storeComboBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.storeComboBox1.Size = new System.Drawing.Size(180, 30);
-            this.storeComboBox1.Style = Sunny.UI.UIStyle.Custom;
-            this.storeComboBox1.SymbolSize = 24;
-            this.storeComboBox1.TabIndex = 24;
-            this.storeComboBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-            this.storeComboBox1.Watermark = "";
+            this.uiGroupBox6.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.uiGroupBox6.Controls.Add(this.uiLabel1);
+            this.uiGroupBox6.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox6.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox6.FillDisableColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiGroupBox6.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiGroupBox6.ForeColor = System.Drawing.Color.White;
+            this.uiGroupBox6.Location = new System.Drawing.Point(9, 9);
+            this.uiGroupBox6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiGroupBox6.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiGroupBox6.Name = "uiGroupBox6";
+            this.uiGroupBox6.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.uiGroupBox6.Radius = 10;
+            this.uiGroupBox6.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
+            this.uiGroupBox6.Size = new System.Drawing.Size(1022, 131);
+            this.uiGroupBox6.Style = Sunny.UI.UIStyle.Custom;
+            this.uiGroupBox6.StyleCustomMode = true;
+            this.uiGroupBox6.TabIndex = 23;
+            this.uiGroupBox6.Text = "重要提醒";
+            this.uiGroupBox6.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // backupComboBox1
+            // uiLabel1
             // 
-            this.backupComboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.backupComboBox1.DataSource = null;
-            this.backupComboBox1.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
-            this.backupComboBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.backupComboBox1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.backupComboBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.backupComboBox1.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.backupComboBox1.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(103)))));
-            this.backupComboBox1.ItemRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.backupComboBox1.Items.AddRange(new object[] {
-            " 无排序",
-            " 名称↑",
-            " 名称↓",
-            " 文件大小↑",
-            " 文件大小↓",
-            " 最近更新↑",
-            " 最近更新↓"});
-            this.backupComboBox1.ItemSelectBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.backupComboBox1.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-            this.backupComboBox1.Location = new System.Drawing.Point(882, 5);
-            this.backupComboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.backupComboBox1.MinimumSize = new System.Drawing.Size(63, 0);
-            this.backupComboBox1.Name = "backupComboBox1";
-            this.backupComboBox1.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
-            this.backupComboBox1.Radius = 0;
-            this.backupComboBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.backupComboBox1.Size = new System.Drawing.Size(180, 30);
-            this.backupComboBox1.Style = Sunny.UI.UIStyle.Custom;
-            this.backupComboBox1.SymbolSize = 24;
-            this.backupComboBox1.TabIndex = 25;
-            this.backupComboBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-            this.backupComboBox1.Watermark = "";
+            this.uiLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.uiLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel1.Location = new System.Drawing.Point(20, 40);
+            this.uiLabel1.Name = "uiLabel1";
+            this.uiLabel1.Size = new System.Drawing.Size(982, 70);
+            this.uiLabel1.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel1.StyleCustomMode = true;
+            this.uiLabel1.TabIndex = 8;
+            this.uiLabel1.Text = "该页面的滚动列表有时会有一些显示Bug，如刷新后没有显示壁纸、已处理的壁纸行刷新后还在等Bug，遇到这些情况的时候可以通过分级按钮或重新读取按钮来手动刷新一下列表" +
+    "来解决。\r\n由于该Bug无法稳定复现，暂时没法修复，先这么用着吧。";
             // 
-            // unpackComboBox1
+            // uiUserControl1
             // 
-            this.unpackComboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.unpackComboBox1.DataSource = null;
-            this.unpackComboBox1.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
-            this.unpackComboBox1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.unpackComboBox1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
-            this.unpackComboBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.unpackComboBox1.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(213)))), ((int)(((byte)(209)))));
-            this.unpackComboBox1.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(103)))));
-            this.unpackComboBox1.ItemRectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.unpackComboBox1.Items.AddRange(new object[] {
-            " 无排序",
-            " 名称↑",
-            " 名称↓",
-            " 文件大小↑",
-            " 文件大小↓",
-            " 最近更新↑",
-            " 最近更新↓"});
-            this.unpackComboBox1.ItemSelectBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(56)))), ((int)(((byte)(56)))));
-            this.unpackComboBox1.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-            this.unpackComboBox1.Location = new System.Drawing.Point(882, 5);
-            this.unpackComboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.unpackComboBox1.MinimumSize = new System.Drawing.Size(63, 0);
-            this.unpackComboBox1.Name = "unpackComboBox1";
-            this.unpackComboBox1.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
-            this.unpackComboBox1.Radius = 0;
-            this.unpackComboBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
-            this.unpackComboBox1.Size = new System.Drawing.Size(180, 30);
-            this.unpackComboBox1.Style = Sunny.UI.UIStyle.Custom;
-            this.unpackComboBox1.SymbolSize = 24;
-            this.unpackComboBox1.TabIndex = 26;
-            this.unpackComboBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-            this.unpackComboBox1.Watermark = "";
+            this.uiUserControl1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.uiUserControl1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiUserControl1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(136)))), ((int)(((byte)(134)))));
+            this.uiUserControl1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiUserControl1.Location = new System.Drawing.Point(0, 0);
+            this.uiUserControl1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiUserControl1.Name = "uiUserControl1";
+            this.uiUserControl1.RadiusSides = Sunny.UI.UICornerRadiusSides.None;
+            this.uiUserControl1.RectSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.None;
+            this.uiUserControl1.Size = new System.Drawing.Size(1040, 1070);
+            this.uiUserControl1.TabIndex = 0;
+            this.uiUserControl1.Text = null;
+            this.uiUserControl1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // MainWindow
             // 
@@ -3041,7 +3127,10 @@
             this.Text = "Wallpaper工具箱";
             this.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(49)))), ((int)(((byte)(48)))));
             this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 800, 450);
+            this.SizeChanged += new System.EventHandler(this.MainWindow_SizeChanged);
             this.uiTabControlMenu1.ResumeLayout(false);
+            this.tabPage_Main.ResumeLayout(false);
+            this.uiFlowLayoutPanel2.ResumeLayout(false);
             this.tabPage_Setting.ResumeLayout(false);
             this.backupPathGroupBox.ResumeLayout(false);
             this.localBackupPathGroupBox.ResumeLayout(false);
@@ -3081,6 +3170,7 @@
             this.uiGroupBox5.ResumeLayout(false);
             this.uiGroupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.unpackPreviewPicture1)).EndInit();
+            this.uiGroupBox6.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -3241,5 +3331,9 @@
         private Sunny.UI.UIComboBox storeComboBox1;
         private Sunny.UI.UIComboBox backupComboBox1;
         private Sunny.UI.UIComboBox unpackComboBox1;
+        private TabPage_Main uiUserControl1;
+        private Sunny.UI.UIFlowLayoutPanel uiFlowLayoutPanel2;
+        private Sunny.UI.UIGroupBox uiGroupBox6;
+        private Sunny.UI.UILabel uiLabel1;
     }
 }

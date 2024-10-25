@@ -165,6 +165,9 @@ namespace WallpaperToolBox
             {
                 return;
             }
+
+            wallpaperList.Clear();
+            BeforeLoading();
             if (string.IsNullOrEmpty(loadPath) || !Directory.Exists(loadPath))
             {
                 isLoaded = true;
@@ -173,9 +176,6 @@ namespace WallpaperToolBox
 
             isLoading = true;
             loadingProgress = 0;
-            wallpaperList.Clear();
-            BeforeLoading();
-
             m_WallpaperLoadTask = new Task(LoadTask);
             m_WallpaperLoadTask.Start();
         }
@@ -449,30 +449,46 @@ namespace WallpaperToolBox
         }
 
         /// <summary>
-        /// 根据筛选条件获取新增壁纸列表
+        /// 获取用于展示的壁纸字典
         /// </summary>
-        public List<Wallpaper> GetNewViewList(bool isEveryone, bool isQuestionable, bool isMature)
+        private Dictionary<string, Wallpaper> GetViewDic(List<Wallpaper> list, bool isEveryone, bool isQuestionable, bool isMature)
         {
-            wallpaperList = newWallpaperList;
-            return GetViewList(isEveryone, isQuestionable, isMature);
+            var result = new Dictionary<string, Wallpaper>();
+            string contentrating;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                contentrating = list[i].contentrating;
+                if (isQuestionable && contentrating == Contentrating.Questionable)
+                {
+                    result.Add(list[i].id, list[i]);
+                }
+                else if (isMature && contentrating == Contentrating.Mature)
+                {
+                    result.Add(list[i].id, list[i]);
+                }
+                else if (isEveryone && (contentrating != Contentrating.Questionable && contentrating != Contentrating.Mature))
+                {
+                    result.Add(list[i].id, list[i]);
+                }
+            }
+
+            return result;
         }
 
-        /// <summary>
-        /// 获取修改壁纸列表
-        /// </summary>
-        public List<Wallpaper> GetChangedViewList(bool isEveryone, bool isQuestionable, bool isMature)
+        public Dictionary<string, Wallpaper> GetNewViewDic(bool isEveryone, bool isQuestionable, bool isMature)
         {
-            wallpaperList = changedWallpaperList;
-            return GetViewList(isEveryone, isQuestionable, isMature);
+            return GetViewDic(newWallpaperList, isEveryone, isQuestionable, isMature);
         }
 
-        /// <summary>
-        /// 获取移除壁纸列表
-        /// </summary>
-        public List<Wallpaper> GetDelViewList(bool isEveryone, bool isQuestionable, bool isMature)
+        public Dictionary<string, Wallpaper> GetChangedViewDic(bool isEveryone, bool isQuestionable, bool isMature)
         {
-            wallpaperList = delWallpaperList;
-            return GetViewList(isEveryone, isQuestionable, isMature);
+            return GetViewDic(changedWallpaperList, isEveryone, isQuestionable, isMature);
+        }
+
+        public Dictionary<string, Wallpaper> GetDelViewDic(bool isEveryone, bool isQuestionable, bool isMature)
+        {
+            return GetViewDic(delWallpaperList, isEveryone, isQuestionable, isMature);
         }
     }
 

@@ -1,37 +1,52 @@
 # WallpaperToolBox
 
 #### 介绍
-配合WallpaperEngine使用的小工具箱
+我发现小红车会偷偷删掉我珍藏的壁纸，自己备份文件容易，但壁纸太多没办法比较有哪些新增或删除的壁纸，就写了这么个小工具箱，主要的功能如下：
+* 备份你的壁纸
+* 解包壁纸
+* 比对当前WallpaperEngine展示的壁纸库和备份的壁纸库差异，并选择同步或回滚
 
 #### 软件架构
-软件架构说明
+自己瞎几把乱写的，引用了开源项目
+* UI框架-SunnyUI
+  * Gitee: <https://gitee.com/yhuse/SunnyUI>
+  * GitHub: <https://github.com/yhuse/SunnyUI>
+* 壁纸解包-RePKG
+  * GitHub: <https://github.com/notscuffed/repkg>
 
 
 #### 安装教程
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+把发布（release）的版本下载解压，运行WallpaperToolBox.exe即可（仅支持Windows平台）
 
 #### 使用说明
+具体说明在工具主页面有
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  先在设置页面把需要用的目录路径设置好
+2.  在左侧各个功能页面使用对应功能就行了
 
-#### 参与贡献
+#### 其他补充
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+这东西我写来练手的，底层架构懒得重构了，先这么用着吧，如果遇到啥bug或有啥反馈，联系我邮箱就行<969873274@qq.com>
+
+偶尔遇到UI上的Bug（尤其是差异变更页面，我也不到怎么回事），可以先点年龄分级刷新一下或者重新加载基本就可以了
 
 
-#### 特技
+#### 版本更新内容
+0.5.0.1
+* 移除
+  * 移除了主页的版本更新内容
+* 修改
+  * 优化了主页的概念图
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+0.5.0.0
+* 新增
+  * 更新了主页面内容
+  * 增加了差异变更页面的提醒内容
+* 修改
+  * 优化了差异变更页面UI布局
+  * 修复了预览壁纸按钮刷新不完全的bug
+  * 优化了加载壁纸的效果
+
+0.4.1.0
+* 写完了，基本能用
