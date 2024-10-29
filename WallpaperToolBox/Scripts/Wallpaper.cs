@@ -219,6 +219,7 @@ namespace WallpaperToolBox
             {
                 wallpaperList.Remove(removeList[i]);
             }
+            OnLoaded?.Invoke();
         }
 
         /// <summary>

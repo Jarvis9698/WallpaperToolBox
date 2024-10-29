@@ -1579,6 +1579,8 @@ namespace WallpaperToolBox
 
         public override void UpdatePanel()
         {
+            base.UpdatePanel();
+
             // 避免切换页面后清空列表
             if (panelUpdateState == VieweUpdateState.Updated)
             {
@@ -1588,8 +1590,6 @@ namespace WallpaperToolBox
             InitDataGridView(m_NewGridView, m_NewGridViewFooter);
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
             InitDataGridView(m_DelGridView, m_DelGridViewFooter);
-
-            base.UpdatePanel();
         }
 
         /// <summary>
