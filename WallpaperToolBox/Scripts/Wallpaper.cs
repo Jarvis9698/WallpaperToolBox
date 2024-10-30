@@ -123,6 +123,10 @@ namespace WallpaperToolBox
         /// </summary>
         public List<Wallpaper> wallpaperList { get; protected set; } = new List<Wallpaper>();
         /// <summary>
+        /// 加载开始前的回调
+        /// </summary>
+        public event Action OnBeforeLoading;
+        /// <summary>
         /// 加载完成后的回调
         /// </summary>
         public event Action OnLoaded;
@@ -185,7 +189,7 @@ namespace WallpaperToolBox
         /// </summary>
         protected virtual void BeforeLoading()
         {
-
+            OnBeforeLoading?.Invoke();
         }
 
         protected virtual void LoadTask()
@@ -219,7 +223,7 @@ namespace WallpaperToolBox
             {
                 wallpaperList.Remove(removeList[i]);
             }
-            OnLoaded?.Invoke();
+            OnBeforeLoading?.Invoke();
         }
 
         /// <summary>
@@ -336,7 +340,7 @@ namespace WallpaperToolBox
             };
             for (int i = 0; i < m_Loaders.Length; i++)
             {
-                m_Loaders[i].OnLoaded += WaitForReload;
+                m_Loaders[i].OnBeforeLoading += WaitForReload;
             }
         }
 
