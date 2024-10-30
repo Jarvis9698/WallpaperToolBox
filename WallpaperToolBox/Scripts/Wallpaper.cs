@@ -145,7 +145,7 @@ namespace WallpaperToolBox
         /// <summary>
         /// 准备重新加载
         /// </summary>
-        public void WaitForReload()
+        public virtual void WaitForReload()
         {
             if (isLoading)
             {
@@ -340,7 +340,7 @@ namespace WallpaperToolBox
             };
             for (int i = 0; i < m_Loaders.Length; i++)
             {
-                m_Loaders[i].OnBeforeLoading += WaitForReload;
+                m_Loaders[i].OnBeforeLoading += base.WaitForReload;
             }
         }
 
@@ -442,11 +442,24 @@ namespace WallpaperToolBox
         }
 
         /// <summary>
+        /// 等待重载（会重载所有加载器）
+        /// </summary>
+        public override void WaitForReload()
+        {
+            base.WaitForReload();
+            WaitForReloadAll();
+        }
+
+        /// <summary>
         /// 准备全部重载(全部加载器)
         /// </summary>
         public void WaitForReloadAll()
         {
-            WaitForReload();
+            if (m_Loaders == null)
+            {
+                return;
+            }
+
             for (int i = 0; i < m_Loaders.Length; i++)
             {
                 m_Loaders[i].WaitForReload();

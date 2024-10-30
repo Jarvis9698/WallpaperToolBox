@@ -409,6 +409,10 @@ namespace WallpaperToolBox
             m_ProgressBar.Hide();
 
             m_WallpaperLoader = wallpaperLoader;
+            m_WallpaperLoader.OnLoaded += () =>
+            {
+                panelUpdateState = VieweUpdateState.WaitingForUpdateView;
+            };
 
             // 过滤器初始化
             m_EverySwitch = everySwitch;
@@ -1591,18 +1595,6 @@ namespace WallpaperToolBox
             InitDataGridView(m_ChangedGridView, m_ChangedGridViewFooter);
             InitDataGridView(m_DelGridView, m_DelGridViewFooter);
         }
-
-        /// <summary>
-        /// 所有页面重载
-        /// </summary>
-        public void WaitForReloadAllPanels()
-        {
-            m_StorePanel.WaitForReload();
-            m_LocalBackupPanel.WaitForReload();
-            m_BackupPanel.WaitForReload();
-
-            WaitForReload();
-        }
         #endregion 接口
 
         /// <summary>
@@ -1870,7 +1862,7 @@ namespace WallpaperToolBox
             if (progress >= 100)
             {
                 m_ProgressBar.Hide();
-                WaitForReloadAllPanels();
+                WaitForReload();
                 UpdatePanel();
             }
         }
@@ -1939,7 +1931,7 @@ namespace WallpaperToolBox
             if (progress >= 100)
             {
                 m_ProgressBar.Hide();
-                WaitForReloadAllPanels();
+                WaitForReload();
                 UpdatePanel();
             }
         }
