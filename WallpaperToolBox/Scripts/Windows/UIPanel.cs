@@ -959,12 +959,10 @@ namespace WallpaperToolBox
             m_WallpaperLoader.Remove(selectWallpapers);
             m_DeleteProgressWorker.ReportProgress(0);
 
-            string cmd;
             int progress;
             for (int i = 0; i < selectWallpapers.Count; i++)
             {
-                cmd = "rmdir /s/q \"" + selectWallpapers[i].directoryPath + "\"";
-                Tools.RunCMD(cmd);
+                Tools.DeleteDirectory(selectWallpapers[i].directoryPath);
                 progress = 100 * (i + 1) / selectWallpapers.Count;
                 m_DeleteProgressWorker.ReportProgress(progress);
 
@@ -1838,8 +1836,7 @@ namespace WallpaperToolBox
             // 删除旧壁纸
             for (int i = 0; i < syncDelList.Count; i++)
             {
-                cmd = "rmdir /s/q \"" + syncDelList[i].directoryPath + "\"";
-                Tools.RunCMD(cmd);
+                Tools.DeleteDirectory(syncDelList[i].directoryPath);
 
                 progress = (i + 1 + syncNewList.Count + syncChangedList.Count) / maxProgress * 100;
                 m_SyncProgressWorker.ReportProgress((int)progress);
@@ -1882,8 +1879,7 @@ namespace WallpaperToolBox
             // 删除新壁纸（已订阅的壁纸删了steam还会重下）
             for (int i = 0; i < rollbackNewList.Count; i++)
             {
-                cmd = "rmdir /s/q \"" + rollbackNewList[i].directoryPath + "\"";
-                Tools.RunCMD(cmd);
+                Tools.DeleteDirectory(rollbackNewList[i].directoryPath);
 
                 progress = (i + 1) / maxProgress * 100;
                 m_RollbackProgressWorker.ReportProgress((int)progress);
