@@ -30,10 +30,10 @@ namespace WallpaperToolBox
         /// 调用Windows API进行文件操作
         /// </summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        private static extern int SHFileOperation(ref SHfileOpStruct FileOp);
+        private static extern int SHFileOperation(ref SHFILEOPSTRUCT FileOp);
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-        private struct SHfileOpStruct
+        private struct SHFILEOPSTRUCT
         {
             public IntPtr hwnd;                // 处理此操作的窗口句柄，可以用 IntPtr.Zero 表示默认窗口。
             public uint wFunc;                 // 表示执行的操作类型，如删除、复制、移动、重命名等。
@@ -182,11 +182,11 @@ namespace WallpaperToolBox
         /// </summary>
         public static void DeleteDirectory(string path)
         {
-            SHfileOpStruct fileOp = new SHfileOpStruct
+            SHFILEOPSTRUCT fileOp = new SHFILEOPSTRUCT
             {
                 hwnd = IntPtr.Zero,
                 wFunc = 0x3,// 删除文件
-                pFrom = path + '\0' + '\0',  // 双空字符结尾
+                pFrom = path + "\0\0",  // 双空字符结尾
                 pTo = null,
                 fFlags = 0x40 | 0x10,// 将文件移动到回收站且不显示对话框
                 fAnyOperationsAborted = false,
@@ -202,6 +202,34 @@ namespace WallpaperToolBox
             else
             {
                 Console.WriteLine("[Tools.DeleteDirectory]删除文件失败，错误代码：" + result);
+            }
+        }
+
+        /// <summary>
+        /// 复制目录及其所有文件
+        /// </summary>
+        public static void CopyDirectory(string pathFrom, string pathTo)
+        {
+            SHFILEOPSTRUCT fileOp = new SHFILEOPSTRUCT
+            {
+                hwnd = IntPtr.Zero,
+                wFunc = 0x2,// 复制文件
+                pFrom = pathFrom + '\0',
+                pTo = pathTo + '\0',
+                fFlags = 0x200 | 0x10,// 自动创建目标文件夹且不显示对话框
+                fAnyOperationsAborted = false,
+                hNameMappings = IntPtr.Zero,
+                lpszProgressTitle = "复制文件夹"
+            };
+
+            int result = SHFileOperation(ref fileOp);
+            if (result == 0)
+            {
+                Console.WriteLine("[Tools.CopyDirectory]复制文件成功");
+            }
+            else
+            {
+                Console.WriteLine("[Tools.CopyDirectory]复制文件失败，错误代码：" + result);
             }
         }
         #endregion I/O
