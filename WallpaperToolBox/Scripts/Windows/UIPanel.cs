@@ -1872,9 +1872,9 @@ namespace WallpaperToolBox
                 {
                     Thread.Sleep(100);
                     m_ProgressBar.Hide();
+                    WaitForReload();
+                    UpdatePanel();
                 });
-                WaitForReload();
-                UpdatePanel();
             }
         }
 
@@ -1941,9 +1941,9 @@ namespace WallpaperToolBox
                 {
                     Thread.Sleep(100);
                     m_ProgressBar.Hide();
+                    WaitForReload();
+                    UpdatePanel();
                 });
-                WaitForReload();
-                UpdatePanel();
             }
         }
         #endregion 后台
