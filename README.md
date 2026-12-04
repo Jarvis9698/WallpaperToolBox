@@ -1,5 +1,17 @@
 # WallpaperToolBox
 
+> ## ⚠️ 本项目已废弃，不再维护
+>
+> 后续的功能更新与问题修复全部转移到新项目 **壁纸引擎工具箱（WallpaperEngineToolBox）**——本项目（WinForms）的 .NET 10 + Avalonia 重写版。
+> 本仓库仅作归档保留：旧版本仍可下载使用，但不再更新、不再修复。
+>
+> | 平台 | 地址 |
+> |---|---|
+> | Gitee（主仓库） | <https://gitee.com/Jarvis_9698/WallpaperEngineToolbox> |
+> | GitHub（镜像） | <https://github.com/Jarvis9698/WallpaperEngineToolBox> |
+>
+> 下载 release、反馈问题、提需求，请到上面的新仓库。
+
 #### 介绍
 我发现Steam会偷偷删掉我珍藏的壁纸，自己备份文件容易，但壁纸太多没办法对比有哪些新增或删除的壁纸，就写了这么个小工具箱，主要的功能如下：
 * 备份你的壁纸
